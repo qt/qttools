@@ -1,0 +1,10 @@
+# QDoc Warning Log
+# Project: QmlEnumValuesFromCpp
+# Root: projectroot config
+# Path-Format: relative
+#
+
+src/class.cpp:6: [QmlEnumValuesFromCpp] (qdoc) warning: Topic missing from generated Qt Help structure.
+    [qmlenumvaluesfromcpp.qdocconf does not define a qhp subproject that includes it.]
+src/qmltype.qdoc:4: [QmlEnumValuesFromCpp] (qdoc) warning: Topic missing from generated Qt Help structure.
+    [qmlenumvaluesfromcpp.qdocconf does not define a qhp subproject that includes it.]

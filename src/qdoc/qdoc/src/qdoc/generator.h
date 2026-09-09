@@ -82,6 +82,7 @@ public:
     static const QString &imagesOutputDir() { return s_imagesOutDir; }
     static void terminate();
     static const QStringList &outputFileNames() { return s_outFileNames; }
+    static const QList<const PageNode *> &generatedPages() { return s_generatedPages; }
     static const QStringList &exampleImageFileNames() { return s_exampleImageFileNames; }
     static bool noLinkErrors() { return s_noLinkErrors; }
     static bool autolinkErrors() { return s_autolinkErrors; }
@@ -95,7 +96,7 @@ public:
     virtual QString fileBase(const Node *node) const;
 
 protected:
-    static QFile *openSubPageFile(const PageNode *node, const QString &fileName);
+    QFile *openSubPageFile(const PageNode *node, const QString &fileName);
     void beginSubPage(const PageNode *node, const QString &fileName);
     void endSubPage();
     virtual void generateExampleFilePage(const PageNode *, ResolvedFile, CodeMarker * = nullptr) {}
@@ -206,6 +207,7 @@ private:
     static QString s_imagesOutDir;
     static QString s_outSubdir;
     static QStringList s_outFileNames;
+    static QList<const PageNode *> s_generatedPages;
     static QStringList s_exampleImageFileNames;
     static QSet<QString> s_outputFormats;
     static QSet<QString> s_trademarks;

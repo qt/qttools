@@ -66,7 +66,9 @@ struct HelpProject
     QString m_indexRoot {};
     QString m_indexTitle {};
     QList<Keyword> m_keywords {};
-    QSet<QString> m_files {};
+    // Pages that the generated help structure (table of contents) refers to.
+    // Not written out as-is; see HelpProjectWriter::generate().
+    QSet<QString> m_structurePages {};
     QSet<QString> m_extraFiles {};
     QSet<QString> m_filterAttributes {};
     QHash<QString, QSet<QString>> m_customFilters {};
@@ -74,6 +76,9 @@ struct HelpProject
     QList<SubProject> m_subprojects {};
     QHash<const Node *, NodeStatusSet> m_memberStatus {};
     bool m_includeIndexNodes {};
+
+    // Records the page that \a href points to as present in the help structure.
+    void markPagePresent(const QString &href) { m_structurePages << href.left(href.indexOf(u'#')); }
 };
 
 

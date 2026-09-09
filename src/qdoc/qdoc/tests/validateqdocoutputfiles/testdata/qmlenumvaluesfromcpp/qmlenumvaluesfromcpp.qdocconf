@@ -8,9 +8,14 @@ includepaths = ./src
 
 tagfile = test.tag
 
-# zero warning policy
-warninglimit = 0
+# Accept two warnings about topics missing from the Qt Help structure
+warninglimit = 2
 warninglimit.enabled = true
+
+# Log the warnings, using paths relative to the project root
+projectroot = .
+logwarnings = true
+logwarnings.disablecliargs = true
 
 # don't write host system-specific paths to index files
 locationinfo = false
@@ -18,11 +23,16 @@ locationinfo = false
 # Configure .qhp generation
 qhp.projects            = QmlEnumValuesFromCpp
 
-qhp.Test.file           = qmlenumvaluesfromcpp.qhp
-qhp.Test.namespace      = org.qt-project.qmlenumvaluesfromcpp.001
-qhp.Test.virtualFolder  = qmlenumvaluesfromcpp
-qhp.Test.indexTitle     =
-qhp.Test.indexRoot      =
+qhp.QmlEnumValuesFromCpp.file           = qmlenumvaluesfromcpp.qhp
+qhp.QmlEnumValuesFromCpp.namespace      = org.qt-project.qmlenumvaluesfromcpp.001
+qhp.QmlEnumValuesFromCpp.virtualFolder  = qmlenumvaluesfromcpp
+qhp.QmlEnumValuesFromCpp.indexTitle     = Types
+qhp.QmlEnumValuesFromCpp.indexRoot      =
+
+qhp.QmlEnumValuesFromCpp.subprojects = types
+{qhp.QmlEnumValuesFromCpp.subprojects.types.title,qhp.QmlEnumValuesFromCpp.subprojects.types.indexTitle} = Types
+qhp.QmlEnumValuesFromCpp.subprojects.types.selectors = class qmltype
+qhp.QmlEnumValuesFromCpp.subprojects.types.sortPages = true
 
 outputformats = HTML WebXML DocBook
 {HTML.nosubdirs,WebXML.nosubdirs,DocBook.nosubdirs} = true

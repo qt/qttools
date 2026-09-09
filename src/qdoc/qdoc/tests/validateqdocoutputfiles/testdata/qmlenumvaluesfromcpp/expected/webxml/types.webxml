@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebXML>
+    <document>
+        <page name="types.html" href="types.html" status="active" location="types.qdoc" documented="true" subtype="page" title="Types" fulltitle="Types">
+            <description>
+                <generatedlist contents="classesbymodule Module"/>
+                <generatedlist contents="qmltypesbymodule QmlModule"/>
+            </description>
+        </page>
+    </document>
+</WebXML>

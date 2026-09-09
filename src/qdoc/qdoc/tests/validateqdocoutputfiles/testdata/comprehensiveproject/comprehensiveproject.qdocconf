@@ -94,7 +94,7 @@ qhp.Test.indexRoot      =
 qhp.Test.subprojects    = test classes qmltypes empty undefined
 qhp.Test.subprojects.test.title       = Test
 qhp.Test.subprojects.test.indexTitle  = UI Components
-qhp.Test.subprojects.test.selectors   = doc:page fake:example module qmlmodule
+qhp.Test.subprojects.test.selectors   = doc:page fake:example module qmlmodule group
 qhp.Test.subprojects.test.sortPages   = true
 
 qhp.Test.subprojects.classes.title      = Classes
@@ -104,7 +104,7 @@ qhp.Test.subprojects.classes.sortPages  = true
 
 qhp.Test.subprojects.qmltypes.title      = QML Types
 qhp.Test.subprojects.qmltypes.indexTitle = UI Components
-qhp.Test.subprojects.qmltypes.selectors  = qmlmodule:UIComponents,QDoc.Test
+qhp.Test.subprojects.qmltypes.selectors  = qmlmodule:UIComponents,QDoc.Test,TheModule,Test.NoVer
 qhp.Test.subprojects.qmltypes.sortPages  = true
 
 qhp.Test.subprojects.empty.title      = Autolinking

@@ -61,6 +61,7 @@ QString Generator::s_outDir;
 QString Generator::s_imagesOutDir;
 QString Generator::s_outSubdir;
 QStringList Generator::s_outFileNames;
+QList<const PageNode *> Generator::s_generatedPages;
 QStringList Generator::s_exampleImageFileNames;
 QSet<QString> Generator::s_trademarks;
 QSet<QString> Generator::s_outputFormats;
@@ -248,6 +249,9 @@ int Generator::appendSortedQmlNames(Text &text, const Node *base, const QStringL
   this method deals with errors when opening the file:
   the returned QFile is always valid and can be written to.
 
+  If \a fileName is the canonical file name of \a node, the node is
+  recorded as one for which a page was generated; see generatedPages().
+
   \sa beginSubPage()
  */
 QFile *Generator::openSubPageFile(const PageNode *node, const QString &fileName)
@@ -280,6 +284,12 @@ QFile *Generator::openSubPageFile(const PageNode *node, const QString &fileName)
 
     qCDebug(lcQdoc, "Writing: %s", qPrintable(path));
     s_outFileNames << fileName;
+    // A page written under a name other than the node's canonical file name is an
+    // auxiliary one - an `All members` or `Obsolete members` list, or a listing of
+    // a file included in an example. Such pages are reachable from the node's own
+    // page, and are never listed on their own.
+    if (fileName == this->fileName(node))
+        s_generatedPages << node;
     s_trademarks.clear();
     return outFile;
 }
@@ -287,11 +297,15 @@ QFile *Generator::openSubPageFile(const PageNode *node, const QString &fileName)
 /*!
   Creates the file named \a fileName in the output directory.
   Attaches a QTextStream to the created file, which is written
-  to all over the place using out().
+  to using out().
+
+  The associated page \a node is used for error reporting.
+
+  \sa openSubPageFile()
  */
 void Generator::beginSubPage(const PageNode *node, const QString &fileName)
 {
-    QFile *outFile = openSubPageFile(static_cast<const PageNode*>(node), fileName);
+    QFile *outFile = openSubPageFile(node, fileName);
     auto *out = new QTextStream(outFile);
     outStreamStack.push(out);
 }
@@ -1903,6 +1917,7 @@ void Generator::initializeFormat()
 {
     Config &config = Config::instance();
     s_outFileNames.clear();
+    s_generatedPages.clear();
     s_exampleImageFileNames.clear();
     s_useOutputSubdirs = true;
     if (config.get(format() + Config::dot + "nosubdirs").asBool())

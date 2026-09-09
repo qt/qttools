@@ -7,7 +7,7 @@
         <toc>
             <section ref="uicomponents-qmlmodule.html" title="UI Components">
                 <section ref="uicomponents-qmlmodule.html" title="Test">
-                    <section ref="themodule-qmlmodule.html" title=""/>
+                    <section ref="testgroup.html" title=""/>
                     <section ref="autolinking.html" title="Autolinking"/>
                     <section ref="test-cmaketest-example.html" title="CMake Example Project"/>
                     <section ref="classes.html" title="Classes"/>
@@ -19,6 +19,7 @@
                     <section ref="qdoc-test-qmlmodule.html" title="QDoc.Test QML Module"/>
                     <section ref="test-componentset-example.html" title="QML Documentation Example"/>
                     <section ref="qmlmodules.html" title="QML Modules"/>
+                    <section ref="cpptypes.html" title="Test C++ Types"/>
                     <section ref="uicomponents-qmlmodule.html" title="UI Components"/>
                     <section ref="test-nover-qmlmodule.html" title="Versionless QML Module"/>
                 </section>
@@ -31,6 +32,7 @@
                         <section ref="testqdoc-test-members.html" title="List of all members"/>
                         <section ref="testqdoc-test-obsolete.html" title="Obsolete members"/>
                     </section>
+                    <section ref="testqdoc-test-struct.html" title="Test::Struct Struct Reference"/>
                     <section ref="testqdoc-testderived.html" title="TestQDoc::TestDerived Class Reference">
                         <section ref="testqdoc-testderived-members.html" title="List of all members"/>
                         <section ref="testqdoc-testderived-obsolete.html" title="Obsolete members"/>
@@ -61,6 +63,15 @@
                         <section ref="qml-qdoc-test-yetanotherchild-members.html" title="List of all members"/>
                     </section>
                     <section ref="qml-int.html" title="int Type Reference"/>
+                    <section ref="qml-test-nover-doctest.html" title="DocTest Type Reference">
+                        <section ref="qml-test-nover-doctest-members.html" title="List of all members"/>
+                    </section>
+                    <section ref="qml-test-nover-typenoversion.html" title="TypeNoVersion Type Reference">
+                        <section ref="qml-test-nover-typenoversion-members.html" title="List of all members"/>
+                    </section>
+                    <section ref="qml-themodule-thetype.html" title="TheType Type Reference">
+                        <section ref="qml-themodule-thetype-members.html" title="List of all members"/>
+                    </section>
                     <section ref="qml-uicomponents-progressbar.html" title="ProgressBar Type Reference">
                         <section ref="qml-uicomponents-progressbar-members.html" title="List of all members"/>
                     </section>

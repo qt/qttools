@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <QtHelpProject version="1.0">
-    <namespace></namespace>
-    <virtualFolder></virtualFolder>
+    <namespace>org.qt-project.qmlenumvaluesfromcpp.001</namespace>
+    <virtualFolder>qmlenumvaluesfromcpp</virtualFolder>
     <metaData name="version" value=""/>
     <filterSection>
         <toc>
-            <section ref="index.html" title="">
-                <section ref="" title="">
+            <section ref="types.html" title="Types">
+                <section ref="types.html" title="Types">
                     <section ref="class.html" title="Class Class Reference">
                         <section ref="class-members.html" title="List of all members"/>
                     </section>
-                    <section ref="qmlmodule-qmlmodule.html" title=""/>
                     <section ref="qml-qmlmodule-type.html" title="Type Type Reference">
                         <section ref="qml-qmlmodule-type-members.html" title="List of all members"/>
                     </section>
@@ -36,6 +35,7 @@
             <keyword name="Type::different" id="Type::different" ref="qml-qmlmodule-type.html#different-enum"/>
             <keyword name="Type::even_more" id="Type::even_more" ref="qml-qmlmodule-type.html#even_more-enum"/>
             <keyword name="Type::more_values" id="Type::more_values" ref="qml-qmlmodule-type.html#more_values-enum"/>
+            <keyword name="Types" id="Types" ref="types.html"/>
             <keyword name="something" id="Type::something" ref="qml-qmlmodule-type.html#something-prop"/>
             <keyword name="values" id="Type::values" ref="qml-qmlmodule-type.html#values-prop"/>
         </keywords>
@@ -46,6 +46,7 @@
             <file>qml-qmlmodule-type-members.html</file>
             <file>qml-qmlmodule-type.html</file>
             <file>qmlmodule-qmlmodule.html</file>
+            <file>types.html</file>
         </files>
     </filterSection>
 </QtHelpProject>

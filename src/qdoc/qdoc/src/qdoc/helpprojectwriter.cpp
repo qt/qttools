@@ -229,10 +229,15 @@ bool HelpProjectWriter::generateSection(HelpProject &project, QXmlStreamWriter &
     // Only add nodes to the set for each subproject if they match a selector.
     // Those that match will be listed in the table of contents.
 
+    auto acceptNode = [&](SubProject &subproject, const QString &name, const Node *n) {
+        subproject.m_nodes.insert(name, n);
+        project.markPagePresent(m_gen->fullDocumentLocation(n));
+    };
+
     for (auto &subproject : project.m_subprojects) {
         // No selectors: accept all nodes.
         if (subproject.m_selectors.isEmpty()) {
-            subproject.m_nodes.insert(objName, node);
+            acceptNode(subproject, objName, node);
         } else if (subproject.m_selectors.contains(static_cast<unsigned char>(node->nodeType()))) {
             // Add all group members for '[group|module|qmlmodule]:name' selector
             if (node->isCollectionNode()) {
@@ -244,7 +249,7 @@ bool HelpProjectWriter::generateSection(HelpProject &project, QXmlStreamWriter &
                             continue;
                         QString memberName =
                                 m->isTextPageNode() ? m->fullTitle() : m->fullDocumentName();
-                        subproject.m_nodes.insert(memberName, m);
+                        acceptNode(subproject, memberName, m);
                     }
                     continue;
                 } else if (!subproject.m_groups.isEmpty()) {
@@ -254,7 +259,7 @@ bool HelpProjectWriter::generateSection(HelpProject &project, QXmlStreamWriter &
                 if (node->isExternalPage() || node->fullTitle().isEmpty())
                     continue;
             }
-            subproject.m_nodes.insert(objName, node);
+            acceptNode(subproject, objName, node);
         }
     }
 
@@ -394,7 +399,7 @@ bool HelpProjectWriter::generateSection(HelpProject &project, QXmlStreamWriter &
     while (atom) {
         if (atom->type() == Atom::Image || atom->type() == Atom::InlineImage) {
             QStringList pieces = atom->string().split('/'_L1);
-            project.m_files.insert("%1/%2"_L1.arg(m_gen->imagesOutputDir(), pieces.last()));
+            project.m_extraFiles.insert("%1/%2"_L1.arg(m_gen->imagesOutputDir(), pieces.last()));
         }
         atom = atom->next();
     }
@@ -461,8 +466,29 @@ void HelpProjectWriter::generate()
         config.location().warning(u"Documentation configuration for '%1' doesn't define a help project (qhp)"_s
                 .arg(config.get(CONFIG_PROJECT).asString()));
     }
-    for (HelpProject &project : m_projects)
+    if (m_projects.isEmpty())
+        return;
+
+    // A topic needs to be reachable from *some* help project; collect the
+    // union of the structures before reporting the ones left out.
+    QSet<QString> pagesInHelp;
+    for (HelpProject &project : m_projects) {
         generateProject(project);
+        pagesInHelp.unite(project.m_structurePages);
+    }
+
+    // An empty structure means the projects themselves are misconfigured (for
+    // example, an indexRoot that matches no page); warning per topic is noise.
+    if (pagesInHelp.isEmpty())
+        return;
+
+    for (const auto *page : m_gen->generatedPages()) {
+        if (!pagesInHelp.contains(m_gen->fullDocumentLocation(page)))
+            page->doc().location().warning(
+                    u"Topic missing from generated Qt Help structure."_s,
+                    u"%1 does not define a qhp subproject that includes it."_s.arg(
+                            Config::instance().location().fileName()));
+    }
 }
 
 void HelpProjectWriter::writeSection(QXmlStreamWriter &writer, const QString &path,
@@ -504,6 +530,9 @@ void HelpProjectWriter::addMembers(HelpProject &project, QXmlStreamWriter &write
 void HelpProjectWriter::writeNode(HelpProject &project, QXmlStreamWriter &writer, const Node *node)
 {
     QString href = m_gen->fullDocumentLocation(node);
+    // Not necessarily accepted by a selector; the 'nextpage' walk in
+    // generateProject() reaches nodes that generateSection() never saw.
+    project.markPagePresent(href);
     QString objName = node->name();
 
     switch (node->nodeType()) {
@@ -566,7 +595,7 @@ void HelpProjectWriter::generateProject(HelpProject &project)
     if (rootNode == nullptr)
         return;
 
-    project.m_files.clear();
+    project.m_structurePages.clear();
     project.m_keywords.clear();
 
     const OutputDirectory outputDir =
@@ -627,6 +656,7 @@ void HelpProjectWriter::generateProject(HelpProject &project)
         indexPath = "index.html";
     writer.writeAttribute("ref", indexPath);
     writer.writeAttribute("title", project.m_indexTitle);
+    project.markPagePresent(indexPath);
 
     generateSections(project, writer, rootNode);
 
@@ -670,6 +700,7 @@ void HelpProjectWriter::generateProject(HelpProject &project)
                             writer.writeStartElement("section");
                             QString indexPath = m_gen->fullDocumentLocation(page);
                             writer.writeAttribute("ref", indexPath);
+                            project.markPagePresent(indexPath);
                             writer.writeAttribute("title", atom->linkText());
 
                             sectionStack.top() += 1;
@@ -696,7 +727,9 @@ void HelpProjectWriter::generateProject(HelpProject &project)
 
                             for (const auto *m : members) {
                                 writer.writeStartElement("section");
-                                writer.writeAttribute("ref", m_gen->fullDocumentLocation(m));
+                                const QString memberHref = m_gen->fullDocumentLocation(m);
+                                writer.writeAttribute("ref", memberHref);
+                                project.markPagePresent(memberHref);
                                 writer.writeAttribute("title", m->title());
                                 writer.writeEndElement();
                             }
@@ -722,6 +755,7 @@ void HelpProjectWriter::generateProject(HelpProject &project)
                 Config::instance().location().warning(
                         "Failed to find %1.indexTitle '%2'"_L1.arg(subproject.m_prefix, subproject.m_indexTitle));
             writer.writeAttribute("ref", indexPath);
+            project.markPagePresent(indexPath);
             writer.writeAttribute("title", subproject.m_title);
 
             if (subproject.m_sortPages) {
@@ -798,7 +832,6 @@ void HelpProjectWriter::generateProject(HelpProject &project)
             QSet<QString>(m_gen->outputFileNames().cbegin(), m_gen->outputFileNames().cend());
     files.unite(QSet<QString>(m_gen->exampleImageFileNames().cbegin(),
                               m_gen->exampleImageFileNames().cend()));
-    files.unite(project.m_files);
     files.unite(project.m_extraFiles);
     QStringList sortedFiles = files.values();
     sortedFiles.sort();
