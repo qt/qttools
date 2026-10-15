@@ -93,6 +93,33 @@ namespace TestQDoc {
 */
 
 /*!
+    \struct TestQDoc::TestStruct
+    \inmodule TestCPP
+    \brief A struct in a namespace.
+*/
+
+/*!
+    \variable TestQDoc::TestStruct::value
+    \brief A data member of a struct.
+*/
+
+/*!
+    \union TestQDoc::TestUnion
+    \inmodule TestCPP
+    \brief A union in a namespace.
+*/
+
+/*!
+    \variable TestQDoc::TestUnion::asInt
+    \brief The union's value, interpreted as an integer.
+*/
+
+/*!
+    \variable TestQDoc::TestUnion::asFloat
+    \brief The union's value, interpreted as a floating-point number.
+*/
+
+/*!
     \macro QDOCTEST_MACRO
     \relates TestQDoc
 \if defined(test_ignoresince)

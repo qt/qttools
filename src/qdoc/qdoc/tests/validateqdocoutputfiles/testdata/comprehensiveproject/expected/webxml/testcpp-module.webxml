@@ -64,6 +64,26 @@
                                     <para>A class in a namespace, derived from Test.</para>
                                 </item>
                             </row>
+                            <row>
+                                <item>
+                                    <para>
+                                        <link raw="TestQDoc::TestStruct" href="testqdoc-teststruct.html" type="class"/>
+                                    </para>
+                                </item>
+                                <item>
+                                    <para>A struct in a namespace.</para>
+                                </item>
+                            </row>
+                            <row>
+                                <item>
+                                    <para>
+                                        <link raw="TestQDoc::TestUnion" href="testqdoc-testunion.html" type="class"/>
+                                    </para>
+                                </item>
+                                <item>
+                                    <para>A union in a namespace.</para>
+                                </item>
+                            </row>
                         </table>
                     </section>
                 </generatedlist>

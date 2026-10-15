@@ -1954,7 +1954,7 @@
     \table
     \header \li Selector             \li Description
     \row    \li \c namespace         \li Namespaces
-    \row    \li \c class             \li Classes
+    \row    \li \c class             \li C++ classes, structs, and unions
     \row    \li \c example           \li Examples
     \row    \li \c externalpage      \li External page entries
     \row    \li \c function          \li Functions
@@ -1965,7 +1965,7 @@
     \row    \li \c typealias         \li C++ type aliases
     \row    \li \c variable          \li C++ variables
     \row    \li \c qmlproperty       \li QML properties
-    \row    \li \c qmltype           \li QML types
+    \row    \li \c qmltype           \li QML types, including value types
     \row    \li \c qmlvaluetype      \li QML value types
     \row    \li \c module[:name]     \li C++ modules or members of the module
                                          with a specified name.

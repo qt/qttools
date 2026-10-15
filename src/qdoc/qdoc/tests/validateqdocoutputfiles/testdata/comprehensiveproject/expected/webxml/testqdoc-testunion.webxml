@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebXML>
+    <document>
+        <union name="TestUnion" fullname="TestQDoc::TestUnion" href="testqdoc-testunion.html" status="active" access="public" location="testcpp.h" since="2.0" documented="true" includefile="testcpp.h" module="TestCPP" brief="A union in a namespace">
+            <description>
+                <brief>A union in a namespace.</brief>
+            </description>
+            <variable name="asFloat" fullname="TestQDoc::TestUnion::asFloat" href="testqdoc-testunion.html#asFloat-var" status="active" access="public" location="testcpp.h" documented="true" type="float" static="false" brief="Union's value, interpreted as a floating-point number">
+                <description>
+                    <brief>This variable holds The union's value, interpreted as a floating-point number..</brief>
+                </description>
+            </variable>
+            <variable name="asInt" fullname="TestQDoc::TestUnion::asInt" href="testqdoc-testunion.html#asInt-var" status="active" access="public" location="testcpp.h" documented="true" type="int" static="false" brief="Union's value, interpreted as an integer">
+                <description>
+                    <brief>This variable holds The union's value, interpreted as an integer..</brief>
+                </description>
+            </variable>
+        </union>
+    </document>
+</WebXML>

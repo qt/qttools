@@ -139,6 +139,16 @@ public Q_SLOTS:
 #endif
 };
 
+struct TestStruct
+{
+    int value;
+};
+
+union TestUnion {
+    int asInt;
+    float asFloat;
+};
+
 #ifdef test_template
 template <typename T>
 struct BaseVec {};

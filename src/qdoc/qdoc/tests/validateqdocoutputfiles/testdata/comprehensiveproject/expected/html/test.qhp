@@ -38,6 +38,12 @@
                         <section ref="testqdoc-testderived-members.html" title="List of all members"/>
                         <section ref="testqdoc-testderived-obsolete.html" title="Obsolete members"/>
                     </section>
+                    <section ref="testqdoc-teststruct.html" title="TestQDoc::TestStruct Struct Reference">
+                        <section ref="testqdoc-teststruct-members.html" title="List of all members"/>
+                    </section>
+                    <section ref="testqdoc-testunion.html" title="TestQDoc::TestUnion Union Reference">
+                        <section ref="testqdoc-testunion-members.html" title="List of all members"/>
+                    </section>
                 </section>
                 <section ref="uicomponents-qmlmodule.html" title="QML Types">
                     <section ref="qml-qdoc-test-abstractparent.html" title="AbstractParent Type Reference">
@@ -136,6 +142,8 @@
             <keyword name="TestDerived::Val4" id="TestDerived::Val4" ref="testqdoc-testderived.html#anonymous-enum"/>
             <keyword name="TestDerived::anonymous" id="TestDerived::anonymous" ref="testqdoc-testderived.html#anonymous-enum"/>
             <keyword name="TestQDoc" id="TestQDoc" ref="testqdoc.html"/>
+            <keyword name="TestStruct" id="TestQDoc::TestStruct" ref="testqdoc-teststruct.html"/>
+            <keyword name="TestUnion" id="TestQDoc::TestUnion" ref="testqdoc-testunion.html"/>
             <keyword name="TheType" id="QML.TheType" ref="qml-themodule-thetype.html"/>
             <keyword name="TheType" id="QML.TheModule.TheType" ref="qml-themodule-thetype.html"/>
             <keyword name="Type" id="QML.Type" ref="qml-qdoc-test-type.html"/>
@@ -148,6 +156,8 @@
             <keyword name="abs" id="int::abs" ref="qml-int.html#abs-method"/>
             <keyword name="active" id="DocTest::active" ref="qml-qdoc-test-doctest.html#active-prop"/>
             <keyword name="anotherObsoleteMember" id="Test::anotherObsoleteMember" ref="testqdoc-test-obsolete.html#anotherObsoleteMember"/>
+            <keyword name="asFloat" id="TestUnion::asFloat" ref="testqdoc-testunion.html#asFloat-var"/>
+            <keyword name="asInt" id="TestUnion::asInt" ref="testqdoc-testunion.html#asInt-var"/>
             <keyword name="bindableProp" id="TestDerived::bindableProp" ref="testqdoc-testderived.html#bindableProp-prop"/>
             <keyword name="bindableProp" id="TestDerived::bindableProp" ref="testqdoc-testderived.html#bindableProp-prop"/>
             <keyword name="bindablePropChanged" id="TestDerived::bindablePropChanged" ref="testqdoc-testderived.html#bindableProp-prop"/>
@@ -236,6 +246,7 @@
             <keyword name="toggle" id="Switch::toggle" ref="qml-uicomponents-switch.html#toggle-method"/>
             <keyword name="type" id="Type::type" ref="qml-qdoc-test-type.html#type-attached-prop"/>
             <keyword name="value" id="ProgressBar::value" ref="qml-uicomponents-progressbar.html#value-prop"/>
+            <keyword name="value" id="TestStruct::value" ref="testqdoc-teststruct.html#value-var"/>
             <keyword name="virtualFun" id="Test::virtualFun" ref="testqdoc-test.html#virtualFun"/>
             <keyword name="virtualFun" id="TestDerived::virtualFun" ref="testqdoc-testderived.html#virtualFun"/>
         </keywords>
@@ -302,6 +313,10 @@
             <file>testqdoc-testderived-members.html</file>
             <file>testqdoc-testderived-obsolete.html</file>
             <file>testqdoc-testderived.html</file>
+            <file>testqdoc-teststruct-members.html</file>
+            <file>testqdoc-teststruct.html</file>
+            <file>testqdoc-testunion-members.html</file>
+            <file>testqdoc-testunion.html</file>
             <file>testqdoc.html</file>
             <file>themodule-qmlmodule.html</file>
             <file>uicomponents-qmlmodule.html</file>

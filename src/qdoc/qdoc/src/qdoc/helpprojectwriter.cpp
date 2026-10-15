@@ -148,6 +148,14 @@ void HelpProjectWriter::readSelectors(SubProject &subproject, const QStringList 
             continue;
 
         subproject.m_selectors << static_cast<unsigned char>(typeHash.value(typeName));
+        // QDoc treats all C++ class types as classes; select them all with 'class'
+        if (typeHash.value(typeName) == NodeType::Class) {
+            subproject.m_selectors << static_cast<unsigned char>(NodeType::Struct)
+                                   << static_cast<unsigned char>(NodeType::Union);
+        }
+        // Likewise, 'qmltype' selects QML value types as well
+        if (typeHash.value(typeName) == NodeType::QmlType)
+            subproject.m_selectors << static_cast<unsigned char>(NodeType::QmlValueType);
         if (!pieces.isEmpty()) {
             pieces = pieces[0].split(QLatin1Char(','));
             for (const auto &piece : std::as_const(pieces)) {

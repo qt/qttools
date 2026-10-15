@@ -16,6 +16,8 @@
         <filename>testqdoc.html</filename>
         <class>TestQDoc::Test</class>
         <class>TestQDoc::TestDerived</class>
+        <class>TestQDoc::TestStruct</class>
+        <class>TestQDoc::TestUnion</class>
         <member kind="function" protection="public" virtualness="non" static="no">
             <type></type>
             <name>QDOCTEST_MACRO</name>
@@ -408,6 +410,14 @@
             <anchor>someProp-prop</anchor>
             <arglist></arglist>
         </member>
+    </compound>
+    <compound kind="class">
+        <name>TestQDoc::TestStruct</name>
+        <filename>testqdoc-teststruct.html</filename>
+    </compound>
+    <compound kind="class">
+        <name>TestQDoc::TestUnion</name>
+        <filename>testqdoc-testunion.html</filename>
     </compound>
     <compound kind="class">
         <name>SeenClass</name>

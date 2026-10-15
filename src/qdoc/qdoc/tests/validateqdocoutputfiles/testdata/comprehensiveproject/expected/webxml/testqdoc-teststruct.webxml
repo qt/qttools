@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebXML>
+    <document>
+        <struct name="TestStruct" fullname="TestQDoc::TestStruct" href="testqdoc-teststruct.html" status="active" access="public" location="testcpp.h" since="2.0" documented="true" includefile="testcpp.h" module="TestCPP" brief="A struct in a namespace">
+            <description>
+                <brief>A struct in a namespace.</brief>
+            </description>
+            <variable name="value" fullname="TestQDoc::TestStruct::value" href="testqdoc-teststruct.html#value-var" status="active" access="public" location="testcpp.h" documented="true" type="int" static="false" brief="A data member of a struct">
+                <description>
+                    <brief>This variable holds A data member of a struct..</brief>
+                </description>
+            </variable>
+        </struct>
+    </document>
+</WebXML>

@@ -53,6 +53,14 @@
 <db:title>class <db:link xlink:href="testqdoc-testderived.xml" xlink:role="class">TestDerived</db:link></db:title>
 <db:para>A class in a namespace, derived from <db:link xlink:href="testqdoc-test.xml">Test</db:link>.</db:para>
 </db:section>
+<db:section>
+<db:title its:translate="no">[since 2.0] TestQDoc::TestStruct</db:title>
+<db:para>This struct was introduced in Qt 2.0.</db:para>
+</db:section>
+<db:section>
+<db:title its:translate="no">[since 2.0] TestQDoc::TestUnion</db:title>
+<db:para>This union was introduced in Qt 2.0.</db:para>
+</db:section>
 </db:section>
 <db:section xml:id="macro-documentation">
 <db:title>Macro Documentation</db:title>

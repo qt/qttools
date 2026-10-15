@@ -13,6 +13,7 @@
                     <section ref="qml-qmlmodule-type.html" title="Type Type Reference">
                         <section ref="qml-qmlmodule-type-members.html" title="List of all members"/>
                     </section>
+                    <section ref="qml-valuetype.html" title="valueType Type Reference"/>
                 </section>
             </section>
         </toc>
@@ -37,6 +38,8 @@
             <keyword name="Type::more_values" id="Type::more_values" ref="qml-qmlmodule-type.html#more_values-enum"/>
             <keyword name="Types" id="Types" ref="types.html"/>
             <keyword name="something" id="Type::something" ref="qml-qmlmodule-type.html#something-prop"/>
+            <keyword name="valueType" id="QML.valueType" ref="qml-valuetype.html"/>
+            <keyword name="valueType" id="QML.QmlModule.valueType" ref="qml-valuetype.html"/>
             <keyword name="values" id="Type::values" ref="qml-qmlmodule-type.html#values-prop"/>
         </keywords>
         <files>
@@ -45,6 +48,7 @@
             <file>module-module.html</file>
             <file>qml-qmlmodule-type-members.html</file>
             <file>qml-qmlmodule-type.html</file>
+            <file>qml-valuetype.html</file>
             <file>qmlmodule-qmlmodule.html</file>
             <file>types.html</file>
         </files>

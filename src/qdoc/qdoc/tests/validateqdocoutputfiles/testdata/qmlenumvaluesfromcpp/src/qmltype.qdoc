@@ -11,6 +11,12 @@
 */
 
 /*!
+    \qmlvaluetype valueType
+    \inqmlmodule QmlModule
+    \brief A value type, selected by the \c qmltype qhp selector.
+*/
+
+/*!
     \qmlproperty enumeration Type::values
     \qmlenumeratorsfrom Class::Values
 
