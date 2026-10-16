@@ -8,8 +8,9 @@ includepaths = ./src
 
 tagfile = test.tag
 
-# Accept two warnings about topics missing from the Qt Help structure
-warninglimit = 2
+# Accept a warning about a topic missing from the Qt Help structure;
+# the other one left out is tagged as nonessential
+warninglimit = 1
 warninglimit.enabled = true
 
 # Log the warnings, using paths relative to the project root

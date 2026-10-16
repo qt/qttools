@@ -490,8 +490,14 @@ void HelpProjectWriter::generate()
     if (pagesInHelp.isEmpty())
         return;
 
+    // Topics tagged with `\meta {toc} {nonessential}` are allowed to be left out.
+    auto isNonEssential = [](const PageNode *page) {
+        const auto *metaTags = page->doc().metaTagMap();
+        return metaTags && metaTags->values(u"toc"_s).contains(u"nonessential"_s);
+    };
+
     for (const auto *page : m_gen->generatedPages()) {
-        if (!pagesInHelp.contains(m_gen->fullDocumentLocation(page)))
+        if (!pagesInHelp.contains(m_gen->fullDocumentLocation(page)) && !isNonEssential(page))
             page->doc().location().warning(
                     u"Topic missing from generated Qt Help structure."_s,
                     u"%1 does not define a qhp subproject that includes it."_s.arg(

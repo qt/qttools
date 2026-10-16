@@ -3498,6 +3498,18 @@
     In HTML output, these keywords are generated as a
     \c {<meta name="keywords" content="...">} element.
 
+    \b {Table of contents}
+
+    A \c toc argument with the value \c nonessential marks the topic as one
+    that does not need to be listed in the table of contents of a generated
+    help project (\c{.qhp}). QDoc then omits the
+    \l {Topic missing from generated Qt Help structure}{warning} it otherwise
+    prints for such a topic:
+
+    \code [text]
+        \meta {toc} {nonessential}
+    \endcode
+
     \target noautolist-command
     \section1 \\noautolist
 

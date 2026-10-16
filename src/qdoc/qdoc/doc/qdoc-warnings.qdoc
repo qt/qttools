@@ -852,6 +852,10 @@
     under a manual, add a link to it in the \\list of links on the page named
     by the subproject's \c indexTitle property.
 
+    If the topic is intentionally left out of the help structure, tag it
+    with \c {\meta {toc} {nonessential}} to suppress the warning; see
+    \l {meta-command}{\\meta}.
+
     See also \l {Creating Help Project Files}.
 
     \section1 Type is its own base type: <type>
