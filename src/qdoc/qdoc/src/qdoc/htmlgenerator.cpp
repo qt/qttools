@@ -3282,6 +3282,9 @@ void HtmlGenerator::generateSection(const NodeVector &nv, const Node *relative, 
 
         int i = 0;
         for (const auto &member : nv) {
+            // Skip shared nodes that hold functions.
+            if (member->isSharedCommentNode() && !member->isPropertyGroup())
+                continue;
 
             if (alignNames) {
                 out() << "<tr><td class=\"memItemLeft rightAlign topAlign\"> ";
