@@ -60,13 +60,13 @@
             <function name="gotoAndPlay" fullname="Qt.labs.lottieqt.LottieAnimation.gotoAndPlay" href="qml-qt-labs-lottieqt-lottieanimation.html#gotoAndPlay-method" status="active" access="public" location="qlottieanimation.qdoc" documented="true" meta="qmlmethod" type="void">
                 <parameter type="int" name="frame" default=""/>
             </function>
-            <function name="gotoAndPlay" fullname="Qt.labs.lottieqt.LottieAnimation.gotoAndPlay" href="qml-qt-labs-lottieqt-lottieanimation.html#gotoAndPlay-method" status="active" access="public" location="qlottieanimation.qdoc" documented="true" meta="qmlmethod" type="bool">
+            <function name="gotoAndPlay" fullname="Qt.labs.lottieqt.LottieAnimation.gotoAndPlay" href="qml-qt-labs-lottieqt-lottieanimation.html#gotoAndPlay-method-1" status="active" access="public" location="qlottieanimation.qdoc" documented="true" meta="qmlmethod" type="bool">
                 <parameter type="string" name="frameMarker" default=""/>
             </function>
             <function name="gotoAndStop" fullname="Qt.labs.lottieqt.LottieAnimation.gotoAndStop" href="qml-qt-labs-lottieqt-lottieanimation.html#gotoAndStop-method" status="active" access="public" location="qlottieanimation.qdoc" documented="true" meta="qmlmethod" type="void">
                 <parameter type="int" name="frame" default=""/>
             </function>
-            <function name="gotoAndStop" fullname="Qt.labs.lottieqt.LottieAnimation.gotoAndStop" href="qml-qt-labs-lottieqt-lottieanimation.html#gotoAndStop-method" status="active" access="public" location="qlottieanimation.qdoc" documented="true" meta="qmlmethod" type="bool">
+            <function name="gotoAndStop" fullname="Qt.labs.lottieqt.LottieAnimation.gotoAndStop" href="qml-qt-labs-lottieqt-lottieanimation.html#gotoAndStop-method-1" status="active" access="public" location="qlottieanimation.qdoc" documented="true" meta="qmlmethod" type="bool">
                 <parameter type="string" name="frameMarker" default=""/>
             </function>
             <function name="pause" fullname="Qt.labs.lottieqt.LottieAnimation.pause" href="qml-qt-labs-lottieqt-lottieanimation.html#pause-method" status="active" access="public" location="qlottieanimation.qdoc" documented="true" meta="qmlmethod" type="void"/>

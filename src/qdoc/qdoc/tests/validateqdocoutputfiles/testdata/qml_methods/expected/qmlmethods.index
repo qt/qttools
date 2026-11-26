@@ -7,7 +7,7 @@
                 <parameter type="int" name="start" default=""/>
                 <parameter type="float" name="length" default=""/>
             </function>
-            <function name="select" fullname="TestModule.BaseItem.select" href="qml-testmodule-baseitem.html#select-method" status="active" access="public" location="types.qdoc" documented="true" meta="qmlmethod" type="void">
+            <function name="select" fullname="TestModule.BaseItem.select" href="qml-testmodule-baseitem.html#select-method-1" status="active" access="public" location="types.qdoc" documented="true" meta="qmlmethod" type="void">
                 <parameter type="int" name="start" default=""/>
                 <parameter type="int" name="length" default=""/>
             </function>

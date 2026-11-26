@@ -220,7 +220,10 @@ LocationPlan LocationPlan::build(LocationRules rules, const Tree *tree)
     explicit URL yields that URL. Members resolve through their parent's
     page, deprecated members through the obsolete sub-page, and functions
     that only document a property resolve to that property's anchor.
-    Returns an empty string for an entity that has no page of its own.
+    Overloaded C++ and QML methods carry their overload number, as the
+    rendered headings do, so a location names one overload and not the
+    first one that shares the name. Returns an empty string for an entity
+    that has no page of its own.
 */
 QString LocationPlan::resolveDocumentLocation(const Node *node, const FileBase &fileBase,
                                               const QString &fileExtension)
@@ -276,6 +279,8 @@ QString LocationPlan::resolveDocumentLocation(const Node *node, const FileBase &
             break;
         case Metaness::QmlMethod:
             anchorRef = QLatin1Char('#') + node->name() + "-method";
+            if (fn->overloadNumber() > 0)
+                anchorRef += QLatin1Char('-') + QString::number(fn->overloadNumber());
             break;
         default:
             if (fn->isDtor())

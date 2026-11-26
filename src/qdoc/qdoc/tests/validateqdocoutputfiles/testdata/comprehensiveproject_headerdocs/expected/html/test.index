@@ -177,7 +177,7 @@
         <variable name="QDOCTEST_GLOBAL_VARIABLE" href="testqdoc.html#QDOCTEST_GLOBAL_VARIABLE-var" status="active" access="public" location="testcpp.h" related="6" since="Test 1.2" documented="true" type="int" static="false" brief="This variable holds a test variable for since documentation"/>
         <qmlclass name="AbstractParent" qml-module-name="QDoc.Test" fullname="QDoc.Test.AbstractParent" href="qml-qdoc-test-abstractparent.html" status="preliminary" access="public" abstract="true" location="parent.qdoc" since="1.1" documented="true" brief="Abstract base QML type">
             <function name="name" fullname="QDoc.Test.AbstractParent.name" href="qml-qdoc-test-abstractparent.html#name-method" status="active" access="public" location="parent.qdoc" documented="true" meta="qmlmethod" type="void"/>
-            <function name="name" fullname="QDoc.Test.AbstractParent.name" href="qml-qdoc-test-abstractparent.html#name-method" status="active" access="public" location="parent.qdoc" documented="true" meta="qmlmethod" type="void">
+            <function name="name" fullname="QDoc.Test.AbstractParent.name" href="qml-qdoc-test-abstractparent.html#name-method-1" status="active" access="public" location="parent.qdoc" documented="true" meta="qmlmethod" type="void">
                 <parameter type="Child" name="child" default=""/>
                 <parameter type="" name="name" default=""/>
             </function>
