@@ -59,6 +59,7 @@ class Tree
 {
     friend class QDocForest;
     friend class QDocDatabase;
+    friend class LocationPlan;
 
 private: // Note the constructor and destructor are private.
     typedef QMap<PropertyNode::FunctionRole, QString> RoleMap;
@@ -77,6 +78,7 @@ public: // Of necessity, a few public functions remain.
     [[nodiscard]] const QString &indexTitle() const { return m_indexTitle; }
     void setIndexTitle(const QString &t) { m_indexTitle = t; }
     NodeList &proxies() { return m_proxies; }
+    [[nodiscard]] const NodeList &proxies() const { return m_proxies; }
     void appendProxy(ProxyNode *t) { m_proxies.append(t); }
     [[nodiscard]] const QMultiHash<Node *, QString> &externalRelates() const
     {

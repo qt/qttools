@@ -13,6 +13,7 @@
 #include "indexserializationcontext.h"
 #include "outputproducer.h"
 #include "location.h"
+#include "locationplan.h"
 #include "outputproducerregistry.h"
 #include "puredocparser.h"
 #include "qdocdatabase.h"
@@ -301,12 +302,14 @@ void logStartEndMessage(const QLatin1String &startStop, Config &config)
 
     Index files contain documentation metadata used for cross-module linking.
     Index hrefs are relative paths to HTML files, so the index file must be
-    co-located with HTML output for correct link resolution.
+    co-located with HTML output for correct link resolution. The \a plan
+    supplies every entity and example-file location; it was planned before
+    any format rendered, so the export never consults a generator.
 
     Index generation only occurs during the prepare phase (single-exec mode)
     or when not in generate-only mode (dual-exec mode).
  */
-static void generateIndexFile(const Config &config)
+static void generateIndexFile(const Config &config, const LocationPlan &plan)
 {
     if (config.generating())
         return;
@@ -336,22 +339,9 @@ static void generateIndexFile(const Config &config)
     const QString indexFileName = fileBase + ".index"_L1;
     const QString indexPath = outputDir.absoluteFilePath(indexFileName);
 
-    // Adapt the legacy HTML location rules at the orchestration boundary.
-    auto *htmlGenerator = Generator::generatorForFormat(u"HTML"_s);
-    if (!htmlGenerator) {
-        qCWarning(lcQdoc) << "Cannot generate index file: no href generator available"
-                             " (HTML generator missing)";
-        return;
-    }
-
     IndexSerializationContext context;
-    context.documentLocation = [htmlGenerator](const Node *node) {
-        return htmlGenerator->fullDocumentLocation(node);
-    };
-    context.exampleFileLocation = [module = Generator::defaultModuleName(),
-                                   extension = htmlGenerator->fileExtension()](const QString &file) {
-        return Utilities::linkForExampleFile(file, module, extension);
-    };
+    context.documentLocation = [&plan](const Node *node) { return plan.documentLocation(node); };
+    context.exampleFileLocation = [&plan](const QString &file) { return plan.exampleFile(file); };
     context.inclusionPolicy = config.createInclusionPolicy();
     context.project = project;
     context.storeLocationInfo = config.get(CONFIG_LOCATIONINFO).asBool();
@@ -695,6 +685,15 @@ static void processQdocconfFile(const QString &fileName)
     qdb->resolveStuff();
 
     /*
+      Plan publication locations once, before any format renders. The
+      exchange index exports these locations, so they must not depend on
+      which generator runs or on what it writes. The exchange still names
+      HTML pages, so the plan uses the HTML extension.
+    */
+    const LocationPlan locationPlan =
+            LocationPlan::build(LocationRules::fromConfig(config, u"html"_s), qdb->primaryTree());
+
+    /*
       The primary tree is built and all the stuff that needed
       resolving has been resolved. Now traverse the tree and
       generate the documentation output. More than one output
@@ -732,7 +731,7 @@ static void processQdocconfFile(const QString &fileName)
                 .fatal(QStringLiteral("QDoc: None of the configured output formats could be produced; aborting"));
     }
 
-    generateIndexFile(config);
+    generateIndexFile(config, locationPlan);
 
     qCDebug(lcQdoc, "Terminating qdoc classes");
     if (Utilities::debugging())
