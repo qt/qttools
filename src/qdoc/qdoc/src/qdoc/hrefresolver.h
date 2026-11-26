@@ -8,7 +8,6 @@
 
 #include "inclusionpolicy.h"
 
-#include <QtCore/qhash.h>
 #include <QtCore/qstring.h>
 
 #include <functional>
@@ -16,6 +15,7 @@
 
 QT_BEGIN_NAMESPACE
 
+class LocationPlan;
 class Node;
 class QmlTypeNode;
 struct OutputContext;
@@ -33,8 +33,8 @@ using HrefResult = std::variant<QString, HrefSuppressReason>;
 struct HrefResolverConfig
 {
     const OutputContext *context{nullptr};
+    const LocationPlan *plan{nullptr};
     InclusionPolicy inclusionPolicy;
-    std::function<QString(const QString &)> cleanRefFn;
     std::function<const QmlTypeNode *()> qmlTypeContextFn;
 };
 
@@ -48,11 +48,9 @@ public:
     [[nodiscard]] QString fileName(const Node *node) const;
 
 private:
-    [[nodiscard]] QString fileBase(const Node *node) const;
     [[nodiscard]] QString crossModulePrefix(const Node *target, const Node *source) const;
 
     HrefResolverConfig m_config;
-    mutable QHash<const Node *, QString> m_fileBaseCache;
 };
 
 QT_END_NAMESPACE

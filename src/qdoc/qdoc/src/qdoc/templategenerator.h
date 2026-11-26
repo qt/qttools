@@ -9,6 +9,7 @@
 #include "outputproducer.h"
 #include "outputcontext.h"
 #include "filesystem/fileresolver.h"
+#include "locationplan.h"
 
 #include <QtCore/QStringList>
 
@@ -103,6 +104,7 @@ private:
     std::unique_ptr<FileDocumentWriter> m_writer;
     QStringList m_documentNames;
     std::optional<OutputContext> m_context;
+    std::optional<LocationPlan> m_locationPlan;
     QString m_templateDir;
     QString m_fileExtension = QStringLiteral("html");
     std::unique_ptr<HrefResolver> m_hrefResolver;
