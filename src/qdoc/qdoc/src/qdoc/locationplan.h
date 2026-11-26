@@ -46,6 +46,7 @@ public:
     [[nodiscard]] static LocationPlan build(LocationRules rules, const Tree *tree);
     [[nodiscard]] static QString resolveDocumentLocation(const Node *node, const FileBase &fileBase,
                                                         const QString &fileExtension);
+    [[nodiscard]] static QString resolveFragment(const Node *node);
 
     [[nodiscard]] const LocationRules &rules() const { return m_rules; }
     [[nodiscard]] qsizetype plannedCount() const { return m_entities.size(); }
@@ -53,6 +54,7 @@ public:
     [[nodiscard]] QString documentLocation(const Node *node) const;
     [[nodiscard]] QString exampleFile(const QString &file) const;
     [[nodiscard]] QString fileBase(const Node *node) const;
+    [[nodiscard]] QString fileName(const Node *node) const;
 
 private:
     explicit LocationPlan(LocationRules rules);

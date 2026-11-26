@@ -5,31 +5,29 @@
 
 #ifdef QDOC_TEMPLATE_GENERATOR_ENABLED
 
-#include "anchorid.h"
 #include "collectionnode.h"
 #include "inclusionfilter.h"
+#include "locationplan.h"
 #include "outputcontext.h"
 #include "qmltypenode.h"
 #include "tree.h"
-#include "utilities.h"
 
 #include <QtCore/qdir.h>
-#include <QtCore/qfileinfo.h>
 
 QT_BEGIN_NAMESPACE
+
+using namespace Qt::StringLiterals;
 
 /*!
     \struct HrefResolverConfig
     \internal
     \brief Configuration for HrefResolver URL computation.
 
-    The non-owning \c context pointer is the single source of truth for
-    output layout (project name, file extension, per-genus prefixes and
-    suffixes, subdir usage, diagnostic gating). It must outlive the
+    The non-owning \c context pointer supplies the output directory and
+    diagnostic gating used for cross-module prefixes and warnings. The
+    non-owning \c plan pointer supplies every page name and anchor, so the
+    resolver never derives a location of its own. Both must outlive the
     HrefResolver.
-
-    The \c cleanRefFn callback sanitizes anchor references. It
-    corresponds to Generator::cleanRef() in the legacy path.
 
     The \c qmlTypeContextFn callback returns the current QML type
     being documented, enabling property inheritance resolution for
@@ -42,10 +40,13 @@ QT_BEGIN_NAMESPACE
 /*!
     \class HrefResolver
     \internal
-    \brief Computes URLs for documentation nodes without Generator dependencies.
+    \brief Computes URLs for documentation nodes from the planned locations.
 
-    Not thread-safe: the mutable fileBase cache is written from const
-    methods. Create one instance per thread or synchronize externally.
+    Page names and anchors come from the LocationPlan the configuration
+    names; this class adds the link policy on top: inclusion filtering,
+    same-page suppression, the remapping of abstract QML type members onto
+    the inheriting type's page, and the relative prefix that reaches
+    another module's output directory.
 */
 
 HrefResolver::HrefResolver(const HrefResolverConfig &config)
@@ -54,100 +55,24 @@ HrefResolver::HrefResolver(const HrefResolverConfig &config)
 }
 
 /*!
-    Computes the filename stem for \a node without mutating the node.
-    Results are cached in m_fileBaseCache to avoid recomputation.
-
-    This mirrors Generator::fileBase() but uses an external QHash cache
-    instead of const_cast on the Node.
-
-    Like HtmlGenerator::fileBase(), the stem of a deprecated
-    non-aggregate node (a member or a page) carries an "-obsolete"
-    suffix. Deprecated members are documented on their aggregate's
-    obsolete sub-page, so links to them must use the suffixed name to
-    resolve there. Aggregates keep their own page name.
-*/
-QString HrefResolver::fileBase(const Node *node) const
-{
-    const bool obsoleteFileBase = !node->isAggregate() && node->isDeprecated();
-
-    if (!node->isPageNode() && !node->isCollectionNode()) {
-        node = node->parent();
-        if (!node)
-            return {};
-    }
-
-    QString result;
-    if (node->hasFileNameBase()) {
-        result = node->fileNameBase();
-    } else {
-        auto it = m_fileBaseCache.constFind(node);
-        if (it != m_fileBaseCache.constEnd()) {
-            result = it.value();
-        } else {
-            const OutputContext *ctx = m_config.context;
-            result = Utilities::computeFileBase(
-                    node, ctx->project,
-                    [ctx](const Node *n) -> QString {
-                        // A collection page carries no genus prefix: the QML
-                        // module page is written as <name>-qmlmodule, so a
-                        // link must not name qml-<name>-qmlmodule.
-                        if (n->isCollectionNode())
-                            return {};
-                        return ctx->outputPrefix(n->genus());
-                    },
-                    [ctx](const Node *n) { return ctx->outputSuffix(n->genus()); });
-            m_fileBaseCache.insert(node, result);
-        }
-    }
-
-    if (obsoleteFileBase)
-        result += "-obsolete"_L1;
-    return result;
-}
-
-/*!
-    Computes the output filename for \a node. Returns the node's
-    explicit URL if one is set, otherwise constructs a filename
-    from fileBase() and the configured file extension.
-
-    This mirrors Generator::fileName() without depending on a
-    Generator instance.
+    Returns the planned output file name for \a node: its explicit URL if
+    one is set, otherwise the page name the LocationPlan assigned.
 */
 QString HrefResolver::fileName(const Node *node) const
 {
-    if (!node->url().isEmpty())
-        return node->url();
-
-    const auto base = fileBase(node);
-    if (base.isEmpty())
-        return {};
-
-    if (node->isTextPageNode() && !node->isCollectionNode()) {
-        QFileInfo originalName(node->name());
-        QString suffix = originalName.suffix();
-        if (!suffix.isEmpty() && suffix != "html"_L1)
-            return base + '.'_L1 + suffix;
-    }
-
-    return base + '.'_L1 + m_config.context->fileExtension;
+    return m_config.plan->fileName(node);
 }
 
 /*!
-    Computes the anchor fragment for \a node based on its type.
-    Returns an empty string for page-level nodes that don't need
-    anchors.
+    Returns the planned anchor fragment for \a node, or an empty string for
+    a page-level node or an anonymous shared comment.
 
-    Delegates to the free function computeAnchorId() for node-type
-    dispatch, then applies the configured cleanRefFn for sanitization.
-    This keeps the shared anchor logic generator-agnostic while
-    allowing each caller to control cleanup policy.
+    Headings and links both ask here, so the id a template emits for a
+    member is the fragment every planned location names.
 */
 QString HrefResolver::anchorForNode(const Node *node) const
 {
-    const QString ref = computeAnchorId(node);
-    if (ref.isEmpty())
-        return ref;
-    return m_config.cleanRefFn ? m_config.cleanRefFn(ref) : ref;
+    return LocationPlan::resolveFragment(node);
 }
 
 /*!
@@ -235,12 +160,12 @@ HrefResult HrefResolver::hrefForNode(const Node *node, const Node *relative) con
         if (qmlContext) {
             if (qmlContext->inherits(node->parent())) {
                 fn = fileName(qmlContext);
-                // fileBase() gives a deprecated member an "-obsolete"
-                // suffix so it resolves to the type's obsolete sub-page.
-                // The remap above replaced that stem with the type's main
-                // page name, so re-apply the suffix when the member is
-                // deprecated and the target is a computed name rather than
-                // an explicit \url.
+                // The plan gives a deprecated member an "-obsolete" suffix
+                // so it resolves to the type's obsolete sub-page. The remap
+                // above replaced that stem with the type's main page name,
+                // so re-apply the suffix when the member is deprecated and
+                // the target is a computed name rather than an explicit
+                // \url.
                 if (!node->isAggregate() && node->isDeprecated()
                         && qmlContext->url().isEmpty()) {
                     const QString ext = '.'_L1 + m_config.context->fileExtension;

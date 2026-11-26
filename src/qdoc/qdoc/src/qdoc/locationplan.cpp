@@ -14,6 +14,8 @@
 #include "typedefnode.h"
 #include "utilities.h"
 
+#include <QtCore/qfileinfo.h>
+
 QT_BEGIN_NAMESPACE
 
 using namespace Qt::StringLiterals;
@@ -113,6 +115,93 @@ QString genusKey(const Node *node)
         return u"QML"_s;
     case Genus::CPP:
         return u"CPP"_s;
+    default:
+        return {};
+    }
+}
+
+/*
+    The entity whose page and anchor \a node is documented under. A function
+    that only exists to document a property resolves to that property, and a
+    typedef that names an enum's underlying type resolves to that enum.
+*/
+const Node *locationTarget(const Node *node)
+{
+    if (node->isFunction()) {
+        const auto *fn = static_cast<const FunctionNode *>(node);
+        switch (fn->metaness()) {
+        case Metaness::QmlSignal:
+        case Metaness::QmlSignalHandler:
+        case Metaness::QmlMethod:
+            return node;
+        default:
+            break;
+        }
+        if (fn->isDtor())
+            return node;
+        if (const auto *p = fn->primaryAssociatedProperty(); p && fn->doc().isEmpty())
+            return p;
+        return node;
+    }
+    if (node->nodeType() == NodeType::Typedef) {
+        const auto *tdef = static_cast<const TypedefNode *>(node);
+        if (tdef->associatedEnum())
+            return tdef->associatedEnum();
+    }
+    return node;
+}
+
+/*
+    The anchor of \a node on its page, without a separator and without
+    following redirects. Page-level entities have none.
+*/
+QString fragmentOf(const Node *node)
+{
+    switch (node->nodeType()) {
+    case NodeType::Function: {
+        const auto *fn = static_cast<const FunctionNode *>(node);
+        switch (fn->metaness()) {
+        case Metaness::QmlSignal:
+            return node->name() + "-signal"_L1;
+        case Metaness::QmlSignalHandler:
+            return node->name() + "-signal-handler"_L1;
+        case Metaness::QmlMethod: {
+            QString ref = node->name() + "-method"_L1;
+            if (fn->overloadNumber() > 0)
+                ref += u'-' + QString::number(fn->overloadNumber());
+            return ref;
+        }
+        default:
+            if (fn->isDtor())
+                return "dtor."_L1 + fn->name().mid(1);
+            if (fn->overloadNumber() > 0)
+                return TextUtils::cleanAnchorRef(fn->name()) + u'-'
+                        + QString::number(fn->overloadNumber());
+            return TextUtils::cleanAnchorRef(fn->name());
+        }
+    }
+    /*
+      Use node->name() instead of the file base as the latter is
+      lower-case. For HTML anchors, we need to preserve the case.
+    */
+    case NodeType::Enum:
+    case NodeType::QmlEnum:
+        return node->name() + "-enum"_L1;
+    case NodeType::Typedef:
+    case NodeType::TypeAlias:
+        return node->name() + "-typedef"_L1;
+    case NodeType::Property:
+        return node->name() + "-prop"_L1;
+    case NodeType::SharedComment:
+        if (!node->isPropertyGroup())
+            return {};
+        Q_FALLTHROUGH();
+    case NodeType::QmlProperty:
+        if (node->isAttached())
+            return node->name() + "-attached-prop"_L1;
+        return node->name() + "-prop"_L1;
+    case NodeType::Variable:
+        return node->name() + "-var"_L1;
     default:
         return {};
     }
@@ -222,8 +311,9 @@ LocationPlan LocationPlan::build(LocationRules rules, const Tree *tree)
     that only document a property resolve to that property's anchor.
     Overloaded C++ and QML methods carry their overload number, as the
     rendered headings do, so a location names one overload and not the
-    first one that shares the name. Returns an empty string for an entity
-    that has no page of its own.
+    first one that shares the name. The fragment is the one
+    resolveFragment() returns. Returns an empty string for an entity that
+    has no page of its own.
 */
 QString LocationPlan::resolveDocumentLocation(const Node *node, const FileBase &fileBase,
                                               const QString &fileExtension)
@@ -232,9 +322,10 @@ QString LocationPlan::resolveDocumentLocation(const Node *node, const FileBase &
         return QString();
     if (!node->url().isEmpty())
         return node->url();
+    if (const Node *target = locationTarget(node); target != node)
+        return resolveDocumentLocation(target, fileBase, fileExtension);
 
     QString parentName;
-    QString anchorRef;
 
     if (node->isNamespace()) {
         /*
@@ -252,9 +343,7 @@ QString LocationPlan::resolveDocumentLocation(const Node *node, const FileBase &
     } else if (fileBase(node).isEmpty())
         return QString();
 
-    Node *parentNode = nullptr;
-
-    if ((parentNode = node->parent())) {
+    if (node->parent()) {
         // use the parent's name unless the parent is the root namespace
         if (!node->parent()->isNamespace() || !node->parent()->name().isEmpty())
             parentName = resolveDocumentLocation(node->parent(), fileBase, fileExtension);
@@ -267,67 +356,6 @@ QString LocationPlan::resolveDocumentLocation(const Node *node, const FileBase &
     case NodeType::Namespace:
     case NodeType::Proxy:
         parentName = fileBase(node) + QLatin1Char('.') + fileExtension;
-        break;
-    case NodeType::Function: {
-        const auto *fn = static_cast<const FunctionNode *>(node);
-        switch (fn->metaness()) {
-        case Metaness::QmlSignal:
-            anchorRef = QLatin1Char('#') + node->name() + "-signal";
-            break;
-        case Metaness::QmlSignalHandler:
-            anchorRef = QLatin1Char('#') + node->name() + "-signal-handler";
-            break;
-        case Metaness::QmlMethod:
-            anchorRef = QLatin1Char('#') + node->name() + "-method";
-            if (fn->overloadNumber() > 0)
-                anchorRef += QLatin1Char('-') + QString::number(fn->overloadNumber());
-            break;
-        default:
-            if (fn->isDtor())
-                anchorRef = "#dtor." + fn->name().mid(1);
-            else if (const auto *p = fn->primaryAssociatedProperty(); p && fn->doc().isEmpty())
-                return resolveDocumentLocation(p, fileBase, fileExtension);
-            else if (fn->overloadNumber() > 0)
-                anchorRef = QLatin1Char('#') + TextUtils::cleanAnchorRef(fn->name())
-                        + QLatin1Char('-') + QString::number(fn->overloadNumber());
-            else
-                anchorRef = QLatin1Char('#') + TextUtils::cleanAnchorRef(fn->name());
-            break;
-        }
-        break;
-    }
-    /*
-      Use node->name() instead of fileBase(node) as
-      the latter returns the name in lower-case. For
-      HTML anchors, we need to preserve the case.
-    */
-    case NodeType::Enum:
-    case NodeType::QmlEnum:
-        anchorRef = QLatin1Char('#') + node->name() + "-enum";
-        break;
-    case NodeType::Typedef: {
-        const auto *tdef = static_cast<const TypedefNode *>(node);
-        if (tdef->associatedEnum())
-            return resolveDocumentLocation(tdef->associatedEnum(), fileBase, fileExtension);
-    } Q_FALLTHROUGH();
-    case NodeType::TypeAlias:
-        anchorRef = QLatin1Char('#') + node->name() + "-typedef";
-        break;
-    case NodeType::Property:
-        anchorRef = QLatin1Char('#') + node->name() + "-prop";
-        break;
-    case NodeType::SharedComment: {
-        if (!node->isPropertyGroup())
-            break;
-    } Q_FALLTHROUGH();
-    case NodeType::QmlProperty:
-        if (node->isAttached())
-            anchorRef = QLatin1Char('#') + node->name() + "-attached-prop";
-        else
-            anchorRef = QLatin1Char('#') + node->name() + "-prop";
-        break;
-    case NodeType::Variable:
-        anchorRef = QLatin1Char('#') + node->name() + "-var";
         break;
     case NodeType::QmlType:
     case NodeType::Page:
@@ -344,10 +372,29 @@ QString LocationPlan::resolveDocumentLocation(const Node *node, const FileBase &
         break;
     }
 
+    const QString fragment = fragmentOf(node);
+    const QString anchorRef = fragment.isEmpty() ? QString() : u'#' + fragment;
+
     if (!node->isPageNode() && node->isDeprecated())
         parentName.replace(u'.' + fileExtension, "-obsolete."_L1 + fileExtension);
 
     return parentName.toLower() + anchorRef;
+}
+
+/*!
+    Resolves the anchor fragment of \a node on its page, without the
+    separator, following the same redirects as resolveDocumentLocation().
+    Returns an empty string for an entity that is a page of its own or has
+    no anchor, such as an anonymous shared comment.
+
+    Rendered headings and planned locations both take their ids from here,
+    so a link planned for an entity lands on the heading the page emits.
+*/
+QString LocationPlan::resolveFragment(const Node *node)
+{
+    if (node == nullptr)
+        return QString();
+    return fragmentOf(locationTarget(node));
 }
 
 /*!
@@ -411,6 +458,30 @@ QString LocationPlan::fileBase(const Node *node) const
     if (obsolete)
         result += "-obsolete"_L1;
     return result;
+}
+
+/*!
+    Returns the file name of the page that documents \a node: its explicit
+    URL if it has one, otherwise fileBase() with the format's extension.
+
+    A text page whose name carries an explicit extension other than HTML
+    keeps that extension, as Generator::fileName() does, so a page the author
+    named with a suffix is written and linked under that suffix. Returns an
+    empty string when the node has no file base.
+*/
+QString LocationPlan::fileName(const Node *node) const
+{
+    if (!node->url().isEmpty())
+        return node->url();
+    const QString base = fileBase(node);
+    if (base.isEmpty())
+        return {};
+    if (node->isTextPageNode() && !node->isCollectionNode()) {
+        const QString suffix = QFileInfo(node->name()).suffix();
+        if (!suffix.isEmpty() && suffix != "html"_L1)
+            return base + u'.' + suffix;
+    }
+    return base + u'.' + m_rules.fileExtension;
 }
 
 void LocationPlan::record(const Node *node)

@@ -218,10 +218,19 @@ void TemplateGenerator::prepare()
 
     copyAssets();
 
+    // Plan every page name and anchor of this format before rendering, so
+    // links, headings and exchange metadata share one answer.
+    LocationRules rules;
+    rules.fileExtension = m_fileExtension;
+    rules.project = m_context->project;
+    rules.outputPrefixes = m_context->outputPrefixes;
+    rules.outputSuffixes = m_context->outputSuffixes;
+    m_locationPlan.emplace(LocationPlan::build(std::move(rules), m_qdb.primaryTree()));
+
     HrefResolverConfig hrefConfig;
     hrefConfig.context = &*m_context;
+    hrefConfig.plan = &*m_locationPlan;
     hrefConfig.inclusionPolicy = config.createInclusionPolicy();
-    hrefConfig.cleanRefFn = [](const QString &ref) { return Generator::cleanRef(ref); };
     hrefConfig.qmlTypeContextFn = []() -> const QmlTypeNode * {
         return Generator::qmlTypeContext();
     };
@@ -313,24 +322,7 @@ QString TemplateGenerator::currentDocumentName() const
 
 QString TemplateGenerator::fileName(const Node *node) const
 {
-    if (!node->url().isEmpty())
-        return node->url();
-
-    // Special case for simple page nodes (\page commands) with explicit
-    // non-.html extensions. Use the normalized fileBase() but preserve
-    // user specified extension
-    if (node->isTextPageNode() && !node->isCollectionNode()) {
-        QFileInfo originalName(node->name());
-        QString suffix = originalName.suffix();
-        if (!suffix.isEmpty() && suffix != "html"_L1) {
-            // User specified a non-.html extension - use normalized base + original extension
-            QString name = fileBase(node);
-            return name + '.'_L1 + suffix;
-        }
-    }
-
-    QString name = fileBase(node) + '.'_L1;
-    return name + m_fileExtension;
+    return m_locationPlan->fileName(node);
 }
 
 void TemplateGenerator::generateCollectionNode(CollectionNode *cn, CodeMarker *marker)
@@ -714,42 +706,13 @@ static void processDocumentBlocks(IR::ListExpander *expander, LinkResolver *reso
 
 /*!
     \internal
-    Computes the base filename for a node, delegating the core computation
-    to Utilities::computeFileBase().
-
-    This handles caching and adapts the TemplateGenerator's OutputContext-based
-    prefix/suffix lookup to the shared interface.
-
-    Like the legacy generators, the output name of a deprecated
-    non-aggregate node (a member or a page) carries an "-obsolete"
-    suffix, so links computed through HrefResolver resolve to the file
-    this generator writes. Aggregates keep their own page name.
+    Returns the planned file name stem of the page that documents \a node.
+    See LocationPlan::fileBase() for the rules, including the \c{-obsolete}
+    suffix of deprecated members.
 */
 QString TemplateGenerator::fileBase(const Node *node) const
 {
-    const bool obsoleteFileBase = !node->isAggregate() && node->isDeprecated();
-
-    if (!node->isPageNode() && !node->isCollectionNode())
-        node = node->parent();
-
-    QString result;
-    if (node->hasFileNameBase()) {
-        result = node->fileNameBase();
-    } else {
-        result = Utilities::computeFileBase(
-                node, m_context->project,
-                [this](const Node *n) -> QString {
-                    if (n->isCollectionNode())
-                        return {};
-                    return m_context->outputPrefix(n->genus());
-                },
-                [this](const Node *n) { return m_context->outputSuffix(n->genus()); });
-        const_cast<Node *>(node)->setFileNameBase(result);
-    }
-
-    if (obsoleteFileBase)
-        result += "-obsolete"_L1;
-    return result;
+    return m_locationPlan->fileBase(node);
 }
 
 /*!
