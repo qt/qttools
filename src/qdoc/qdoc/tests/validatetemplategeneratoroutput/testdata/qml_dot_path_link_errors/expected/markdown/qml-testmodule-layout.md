@@ -1,4 +1,4 @@
-[Test Module](qml-testmodule-qmlmodule.md)> Layout
+[Test Module](testmodule-qmlmodule.md)> Layout
 
 **Contents**
 
@@ -36,8 +36,8 @@ The same links with a forced QML genus:
 - [OtherModule.Button.text](qml-othermodule-button.md#text-prop)
 
 Bracket options precede a link target; brackets written after the target are ordinary text (and the module name autolinks):
-- [Layout.fillHeight](qml-testmodule-layout.md#fillHeight-prop) [[TestModule](qml-testmodule-qmlmodule.md)]
-- [Layout.values.integer](qml-testmodule-layout.md#values.integer-prop) [[TestModule](qml-testmodule-qmlmodule.md)]
+- [Layout.fillHeight](qml-testmodule-layout.md#fillHeight-prop) [[TestModule](testmodule-qmlmodule.md)]
+- [Layout.values.integer](qml-testmodule-layout.md#values.integer-prop) [[TestModule](testmodule-qmlmodule.md)]
 
 A fragment into the documentation of a member of the competing type:
 - [OtherModule.Layout#Details](qml-othermodule-layout.md#details-section)
@@ -46,7 +46,7 @@ Links that must fail:
 - Layout.missingProperty
 - Layout.fillHeight
 - Layout.fillHeight#NoSection
-- Layout.stretch [[TestModule](qml-testmodule-qmlmodule.md)]
+- Layout.stretch [[TestModule](testmodule-qmlmodule.md)]
 
 
 
