@@ -441,7 +441,7 @@
             <type>void</type>
             <name>name</name>
             <anchorfile>qml-qdoc-test-abstractparent.html</anchorfile>
-            <anchor>name-method</anchor>
+            <anchor>name-method-1</anchor>
             <arglist>(Child child, name)</arglist>
         </member>
         <member kind="function" protection="public" virtualness="non" static="no">
