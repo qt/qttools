@@ -1,4 +1,4 @@
-[Qt Lottie Vector Image Helpers QML Types](qml-qt-labs-lottieqt-vectorimagehelpers-qmlmodule.md)> LayerItem
+[Qt Lottie Vector Image Helpers QML Types](qt-labs-lottieqt-vectorimagehelpers-qmlmodule.md)> LayerItem
 
 **Contents**
 

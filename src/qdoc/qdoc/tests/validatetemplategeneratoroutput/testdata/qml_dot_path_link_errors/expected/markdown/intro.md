@@ -17,7 +17,7 @@ Names that are not QML dot paths:
 An unqualified dot-path link outside a QML context: both modules document a Layout type, so the name is ambiguous and the link must fail:
 - Layout.fillHeight
 
-Ordinary autolinks: Panel and [OtherModule](qml-othermodule-qmlmodule.md).Layout.
+Ordinary autolinks: Panel and [OtherModule](othermodule-qmlmodule.md).Layout.
 
 
 ---

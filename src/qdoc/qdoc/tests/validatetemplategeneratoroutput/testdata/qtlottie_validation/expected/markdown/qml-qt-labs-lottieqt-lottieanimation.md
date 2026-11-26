@@ -1,4 +1,4 @@
-[Qt Lottie Animation QML Types](qml-qt-labs-lottieqt-qmlmodule.md)> LottieAnimation
+[Qt Lottie Animation QML Types](qt-labs-lottieqt-qmlmodule.md)> LottieAnimation
 
 **Contents**
 

@@ -87,7 +87,14 @@ QString HrefResolver::fileBase(const Node *node) const
             const OutputContext *ctx = m_config.context;
             result = Utilities::computeFileBase(
                     node, ctx->project,
-                    [ctx](const Node *n) { return ctx->outputPrefix(n->genus()); },
+                    [ctx](const Node *n) -> QString {
+                        // A collection page carries no genus prefix: the QML
+                        // module page is written as <name>-qmlmodule, so a
+                        // link must not name qml-<name>-qmlmodule.
+                        if (n->isCollectionNode())
+                            return {};
+                        return ctx->outputPrefix(n->genus());
+                    },
                     [ctx](const Node *n) { return ctx->outputSuffix(n->genus()); });
             m_fileBaseCache.insert(node, result);
         }

@@ -14,7 +14,7 @@ Names that are not QML dot paths: a protocol URL and a file name. The notes page
 - [layout.intro.html](layout-intro.md)
 - [Layout.fillHeight notes](notes.md)
 
-Ordinary autolinks: Panel and [OtherModule](qml-othermodule-qmlmodule.md).Layout.
+Ordinary autolinks: Panel and [OtherModule](othermodule-qmlmodule.md).Layout.
 
 
 ---
