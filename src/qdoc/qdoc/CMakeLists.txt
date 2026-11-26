@@ -138,6 +138,7 @@ set(qdoc_sources
     src/qdoc/inclusionpolicy.h
     src/qdoc/indexserializationcontext.h
     src/qdoc/location.cpp
+    src/qdoc/locationplan.cpp
     src/qdoc/main.cpp
     src/qdoc/manifestwriter.cpp
     src/qdoc/namespacenode.cpp
