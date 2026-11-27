@@ -163,6 +163,7 @@ bool TSReader::read(Translator &translator)
     static const QString strcatalog = u"catalog"_s;
     static const QString strcomment = u"comment"_s;
     static const QString strcontext = u"context"_s;
+    static const QString strlabel = u"label"_s;
     static const QString strdependencies = u"dependencies"_s;
     static const QString strdependency = u"dependency"_s;
     static const QString strextracomment = u"extracomment"_s;
@@ -303,6 +304,8 @@ bool TSReader::read(Translator &translator)
                                 } else if (elementStarts(strtranslatorcomment)) {
                                     // <translatorcomment>...</translatorcomment>
                                     msg.setTranslatorComment(readContents());
+                                } else if (elementStarts(strlabel)) {
+                                    readContents();
                                 } else if (elementStarts(strlocation)) {
                                     // <location/>
                                     maybeAbsolute = true;

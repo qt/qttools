@@ -1173,8 +1173,15 @@ void Generator::generateSince(const Node *node, CodeMarker *marker)
 {
     if (!node->since().isEmpty()) {
         Text text;
-        text << Atom::ParaLeft << "This " << typeString(node) << " was introduced in "
-             << formatSince(node) << "." << Atom::ParaRight;
+        if (node->isSharedCommentNode()) {
+            const auto &collective = static_cast<const SharedCommentNode *>(node)->collective();
+            QString typeStr = collective.size() > 1 ? typeString(collective.first()) + "s" : typeString(node);
+            text << Atom::ParaLeft << "These " << typeStr << " were introduced in "
+                 << formatSince(node) << "." << Atom::ParaRight;
+        } else {
+            text << Atom::ParaLeft << "This " << typeString(node) << " was introduced in "
+                 << formatSince(node) << "." << Atom::ParaRight;
+        }
         generateText(text, node, marker);
     }
 }
@@ -2253,6 +2260,8 @@ QString Generator::typeString(const Node *node)
     case Node::Module:
     case Node::QmlModule:
         return "module";
+    case Node::Variable:
+        return "variable";
     case Node::SharedComment: {
         const auto &collective = static_cast<const SharedCommentNode *>(node)->collective();
         return collective.first()->nodeTypeString();
