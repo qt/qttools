@@ -263,6 +263,10 @@ const Atom *ContentBuilder::skipFormatIfBlock(const Atom *atom)
 */
 const Atom *ContentBuilder::dispatchAtom(const Atom *atom)
 {
+    if (atom->type() == Atom::DeprecatedLeft)
+        return atom->find(Atom::DeprecatedRight);
+    if (atom->type() == Atom::DeprecatedRight)
+        return atom;
     if (atom->type() == Atom::BriefLeft) {
         m_inBrief = true;
         if (m_briefHandling == BriefHandling::Include)

@@ -128,6 +128,11 @@ Text Doc::briefText(bool inclusive) const
     return body().subText(Atom::BriefLeft, Atom::BriefRight, nullptr, inclusive);
 }
 
+Text Doc::deprecationText() const
+{
+    return body().subText(Atom::DeprecatedLeft, Atom::DeprecatedRight);
+}
+
 Text Doc::trimmedBriefText(const QString &className) const
 {
     QString classNameOnly = className;

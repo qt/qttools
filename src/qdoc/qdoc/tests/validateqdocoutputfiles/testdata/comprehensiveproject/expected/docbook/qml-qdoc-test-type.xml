@@ -258,8 +258,7 @@
 </db:section>
 <db:section xml:id="futureDeprecated-method">
 <db:title>[until 6.3] void futureDeprecated()</db:title>
-<db:para>This method is scheduled for deprecation in version 6.3.</db:para>
-<db:para>Use something else instead.</db:para>
+<db:para>This method is scheduled for deprecation in version 6.3. Use something else instead.</db:para>
 <db:para>This is a method that's marked for deprecation in a future version.</db:para>
 </db:section>
 <db:section xml:id="setType-method">
@@ -282,8 +281,7 @@
 <db:title>Obsolete Method Documentation</db:title>
 <db:section xml:id="deprecatedMethod-method">
 <db:title>[deprecated in 6.2] list&lt;int&gt; deprecatedMethod()</db:title>
-<db:para>This method is deprecated since QDoc.Test 6.2. We strongly advise against using it in new code.</db:para>
-<db:para>This method has no replacement.</db:para>
+<db:para>This method is deprecated since QDoc.Test 6.2. We strongly advise against using it in new code. This method has no replacement.</db:para>
 <db:para>This is a method that should include information about being deprecated and that it has been so since 6.2 in its docs.</db:para>
 </db:section>
 </db:section>

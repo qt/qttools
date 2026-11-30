@@ -45,6 +45,7 @@ struct SharedDetailGroup {
     QString deprecatedSince;
     QString typeNoun;
     QString deprecatedSinceQualified;
+    QList<ContentBlock> deprecationNote;
     QList<ContentBlock> body;
     QList<ContentBlock> alsoList;
     [[nodiscard]] QJsonObject toJson() const;
@@ -64,6 +65,7 @@ struct MemberIR {
     QString deprecatedSince;
     QString typeNoun;
     QString deprecatedSinceQualified;
+    QList<ContentBlock> deprecationNote;
 
     QList<ParameterIR> parameters;
     int overloadNumber { 0 };

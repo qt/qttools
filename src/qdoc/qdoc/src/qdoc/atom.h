@@ -34,6 +34,8 @@ public:
         CodeQuoteCommand,
         ComparesLeft,
         ComparesRight,
+        DeprecatedLeft,
+        DeprecatedRight,
         DetailsLeft,
         DetailsRight,
         DetailsSummaryLeft,

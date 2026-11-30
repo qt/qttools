@@ -219,6 +219,14 @@ void WebXMLGenerator::append(QXmlStreamWriter &writer, Node *node)
 
     m_inLink = m_inSectionHeading = m_hasQuotingInformation = false;
 
+    if (const Text reason = effectiveDoc.deprecationText(); !reason.isEmpty()) {
+        writer.writeStartElement("deprecated"_L1);
+        const Atom *atom = reason.firstAtom();
+        while (atom)
+            atom = addAtomElements(writer, atom, node, marker_);
+        writer.writeEndElement(); // deprecated
+    }
+
     const Atom *atom = effectiveDoc.body().firstAtom();
     while (atom)
         atom = addAtomElements(writer, atom, node, marker_);
@@ -324,6 +332,12 @@ const Atom *WebXMLGenerator::addAtomElements(QXmlStreamWriter &writer, const Ato
         break;
     }
     case Atom::BaseName:
+        break;
+    case Atom::DeprecatedLeft: {
+        const Atom *end = atom->find(Atom::DeprecatedRight);
+        return end ? end->next() : nullptr;
+    }
+    case Atom::DeprecatedRight:
         break;
     case Atom::BriefLeft:
 

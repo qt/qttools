@@ -55,6 +55,7 @@ public:
     [[nodiscard]] const Text &body() const;
     [[nodiscard]] const Text &title() const;
     [[nodiscard]] Text briefText(bool inclusive = false) const;
+    [[nodiscard]] Text deprecationText() const;
     [[nodiscard]] Text trimmedBriefText(const QString &className) const;
     [[nodiscard]] Text legaleseText() const;
     [[nodiscard]] QSet<QString> parameterNames() const;

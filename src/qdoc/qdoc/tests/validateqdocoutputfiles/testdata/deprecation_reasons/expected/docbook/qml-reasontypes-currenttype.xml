@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<db:article xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+<db:info>
+<db:title>CurrentType QML Type</db:title>
+<db:productname>DeprecationReasons</db:productname>
+<db:titleabbrev>Deprecation reason boundaries and rich text</db:titleabbrev>
+<db:abstract>
+<db:para>The replacement QML type.</db:para>
+</db:abstract>
+</db:info>
+<db:variablelist>
+<db:varlistentry>
+<db:term>Import Statement</db:term>
+<db:listitem>
+<db:para>import ReasonTypes</db:para>
+</db:listitem>
+</db:varlistentry>
+</db:variablelist>
+<db:section xml:id="details">
+<db:title>Detailed Description</db:title>
+</db:section>
+<db:section xml:id="property-documentation">
+<db:title>Property Documentation</db:title>
+<db:section xml:id="replacement-prop">
+<db:title>replacement : int</db:title>
+<db:para>The replacement property.</db:para>
+</db:section>
+</db:section>
+<db:section xml:id="obsolete">
+<db:title>Obsolete Members for CurrentType</db:title>
+<db:para><db:emphasis role="bold">The following members of QML type <db:link xlink:href="qml-reasontypes-currenttype.xml">CurrentType</db:link> are deprecated.</db:emphasis> We strongly advise against using them in new code.</db:para>
+<db:section xml:id="obsolete-property-documentation">
+<db:title>Obsolete Property Documentation</db:title>
+<db:section xml:id="first-prop">
+<db:title>[deprecated in 1.0] first : int</db:title>
+<db:bridgehead renderas="sect2">[deprecated in 1.0] second : int</db:bridgehead><db:para>These properties are deprecated since ReasonTypes 1.0. We strongly advise against using them in new code. Use <db:link xlink:href="qml-reasontypes-currenttype.xml#replacement-prop">CurrentType::replacement</db:link> instead.</db:para>
+<db:para>The shared property description stays in the body.</db:para>
+</db:section>
+</db:section>
+</db:section>
+</db:article>

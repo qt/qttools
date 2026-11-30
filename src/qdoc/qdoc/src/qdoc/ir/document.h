@@ -217,6 +217,7 @@ struct Document
                                 // (e.g., "class"), empty when no sentence applies
     QString deprecatedSinceQualified; // Module-qualified deprecation version
                                        // for QML nodes, empty when no sentence applies
+    QList<ContentBlock> deprecationNote; // Rich-text reason, separate from the body
     QString brief;              // Brief description
 
     // Content
@@ -250,4 +251,3 @@ struct Document
 QT_END_NAMESPACE
 
 #endif // QDOC_IR_DOCUMENT_H
-

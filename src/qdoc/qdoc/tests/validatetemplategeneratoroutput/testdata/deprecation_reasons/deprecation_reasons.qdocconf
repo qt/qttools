@@ -1,0 +1,10 @@
+include(../../../validateqdocoutputfiles/testdata/deprecation_reasons/deprecation_reasons.qdocconf)
+
+outputformats = TemplateHTML TemplateMarkdown
+TemplateHTML.nosubdirs = true
+TemplateHTML.outputsubdir = html
+TemplateHTML.extension = html
+TemplateHTML.stylesheet = false
+TemplateMarkdown.nosubdirs = true
+TemplateMarkdown.outputsubdir = markdown
+TemplateMarkdown.extension = md

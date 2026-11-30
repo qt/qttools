@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<db:article xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+<db:info>
+<db:title>Old Overview</db:title>
+<db:productname>DeprecationReasons</db:productname>
+<db:titleabbrev>Deprecation reason boundaries and rich text</db:titleabbrev>
+<db:abstract>
+<db:para>This documentation is deprecated since 6.2. We strongly advise against using it in new code. See <db:link xlink:href="reasoncases.xml">ReasonCases</db:link> instead.</db:para>
+</db:abstract>
+</db:info>
+<db:para>The overview description stays in the body.</db:para>
+</db:article>

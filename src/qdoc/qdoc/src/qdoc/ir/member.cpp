@@ -207,6 +207,12 @@ QJsonObject SharedDetailGroup::toJson() const
         json["typeNoun"_L1] = typeNoun;
     if (!deprecatedSinceQualified.isEmpty())
         json["deprecatedSinceQualified"_L1] = deprecatedSinceQualified;
+    if (!deprecationNote.isEmpty()) {
+        QJsonArray note;
+        for (const auto &block : deprecationNote)
+            note.append(block.toJson());
+        json["deprecationNote"_L1] = note;
+    }
 
     QJsonArray bodyArray;
     for (const auto &block : body)
@@ -399,6 +405,12 @@ QJsonObject MemberIR::toJson() const
         json["typeNoun"_L1] = typeNoun;
     if (!deprecatedSinceQualified.isEmpty())
         json["deprecatedSinceQualified"_L1] = deprecatedSinceQualified;
+    if (!deprecationNote.isEmpty()) {
+        QJsonArray note;
+        for (const auto &block : deprecationNote)
+            note.append(block.toJson());
+        json["deprecationNote"_L1] = note;
+    }
 
     json["overloadNumber"_L1] = overloadNumber;
     json["isPrimaryOverload"_L1] = isPrimaryOverload;

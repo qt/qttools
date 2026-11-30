@@ -442,6 +442,19 @@
             replacement.
     \endlist
 
+    The version and the beginning of the reason must be on the same line
+    as the command. The reason can wrap onto subsequent lines and can
+    contain inline markup, such as links and emphasis. It ends at a blank
+    line, a command that starts another paragraph or block (such as
+    \c {\\note}), or a metadata command (such as \c {\\since}).
+    QDoc renders the reason with the deprecation notice, rather than in
+    the detailed description.
+
+    A bare or version-only command has no reason. Text starting on the
+    next line remains part of the detailed description. When a reason
+    is present, separate it from subsequent body text with a blank line;
+    a sentence-ending period does not end the reason.
+
     When generating the reference documentation for a class, QDoc
     creates and links to a separate page that documents deprecated members.
     It's good practice to suggest an equivalent alternative.
@@ -450,8 +463,13 @@
     /\1!
         \fn MyClass::MyDeprecatedFunction
         \deprecated [6.2] Use MyNewFunction() instead.
+        The replacement supports additional input formats.
+
+        The detailed description of this function starts here.
     \1/
     \endcode
+
+    These rules also apply to \l {obsolete-command}{\\obsolete}.
 
     \target internal-command
     \section1 \\internal

@@ -1,0 +1,161 @@
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+
+/*!
+    \module DeprecationReasons
+    \title Deprecation Reasons
+    \brief Exercises the optional deprecation reason.
+*/
+
+/*!
+    \module OldModule
+    \title Old Module
+    \brief A deprecated module.
+    \deprecated [6.2] Use the replacement module.
+
+    The module description stays in the body.
+*/
+
+/*!
+    \page old-overview.html
+    \title Old Overview
+    \deprecated [6.2] See \l ReasonCases instead.
+
+    The overview description stays in the body.
+*/
+
+/*!
+    \group OldGroup
+    \title Old Group
+    \deprecated [6.2] See \l ReasonCases instead.
+
+    The group description stays in the body.
+*/
+
+/*!
+    \class ReasonCases
+    \inmodule DeprecationReasons
+    \brief A class with deprecated members.
+*/
+
+/*!
+    \class OldClass
+    \inmodule DeprecationReasons
+    \brief A deprecated class.
+    \deprecated [6.2] Use \l ReasonCases instead.
+
+    The class description stays in the body.
+*/
+
+/*!
+    \fn void ReasonCases::replacement()
+    The replacement operation.
+*/
+
+/*!
+    \fn void ReasonCases::old()
+    A body paragraph before the command.
+    \deprecated [6.2] Use \l replacement() instead.
+    This reason wraps and contains \b emphasis and \c code.
+    \b {Use \l replacement() with \c {safeMode}}.
+
+    A body paragraph after the reason.
+*/
+
+/*!
+    \fn void ReasonCases::obsolete()
+    \obsolete Use \l replacement() instead.
+
+    The obsolete operation description.
+*/
+
+/*!
+    \fn void ReasonCases::bare()
+    \deprecated
+    The bare command does not capture this body paragraph.
+*/
+
+/*!
+    \fn void ReasonCases::versionOnly()
+    \deprecated [6.2]
+    The version-only command does not capture this body paragraph.
+*/
+
+/*!
+    \fn void ReasonCases::scheduled()
+    \deprecated [9.0] Use \l replacement() before upgrading.
+
+    The scheduled operation description.
+*/
+
+/*!
+    \fn void ReasonCases::metadataBoundary()
+    \deprecated [6.2] A reason ending at a metadata command.
+    \since 6.0
+    This body paragraph follows the metadata command.
+*/
+
+/*!
+    \fn void ReasonCases::blockBoundary()
+    \deprecated [6.2] A reason ending at an admonition.
+    \note This note belongs to the body.
+*/
+
+/*!
+    \fn void ReasonCases::punctuation()
+    \deprecated [6.2]. The period immediately after the version is preserved.
+*/
+
+/*!
+    \fn void ReasonCases::markupFirst()
+    \deprecated [6.2] \l replacement() is the replacement.
+*/
+
+/*!
+    \fn void ReasonCases::nextLineVersion()
+    \deprecated
+    [6.2] starts the body, not an optional version or reason.
+*/
+
+/*!
+    \fn void ReasonCases::sharedOne()
+    \fn void ReasonCases::sharedTwo()
+    \deprecated [6.2] Both operations are replaced by \l replacement().
+
+    This shared body is rendered once.
+*/
+
+/*!
+    \qmlmodule ReasonTypes
+    \title Reason Types
+    \brief QML types with deprecation reasons.
+*/
+
+/*!
+    \qmltype CurrentType
+    \inqmlmodule ReasonTypes
+    \brief The replacement QML type.
+*/
+
+/*!
+    \qmltype OldType
+    \inqmlmodule ReasonTypes
+    \brief A deprecated QML type.
+    \deprecated [1.0] Use \l {CurrentType} instead.
+    The replacement supports \c {newMode}.
+
+    This type description stays in the body.
+*/
+
+/*!
+    \qmlproperty int CurrentType::first
+    \qmlproperty int CurrentType::second
+    \deprecated [1.0] Use \l {CurrentType::replacement} instead.
+
+    The shared property description stays in the body.
+*/
+
+/*!
+    \qmlproperty int CurrentType::replacement
+    The replacement property.
+*/

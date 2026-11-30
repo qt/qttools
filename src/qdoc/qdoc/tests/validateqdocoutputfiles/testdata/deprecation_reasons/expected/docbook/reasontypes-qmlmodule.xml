@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<db:article xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+<db:info>
+<db:title>Reason Types</db:title>
+<db:productname>DeprecationReasons</db:productname>
+<db:titleabbrev>Deprecation reason boundaries and rich text</db:titleabbrev>
+<db:abstract>
+<db:para>QML types with deprecation reasons.</db:para>
+</db:abstract>
+</db:info>
+<db:anchor xml:id="details"/>
+<db:variablelist role="members">
+<db:varlistentry>
+<db:term><db:link xlink:href="qml-reasontypes-currenttype.xml" xlink:role="">CurrentType</db:link></db:term>
+<db:listitem>
+<db:para>The replacement QML type.</db:para>
+</db:listitem>
+</db:varlistentry>
+</db:variablelist>
+</db:article>

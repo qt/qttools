@@ -47,6 +47,8 @@ QT_BEGIN_NAMESPACE
   \value CodeBad
   \value CodeQuoteArgument
   \value CodeQuoteCommand
+  \value DeprecatedLeft
+  \value DeprecatedRight
   \value DetailsLeft
   \value DetailsRight
   \value DetailsSummaryLeft
@@ -132,6 +134,8 @@ static const struct
              { "CodeQuoteCommand", Atom::CodeQuoteCommand },
              { "ComparesLeft", Atom::ComparesLeft },
              { "ComparesRight", Atom::ComparesRight },
+             { "DeprecatedLeft", Atom::DeprecatedLeft },
+             { "DeprecatedRight", Atom::DeprecatedRight },
              { "DetailsLeft", Atom::DetailsLeft },
              { "DetailsRight", Atom::DetailsRight },
              { "DetailsSummaryLeft", Atom::DetailsSummaryLeft },

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebXML>
+    <document>
+        <class name="OldClass" href="oldclass.html" status="deprecated" access="public" location="reasons.h" documented="true" includefile="reasons.h" module="DeprecationReasons" brief="A deprecated class">
+            <description>
+                <deprecated>Use <link raw="ReasonCases" href="reasoncases.html" type="class">ReasonCases</link> instead.</deprecated>
+                <brief>A deprecated class.</brief>
+                <para>The class description stays in the body.</para>
+            </description>
+        </class>
+    </document>
+</WebXML>

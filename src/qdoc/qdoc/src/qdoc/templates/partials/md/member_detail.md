@@ -15,10 +15,16 @@ SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-ex
 {% set shared = at(section.sharedGroups, member.sharedGroup) %}
 {% if shared.firstIndex + shared.count - 1 == loop.index %}
 {% if shared.status.id == "deprecated" %}
-{% if shared.isPlural %}These{% else %}This{% endif %}{{ " " }}{{ shared.typeNoun }}{{ " " }}{% if shared.isPlural %}are{% else %}is{% endif %}{{ " " }}deprecated{% if existsIn(shared, "deprecatedSince") %}{{ " " }}since {{ shared.deprecatedSinceQualified }}{% endif %}. We strongly advise against using {% if shared.isPlural %}them{% else %}it{% endif %}{{ " " }}in new code.
+{% if shared.isPlural %}These{% else %}This{% endif %}{{ " " }}{{ shared.typeNoun }}{{ " " }}{% if shared.isPlural %}are{% else %}is{% endif %}{{ " " }}deprecated{% if existsIn(shared, "deprecatedSince") %}{{ " " }}since {{ shared.deprecatedSinceQualified }}{% endif %}. We strongly advise against using {% if shared.isPlural %}them{% else %}it{% endif %}{{ " " }}in new code.{% if existsIn(shared, "deprecationNote") %}
+    {{- " " }}{% set note = shared.deprecationNote %}
+    {% include "partials/md/deprecation_note.md" %}
+{% endif %}{{ "" }}
 
 {% else if shared.status.id == "active" and existsIn(shared, "deprecatedSince") %}
-{% if shared.isPlural %}These{% else %}This{% endif %}{{ " " }}{{ shared.typeNoun }}{{ " " }}{% if shared.isPlural %}are{% else %}is{% endif %}{{ " " }}scheduled for deprecation in version {{ shared.deprecatedSince }}.
+{% if shared.isPlural %}These{% else %}This{% endif %}{{ " " }}{{ shared.typeNoun }}{{ " " }}{% if shared.isPlural %}are{% else %}is{% endif %}{{ " " }}scheduled for deprecation in version {{ shared.deprecatedSince }}.{% if existsIn(shared, "deprecationNote") %}
+    {{- " " }}{% set note = shared.deprecationNote %}
+    {% include "partials/md/deprecation_note.md" %}
+{% endif %}{{ "" }}
 
 {% endif %}
 {% set blocks = shared.body %}
@@ -28,10 +34,16 @@ SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-ex
 {% endif %}
 {% else %}
 {% if member.status.id == "deprecated" %}
-This {{ member.typeNoun }} is deprecated{% if existsIn(member, "deprecatedSince") %}{{ " " }}since {{ member.deprecatedSinceQualified }}{% endif %}. We strongly advise against using it in new code.
+This {{ member.typeNoun }} is deprecated{% if existsIn(member, "deprecatedSince") %}{{ " " }}since {{ member.deprecatedSinceQualified }}{% endif %}. We strongly advise against using it in new code.{% if existsIn(member, "deprecationNote") %}
+    {{- " " }}{% set note = member.deprecationNote %}
+    {% include "partials/md/deprecation_note.md" %}
+{% endif %}{{ "" }}
 
 {% else if member.status.id == "active" and existsIn(member, "deprecatedSince") %}
-This {{ member.typeNoun }} is scheduled for deprecation in version {{ member.deprecatedSince }}.
+This {{ member.typeNoun }} is scheduled for deprecation in version {{ member.deprecatedSince }}.{% if existsIn(member, "deprecationNote") %}
+    {{- " " }}{% set note = member.deprecationNote %}
+    {% include "partials/md/deprecation_note.md" %}
+{% endif %}{{ "" }}
 
 {% endif %}
 {% if existsIn(member, "body") %}{% set blocks = member.body %}{% else %}{% set blocks = [] %}{% endif %}

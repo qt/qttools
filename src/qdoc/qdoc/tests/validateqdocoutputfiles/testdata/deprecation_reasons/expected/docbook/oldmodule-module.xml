@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<db:article xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+<db:info>
+<db:title>Old Module</db:title>
+<db:productname>DeprecationReasons</db:productname>
+<db:titleabbrev>Deprecation reason boundaries and rich text</db:titleabbrev>
+<db:abstract>
+<db:para>A deprecated module.</db:para>
+<db:para>This module is deprecated since 6.2. We strongly advise against using it in new code. Use the replacement module.</db:para>
+</db:abstract>
+</db:info>
+<db:para>A deprecated module.</db:para>
+<db:para>This module is deprecated since 6.2. We strongly advise against using it in new code. Use the replacement module.</db:para>
+<db:section xml:id="details">
+<db:title>Detailed Description</db:title>
+<db:para>The module description stays in the body.</db:para>
+</db:section>
+</db:article>

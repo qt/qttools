@@ -242,6 +242,11 @@ qsizetype DocBookGenerator::generateAtom(const Atom *atom, const Node *relative,
         break;
     case Atom::BaseName:
         break;
+    case Atom::DeprecatedLeft:
+        skipAhead = skipAtoms(atom, Atom::DeprecatedRight);
+        break;
+    case Atom::DeprecatedRight:
+        break;
     case Atom::BriefLeft:
         if (!hasBrief(relative)) {
             skipAhead = skipAtoms(atom, Atom::BriefRight);
@@ -2551,6 +2556,10 @@ bool DocBookGenerator::generateStatus(const Node *node)
             m_writer->writeCharacters(subject
                                       + " scheduled for deprecation in version "
                                       + version + ".");
+            if (const Text reason = node->doc().deprecationText(); !reason.isEmpty()) {
+                m_writer->writeCharacters(" "_L1);
+                generateText(reason, node);
+            }
             m_writer->writeEndElement(); // para
             newLine();
             return true;
@@ -2586,6 +2595,10 @@ bool DocBookGenerator::generateStatus(const Node *node)
                                   + (plural ? "them"_L1 : "it"_L1) + " in new code.");
         if (node->isAggregate())
             m_writer->writeEndElement(); // emphasis
+        if (const Text reason = node->doc().deprecationText(); !reason.isEmpty()) {
+            m_writer->writeCharacters(" "_L1);
+            generateText(reason, node);
+        }
         m_writer->writeEndElement(); // para
         newLine();
         return true;

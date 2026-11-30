@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebXML>
+    <document>
+        <qmlmodule name="ReasonTypes" qml-module-name="ReasonTypes" href="reasontypes-qmlmodule.html" status="active" location="reasons.qdoc" documented="true" seen="true" title="Reason Types" brief="QML types with deprecation reasons">
+            <description>
+                <brief>QML types with deprecation reasons.</brief>
+            </description>
+        </qmlmodule>
+    </document>
+</WebXML>

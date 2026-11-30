@@ -656,6 +656,7 @@ static void processDocumentBlocks(IR::ListExpander *expander, LinkResolver *reso
     };
 
     process(ir.body, page);
+    process(ir.deprecationNote, page);
     if (ir.cppReferenceInfo)
         process(ir.cppReferenceInfo->threadSafetyAdmonition, page);
     // The origins list, when present, is paired with the detail sections
@@ -678,6 +679,7 @@ static void processDocumentBlocks(IR::ListExpander *expander, LinkResolver *reso
                     && m < origins->at(s).size())
                 semantic = origins->at(s).at(m);
             process(member.body, semantic);
+            process(member.deprecationNote, semantic);
             process(member.alsoList, semantic);
         }
         // A shared detail group's body and see-also content is authored on
@@ -694,6 +696,7 @@ static void processDocumentBlocks(IR::ListExpander *expander, LinkResolver *reso
                     && group.firstIndex < origins->at(s).size())
                 semantic = origins->at(s).at(group.firstIndex);
             process(group.body, semantic);
+            process(group.deprecationNote, semantic);
             process(group.alsoList, semantic);
         }
     }
@@ -783,14 +786,17 @@ void TemplateGenerator::resolveImagePaths(IR::Document &ir)
     };
 
     walkBlocks(ir.body);
+    walkBlocks(ir.deprecationNote);
 
     for (auto &section : ir.detailSections) {
         for (auto &member : section.members) {
             walkBlocks(member.body);
+            walkBlocks(member.deprecationNote);
             walkBlocks(member.alsoList);
         }
         for (auto &group : section.sharedGroups) {
             walkBlocks(group.body);
+            walkBlocks(group.deprecationNote);
             walkBlocks(group.alsoList);
         }
     }

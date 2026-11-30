@@ -13,9 +13,15 @@ SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-ex
     {% set shared = at(section.sharedGroups, member.sharedGroup) %}
     {% if shared.firstIndex + shared.count - 1 == loop.index %}
     {% if shared.status.id == "deprecated" %}
-    <p>{% if shared.isPlural %}These{% else %}This{% endif %}{{ " " }}{{ shared.typeNoun }}{{ " " }}{% if shared.isPlural %}are{% else %}is{% endif %}{{ " " }}deprecated{% if existsIn(shared, "deprecatedSince") %}{{ " " }}since {{ escape_html(shared.deprecatedSinceQualified) }}{% endif %}. We strongly advise against using {% if shared.isPlural %}them{% else %}it{% endif %}{{ " " }}in new code.</p>
+    <p>{% if shared.isPlural %}These{% else %}This{% endif %}{{ " " }}{{ shared.typeNoun }}{{ " " }}{% if shared.isPlural %}are{% else %}is{% endif %}{{ " " }}deprecated{% if existsIn(shared, "deprecatedSince") %}{{ " " }}since {{ escape_html(shared.deprecatedSinceQualified) }}{% endif %}. We strongly advise against using {% if shared.isPlural %}them{% else %}it{% endif %}{{ " " }}in new code.{% if existsIn(shared, "deprecationNote") %}
+        {{- " " }}{% set note = shared.deprecationNote %}
+        {% include "partials/html/deprecation_note.html" %}
+    {% endif %}</p>
     {% else if shared.status.id == "active" and existsIn(shared, "deprecatedSince") %}
-    <p>{% if shared.isPlural %}These{% else %}This{% endif %}{{ " " }}{{ shared.typeNoun }}{{ " " }}{% if shared.isPlural %}are{% else %}is{% endif %}{{ " " }}scheduled for deprecation in version {{ escape_html(shared.deprecatedSince) }}.</p>
+    <p>{% if shared.isPlural %}These{% else %}This{% endif %}{{ " " }}{{ shared.typeNoun }}{{ " " }}{% if shared.isPlural %}are{% else %}is{% endif %}{{ " " }}scheduled for deprecation in version {{ escape_html(shared.deprecatedSince) }}.{% if existsIn(shared, "deprecationNote") %}
+        {{- " " }}{% set note = shared.deprecationNote %}
+        {% include "partials/html/deprecation_note.html" %}
+    {% endif %}</p>
     {% endif %}
     {% set blocks = shared.body %}
     {% include "partials/html/member_body.html" %}
@@ -24,9 +30,15 @@ SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-ex
     {% endif %}
     {% else %}
     {% if member.status.id == "deprecated" %}
-    <p>This {{ member.typeNoun }} is deprecated{% if existsIn(member, "deprecatedSince") %}{{ " " }}since {{ escape_html(member.deprecatedSinceQualified) }}{% endif %}. We strongly advise against using it in new code.</p>
+    <p>This {{ member.typeNoun }} is deprecated{% if existsIn(member, "deprecatedSince") %}{{ " " }}since {{ escape_html(member.deprecatedSinceQualified) }}{% endif %}. We strongly advise against using it in new code.{% if existsIn(member, "deprecationNote") %}
+        {{- " " }}{% set note = member.deprecationNote %}
+        {% include "partials/html/deprecation_note.html" %}
+    {% endif %}</p>
     {% else if member.status.id == "active" and existsIn(member, "deprecatedSince") %}
-    <p>This {{ member.typeNoun }} is scheduled for deprecation in version {{ escape_html(member.deprecatedSince) }}.</p>
+    <p>This {{ member.typeNoun }} is scheduled for deprecation in version {{ escape_html(member.deprecatedSince) }}.{% if existsIn(member, "deprecationNote") %}
+        {{- " " }}{% set note = member.deprecationNote %}
+        {% include "partials/html/deprecation_note.html" %}
+    {% endif %}</p>
     {% endif %}
     {% if existsIn(member, "body") %}{% set blocks = member.body %}{% else %}{% set blocks = [] %}{% endif %}
     {% include "partials/html/member_body.html" %}

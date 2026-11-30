@@ -502,6 +502,19 @@ qsizetype HtmlGenerator::generateAtom(const Atom *atom, const Node *relative, Co
         break;
     case Atom::BaseName:
         break;
+    case Atom::DeprecatedLeft:
+        if ((relative->isTextPageNode() && !relative->isCollectionNode())
+            || (relative->isCollectionNode()
+                && (relative->genus() == Genus::DOC || relative->genus() == Genus::DontCare))) {
+            // These pages have no generated status notice.
+            out() << "<p>";
+        } else {
+            skipAhead = skipAtoms(atom, Atom::DeprecatedRight) + 1;
+        }
+        break;
+    case Atom::DeprecatedRight:
+        out() << "</p>\n";
+        break;
     case Atom::BriefLeft:
         if (!hasBrief(relative)) {
             skipAhead = skipAtoms(atom, Atom::BriefRight);
