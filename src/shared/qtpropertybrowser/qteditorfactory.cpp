@@ -10,7 +10,9 @@
 #include <QtWidgets/qboxlayout.h>
 #include <QtWidgets/qcolordialog.h>
 #include <QtWidgets/qcombobox.h>
+#if QT_CONFIG(datetimeedit)
 #include <QtWidgets/qdatetimeedit.h>
+#endif
 #include <QtWidgets/qfontdialog.h>
 #include <QtWidgets/qkeysequenceedit.h>
 #include <QtWidgets/qlabel.h>
@@ -1168,6 +1170,7 @@ void QtTimeEditFactory::disconnectPropertyManager(QtTimePropertyManager *manager
     disconnect(manager, &QtTimePropertyManager::valueChanged, this, nullptr);
 }
 
+#if QT_CONFIG(datetimeedit)
 // QtDateTimeEditFactory
 
 class QtDateTimeEditFactoryPrivate : public EditorFactoryPrivate<QDateTimeEdit>
@@ -1271,6 +1274,7 @@ void QtDateTimeEditFactory::disconnectPropertyManager(QtDateTimePropertyManager 
 {
     disconnect(manager, &QtDateTimePropertyManager::valueChanged, this, nullptr);
 }
+#endif // datetimeedit
 
 // QtKeySequenceEditorFactory
 
