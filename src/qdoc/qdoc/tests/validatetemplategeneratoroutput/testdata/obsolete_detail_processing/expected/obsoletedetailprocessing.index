@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE QDOCINDEX>
+<INDEX url="" title="ObsoleteDetailProcessing Reference Documentation" version="" project="ObsoleteDetailProcessing">
+    <namespace name="" status="active" access="public" module="obsoletedetailprocessing">
+        <class name="ObsoleteDetails" href="obsoletedetails.html" status="active" access="public" location="probe.h" documented="true" includefile="probe.h" module="ObsoleteDetailProcessing" brief="Tests content on obsolete member pages">
+            <function name="first" fullname="ObsoleteDetails::first" href="obsoletedetails-obsolete.html#first" status="deprecated" access="public" location="probe.h" documented="true" meta="plain" type="void" signature="void first()"/>
+            <function name="old" fullname="ObsoleteDetails::old" href="obsoletedetails-obsolete.html#old" status="deprecated" access="public" location="probe.h" documented="true" meta="plain" type="void" signature="void old()"/>
+            <function name="replacement" fullname="ObsoleteDetails::replacement" href="obsoletedetails.html#replacement" status="active" access="public" location="probe.h" documented="true" meta="plain" type="void" signature="void replacement()"/>
+            <function name="second" fullname="ObsoleteDetails::second" href="obsoletedetails-obsolete.html#second" status="deprecated" access="public" location="probe.h" documented="true" meta="plain" type="void" signature="void second()"/>
+        </class>
+        <module name="ObsoleteDetailProcessing" href="obsoletedetailprocessing-module.html" status="active" location="probe.qdoc" documented="true" seen="true" title="Obsolete Detail Processing"/>
+    </namespace>
+</INDEX>

@@ -1,0 +1,31 @@
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only
+
+/*!
+    \module ObsoleteDetailProcessing
+    \title Obsolete Detail Processing
+*/
+/*!
+    \class ObsoleteDetails
+    \inmodule ObsoleteDetailProcessing
+    \brief Tests content on obsolete member pages.
+*/
+/*!
+    \fn void ObsoleteDetails::replacement()
+    The replacement operation.
+*/
+/*!
+    \fn void ObsoleteDetails::old()
+    \deprecated
+
+    The single-member body links to \l replacement().
+    \image marker.svg {An obsolete operation marker}
+*/
+/*!
+    \fn void ObsoleteDetails::first()
+    \fn void ObsoleteDetails::second()
+    \deprecated
+
+    This shared body appears once and links to \l replacement().
+    \sa replacement()
+*/

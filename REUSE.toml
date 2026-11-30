@@ -223,6 +223,7 @@ path = ["src/qdoc/qdoc/tests/validatetemplategeneratoroutput/testdata/**/expecte
         "src/qdoc/qdoc/tests/validatetemplategeneratoroutput/testdata/**/expected/**.md",
         "src/qdoc/qdoc/tests/validatetemplategeneratoroutput/testdata/**/expected/**.log",
         "src/qdoc/qdoc/tests/validatetemplategeneratoroutput/testdata/**/expected/**.png",
+        "src/qdoc/qdoc/tests/validatetemplategeneratoroutput/testdata/**/expected/**.svg",
         "src/qdoc/qdoc/tests/validatetemplategeneratoroutput/testdata/**/expected/**.webp"]
 precedence = "override"
 comment = ["Generated output files inherit license from QDoc templates",
