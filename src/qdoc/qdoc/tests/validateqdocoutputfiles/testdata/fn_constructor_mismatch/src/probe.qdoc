@@ -1,0 +1,73 @@
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only
+
+/*!
+    \module FnConstructorMismatch
+    \title Constructor Signature Matching
+*/
+
+/*!
+    \class ConstructorProbe
+    \inmodule FnConstructorMismatch
+    \brief Tests matching declared constructors.
+*/
+
+/*!
+    \fn explicit ConstructorProbe::ConstructorProbe(int size, int tag)
+
+    Incorrect integer constructor with \a size and \a tag.
+*/
+
+/*!
+    \fn explicit ConstructorProbe::ConstructorProbe(double size, int tag)
+
+    Incorrect floating-point constructor with \a size and \a tag.
+*/
+
+/*!
+    \fn explicit ConstructorProbe::ConstructorProbe(long long size, int tag)
+
+    Constructs a probe with \a size and \a tag.
+*/
+
+/*!
+    \class ImplicitProbe
+    \inmodule FnConstructorMismatch
+    \brief Tests documentation of implicitly generated special members.
+*/
+
+/*!
+    \fn ImplicitProbe::ImplicitProbe()
+
+    Constructs an empty probe.
+*/
+
+/*!
+    \fn ImplicitProbe::ImplicitProbe(const ImplicitProbe &other)
+
+    Copies \a other.
+*/
+
+/*!
+    \fn ImplicitProbe::ImplicitProbe(ImplicitProbe &&other)
+
+    Moves \a other.
+*/
+
+/*!
+    \fn ImplicitProbe::~ImplicitProbe()
+
+    Destroys the probe.
+*/
+
+/*!
+    \fn ImplicitProbe &ImplicitProbe::operator=(const ImplicitProbe &other)
+
+    Copies \a other and returns this probe.
+*/
+
+/*!
+    \fn ImplicitProbe &ImplicitProbe::operator=(ImplicitProbe &&other)
+
+    Moves \a other and returns this probe.
+*/

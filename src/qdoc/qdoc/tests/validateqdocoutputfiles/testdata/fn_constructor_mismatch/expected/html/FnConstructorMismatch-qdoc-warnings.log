@@ -1,0 +1,8 @@
+# QDoc Warning Log
+# Project: FnConstructorMismatch
+# Root: projectroot config
+# Path-Format: relative
+#
+
+src/probe.qdoc:15: [FnConstructorMismatch] (qdoc) warning: Failed to find function when parsing \fn explicit ConstructorProbe::ConstructorProbe(int size, int tag)
+src/probe.qdoc:21: [FnConstructorMismatch] (qdoc) warning: Failed to find function when parsing \fn explicit ConstructorProbe::ConstructorProbe(double size, int tag)

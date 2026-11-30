@@ -1598,7 +1598,8 @@ CXChildVisitResult ClangVisitor::visitFnSignature(CXCursor cursor, CXSourceLocat
                 if (semanticParent && semanticParent->isClass()) {
                     auto *candidate = new FunctionNode(nullptr, name);
                     processFunction(candidate, cursor);
-                    if (!candidate->isSpecialMemberFunction()) {
+                    if (!candidate->isSpecialMemberFunction()
+                        || (candidate->isCtor() && !candidate->parameters().isEmpty())) {
                         delete candidate;
                         return CXChildVisit_Continue;
                     }
