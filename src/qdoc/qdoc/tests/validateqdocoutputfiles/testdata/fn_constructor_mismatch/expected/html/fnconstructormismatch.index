@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE QDOCINDEX>
+<INDEX url="" title="FnConstructorMismatch Reference Documentation" version="" project="FnConstructorMismatch">
+    <namespace name="" status="active" access="public" module="fnconstructormismatch">
+        <class name="ConstructorProbe" href="constructorprobe.html" status="active" access="public" location="probe.h" documented="true" includefile="probe.h" module="FnConstructorMismatch" brief="Tests matching declared constructors">
+            <function name="ConstructorProbe" fullname="ConstructorProbe::ConstructorProbe" href="constructorprobe.html#ConstructorProbe" status="active" access="public" location="probe.h" documented="true" meta="constructor" explicit="true" signature="ConstructorProbe(long long size, int tag)">
+                <parameter type="long long" name="size" default=""/>
+                <parameter type="int" name="tag" default="0"/>
+            </function>
+        </class>
+        <class name="ImplicitProbe" href="implicitprobe.html" status="active" access="public" location="probe.h" documented="true" includefile="probe.h" module="FnConstructorMismatch" brief="Tests documentation of implicitly generated special members">
+            <function name="ImplicitProbe" fullname="ImplicitProbe::ImplicitProbe" href="implicitprobe.html#ImplicitProbe" status="active" access="public" documented="true" meta="constructor" signature="ImplicitProbe()"/>
+            <function name="ImplicitProbe" fullname="ImplicitProbe::ImplicitProbe" href="implicitprobe.html#ImplicitProbe-1" status="active" access="public" documented="true" meta="move-constructor" overload="true" overload-number="1" signature="ImplicitProbe(ImplicitProbe &amp;&amp;other)">
+                <parameter type="ImplicitProbe &amp;&amp;" name="other" default=""/>
+            </function>
+            <function name="ImplicitProbe" fullname="ImplicitProbe::ImplicitProbe" href="implicitprobe.html#ImplicitProbe-2" status="active" access="public" documented="true" meta="copy-constructor" overload="true" overload-number="2" signature="ImplicitProbe(const ImplicitProbe &amp;other)">
+                <parameter type="const ImplicitProbe &amp;" name="other" default=""/>
+            </function>
+            <function name="operator=" fullname="ImplicitProbe::operator=" href="implicitprobe.html#operator-eq" status="active" access="public" documented="true" meta="move-assign" type="ImplicitProbe &amp;" signature="ImplicitProbe &amp; operator=(ImplicitProbe &amp;&amp;other)">
+                <parameter type="ImplicitProbe &amp;&amp;" name="other" default=""/>
+            </function>
+            <function name="operator=" fullname="ImplicitProbe::operator=" href="implicitprobe.html#operator-eq-1" status="active" access="public" documented="true" meta="copy-assign" overload="true" overload-number="1" type="ImplicitProbe &amp;" signature="ImplicitProbe &amp; operator=(const ImplicitProbe &amp;other)">
+                <parameter type="const ImplicitProbe &amp;" name="other" default=""/>
+            </function>
+            <function name="~ImplicitProbe" fullname="ImplicitProbe::~ImplicitProbe" href="implicitprobe.html#dtor.ImplicitProbe" status="active" access="public" documented="true" meta="destructor" noexcept="true" signature="~ImplicitProbe()"/>
+        </class>
+        <module name="FnConstructorMismatch" href="fnconstructormismatch-module.html" status="active" location="probe.qdoc" documented="true" seen="true" title="Constructor Signature Matching"/>
+    </namespace>
+</INDEX>
