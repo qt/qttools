@@ -10,6 +10,7 @@
 #include <QDir>
 #include <QFile>
 #include <QJsonArray>
+#include <QJsonDocument>
 
 #include <variant>
 
@@ -59,6 +60,69 @@ SCENARIO("TemplateGenerator format identification", "[TemplateGenerator][Generat
             }
         }
     }
+}
+
+TEST_CASE("Inline partials preserve nested markup and text spacing",
+          "[TemplateGenerator][inline-content]")
+{
+    const QString format = GENERATE(QStringLiteral("html"), QStringLiteral("md"));
+    QJsonArray inlines;
+    QString html;
+    QString markdown;
+
+    SECTION("Empty content")
+    {
+    }
+    SECTION("Nested containers use their children rather than flattened text")
+    {
+        inlines = QJsonDocument::fromJson(R"([
+            {"type":"text", "text":"Use "},
+            {"type":"bold", "text":"flattened text", "children":[
+                {"type":"link", "text":"flattened link", "href":"next.html?a=1&b=2", "children":[
+                    {"type":"italic", "text":"next <item>"},
+                    {"type":"text", "text":" now"}
+                ]}
+            ]},
+            {"type":"text", "text":". "},
+            {"type":"link", "text":"unresolved"}
+        ])").array();
+        html = "Use <b><a href=\"next.html?a=1&amp;b=2\"><i>next &lt;item&gt;</i> now</a></b>"
+               ". unresolved"_L1;
+        markdown = "Use **[_next <item>_ now](next.html?a=1&b=2)**. unresolved"_L1;
+    }
+    SECTION("Leaf markup and invisible keywords")
+    {
+        inlines = QJsonDocument::fromJson(R"([
+            {"type":"code", "text":"x"},
+            {"type":"teletype", "text":"y"},
+            {"type":"parameter", "text":"p"},
+            {"type":"underline", "text":"u"},
+            {"type":"strikethrough", "text":"s"},
+            {"type":"subscript", "text":"2"},
+            {"type":"superscript", "text":"3"},
+            {"type":"line-break", "text":""},
+            {"type":"image", "text":"", "href":"image.svg", "title":"An image"},
+            {"type":"target", "text":"anchor"},
+            {"type":"keyword", "text":"hidden"}
+        ])").array();
+        html = "<code>x</code><code>y</code><i>p</i><u>u</u><s>s</s><sub>2</sub><sup>3</sup>"
+               "<br/><img src=\"image.svg\" alt=\"An image\"/><a id=\"anchor\"></a>"_L1;
+        markdown = "`x``y`_p_<u>u</u>~~s~~<sub>2</sub><sup>3</sup>"
+                   "<br/>![An image](image.svg)<a id=\"anchor\"></a>"_L1;
+    }
+
+    const InjaBridge::IncludeCallback include = [](const QString &name) -> std::optional<QString> {
+        QFile file(QDir(QString::fromUtf8(QDOC_TEMPLATE_DIR)).filePath(name));
+        if (!file.open(QIODevice::ReadOnly))
+            return std::nullopt;
+        return QString::fromUtf8(file.readAll());
+    };
+    const QString source = "{% include \"partials/"_L1 + format + "/inline_content."_L1
+            + format + "\" %}"_L1;
+    const auto result = InjaBridge::render(source, QJsonObject{ { "inlines"_L1, inlines } }, include);
+    REQUIRE(std::holds_alternative<QString>(result));
+    CAPTURE(format);
+    CHECK(std::get<QString>(result) == (format == "html"_L1 ? html : markdown));
 }
 
 TEST_CASE("Shared status sentences render once after all group headings",

@@ -235,6 +235,26 @@ static std::string renderSignatureSpans(const nlohmann::json &spans, const QStri
     return result;
 }
 
+// Inja has no recursive macros. Expose a depth-first sequence of opening and
+// closing events so templates can style arbitrarily nested inline content.
+static void appendInlineEvents(const nlohmann::json &inlines, nlohmann::json &events)
+{
+    for (const auto &item : inlines) {
+        auto event = item;
+        event.erase("children");
+        const auto children = item.find("children");
+        const bool hasChildren = children != item.end() && !children->empty();
+        if (hasChildren)
+            event["text"] = "";
+        event["closing"] = false;
+        events.push_back(event);
+        if (hasChildren)
+            appendInlineEvents(*children, events);
+        event["closing"] = true;
+        events.push_back(std::move(event));
+    }
+}
+
 static void registerCallbacks(inja::Environment &env, const QString &format)
 {
     env.add_callback("escape_html", 1, [](inja::Arguments &args) {
@@ -243,6 +263,12 @@ static void registerCallbacks(inja::Environment &env, const QString &format)
 
     env.add_callback("render_signature_spans", 1, [format](inja::Arguments &args) {
         return renderSignatureSpans(*args.at(0), format);
+    });
+
+    env.add_callback("inline_events", 1, [](inja::Arguments &args) {
+        auto events = nlohmann::json::array();
+        appendInlineEvents(*args.at(0), events);
+        return events;
     });
 
     // English-list punctuation for templates that iterate over a list of
@@ -325,6 +351,10 @@ static void registerCallbacks(inja::Environment &env, const QString &format)
     \li \c{render_signature_spans()} converts a JSON array of signature spans
         (from SignatureSpan IR) into semantic HTML with role-based markup
         (\c{<span class="type">}, \c{<span class="name">}, etc.).
+    \li \c{inline_events()} traverses inline content in depth-first order.
+        Each item has opening and closing events, distinguished by
+        \c{closing}. Container text is empty; its children supply the text.
+        Templates choose the markup for each event.
     \endlist
     Escaping callbacks keep format-specific logic under template author control.
     The \c{render_signature_spans()} callback centralizes signature rendering
