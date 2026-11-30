@@ -915,6 +915,9 @@ QList<IR::SectionIR> extractSummarySections(const Aggregate *aggregate, const Hr
     destination, a group anchor that collides with a member anchor or
     with an earlier group's anchor on the same page is dropped.
 
+    \a kind selects current or obsolete members. Both selections retain
+    shared detail groups and their semantic origins.
+
     \a origins, when non-null, receives one entry per emitted detail
     member, paired with the member order of each emitted section: the
     node the member's detail documentation was authored on — the member
@@ -925,14 +928,16 @@ QList<IR::SectionIR> extractSummarySections(const Aggregate *aggregate, const Hr
     positional rather than keyed by anchorId.
 */
 QList<IR::SectionIR> extractDetailSections(const Aggregate *aggregate, const HrefResolver *hrefResolver,
-                                           SemanticOrigins *origins)
+                                           SemanticOrigins *origins, DetailSectionKind kind)
 {
     Sections sections(aggregate);
     const auto &sv = sections.detailsSections();
 
     QList<IR::SectionIR> result;
     for (const auto &section : sv) {
-        if (section.isEmpty())
+        const auto &members = kind == DetailSectionKind::Obsolete
+                ? section.obsoleteMembers() : section.members();
+        if (members.isEmpty())
             continue;
 
         IR::SectionIR irSection;
@@ -945,7 +950,7 @@ QList<IR::SectionIR> extractDetailSections(const Aggregate *aggregate, const Hre
         // documentation was authored on (nullptr without an anchor).
         QList<const Node *> sectionOrigins;
 
-        for (const auto *member : section.members()) {
+        for (const auto *member : members) {
             if (member->isSharedCommentNode()) {
                 const auto *scn = static_cast<const SharedCommentNode *>(member);
 

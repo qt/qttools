@@ -584,20 +584,15 @@ void TemplateGenerator::generateObsoleteMembersPage(const Aggregate *aggregate)
         summaryArr.append(sectionJson);
     }
 
+    NodeExtractor::SemanticOrigins origins;
+    IR::Document ir;
+    ir.detailSections = NodeExtractor::extractDetailSections(
+            aggregate, m_hrefResolver.get(), &origins, NodeExtractor::DetailSectionKind::Obsolete);
+    processDocumentBlocks(m_listExpander.get(), m_linkResolver.get(), ir, aggregate, &origins);
+    resolveImagePaths(ir);
     QJsonArray detailArr;
-    for (const Section *section : obsoleteDetail) {
-        QJsonObject sectionJson;
-        sectionJson["title"_L1] = section->title();
-        QJsonArray membersJson;
-        for (const Node *node : section->obsoleteMembers()) {
-            IR::MemberIR mir = NodeExtractor::extractMemberIR(
-                node, m_hrefResolver.get(), aggregate,
-                MemberExtractionLevel::Detail);
-            membersJson.append(mir.toJson());
-        }
-        sectionJson["members"_L1] = membersJson;
-        detailArr.append(sectionJson);
-    }
+    for (const auto &section : ir.detailSections)
+        detailArr.append(section.toJson());
 
     json["sections"_L1] = summaryArr;
     json["detailSections"_L1] = detailArr;
