@@ -1203,7 +1203,10 @@ void Generator::generateStatus(const Node *node, CodeMarker *marker)
         if (const auto &version = node->deprecatedSince(); !version.isEmpty()) {
             text << Atom::ParaLeft << subject
                  << " scheduled for deprecation in version "
-                 << version << "." << Atom::ParaRight;
+                 << version << ".";
+            if (const Text reason = node->doc().deprecationText(); !reason.isEmpty())
+                text << " " << reason;
+            text << Atom::ParaRight;
         }
         break;
     case Status::Preliminary: {
@@ -1231,6 +1234,8 @@ void Generator::generateStatus(const Node *node, CodeMarker *marker)
              << " in new code.";
         if (node->isAggregate())
             text << Atom(Atom::FormattingRight, ATOM_FORMATTING_BOLD);
+        if (const Text reason = node->doc().deprecationText(); !reason.isEmpty())
+            text << " " << reason;
         text << Atom::ParaRight;
         break;
     case Status::Internal:

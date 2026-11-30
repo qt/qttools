@@ -209,6 +209,7 @@ Document Builder::buildPageIR(PageMetadata pm) const
     ir.deprecatedSince = std::move(pm.deprecatedSince);
     ir.typeNoun = std::move(pm.typeNoun);
     ir.deprecatedSinceQualified = std::move(pm.deprecatedSinceQualified);
+    ir.deprecationNote = std::move(pm.deprecationNote);
     ir.brief = std::move(pm.brief);
 
     ir.body = std::move(pm.body);

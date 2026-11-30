@@ -413,6 +413,12 @@ QJsonObject Document::toJson() const
         json["typeNoun"_L1] = typeNoun;
     if (!deprecatedSinceQualified.isEmpty())
         json["deprecatedSinceQualified"_L1] = deprecatedSinceQualified;
+    if (!deprecationNote.isEmpty()) {
+        QJsonArray note;
+        for (const auto &block : deprecationNote)
+            note.append(block.toJson());
+        json["deprecationNote"_L1] = note;
+    }
     if (!brief.isEmpty())
         json["brief"_L1] = brief;
 
@@ -469,4 +475,3 @@ QJsonObject Document::toJson() const
 } // namespace IR
 
 QT_END_NAMESPACE
-

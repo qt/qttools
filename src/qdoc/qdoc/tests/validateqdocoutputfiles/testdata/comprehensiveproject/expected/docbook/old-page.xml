@@ -5,9 +5,8 @@
 <db:productname>Qt</db:productname>
 <db:titleabbrev>A test project for QDoc build artifacts</db:titleabbrev>
 <db:abstract>
-<db:para>This documentation is deprecated since 6.0. We strongly advise against using it in new code.</db:para>
+<db:para>This documentation is deprecated since 6.0. We strongly advise against using it in new code. This page is deprecated.</db:para>
 </db:abstract>
 </db:info>
-<db:para>This page is deprecated.</db:para>
 <db:para>This page documents something deprecated.</db:para>
 </db:article>

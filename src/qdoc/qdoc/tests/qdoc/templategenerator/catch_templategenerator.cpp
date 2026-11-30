@@ -131,6 +131,7 @@ TEST_CASE("Shared status sentences render once after all group headings",
     const QString format = GENERATE(QStringLiteral("html"), QStringLiteral("md"));
     const bool isPlural = GENERATE(false, true);
     const QString version = GENERATE(QString(), QStringLiteral("6.5"));
+    const bool withReason = GENERATE(false, true);
 
     IR::SharedDetailGroup group;
     group.firstIndex = 0;
@@ -148,6 +149,24 @@ TEST_CASE("Shared status sentences render once after all group headings",
     text.text = "Shared detail."_L1;
     body.inlineContent.append(text);
     group.body.append(body);
+    if (withReason) {
+        IR::ContentBlock reason;
+        reason.type = IR::BlockType::Paragraph;
+        text.text = "Use "_L1;
+        reason.inlineContent.append(text);
+        IR::InlineContent link;
+        link.type = IR::InlineType::Link;
+        link.href = "replacement.html"_L1;
+        text.text = "replacement"_L1;
+        link.children.append(text);
+        IR::InlineContent emphasis;
+        emphasis.type = IR::InlineType::Bold;
+        emphasis.children.append(link);
+        reason.inlineContent.append(emphasis);
+        text.text = "."_L1;
+        reason.inlineContent.append(text);
+        group.deprecationNote.append(reason);
+    }
 
     IR::MemberIR member;
     member.anchorId = "first"_L1;
@@ -181,7 +200,7 @@ TEST_CASE("Shared status sentences render once after all group headings",
             + ". We strongly advise against using "_L1 + (isPlural ? "them"_L1 : "it"_L1)
             + " in new code."_L1;
 
-    CAPTURE(format, isPlural, version);
+    CAPTURE(format, isPlural, version, withReason);
     CHECK(output.count("first()"_L1) == 1);
     CHECK(output.count("second()"_L1) == 1);
     CHECK(output.count("Shared detail."_L1) == 1);
@@ -190,6 +209,12 @@ TEST_CASE("Shared status sentences render once after all group headings",
     CHECK(output.indexOf("first()"_L1) < output.indexOf("second()"_L1));
     CHECK(output.indexOf("second()"_L1) < output.indexOf(sentence));
     CHECK(output.indexOf(sentence) < output.indexOf("Shared detail."_L1));
-    if (format == "md"_L1)
-        CHECK(output.contains(sentence + "\n\nShared detail."_L1));
+    const QString reason = !withReason ? QString() : format == "md"_L1
+            ? " Use **[replacement](replacement.html)**."_L1
+            : " Use <b><a href=\"replacement.html\">replacement</a></b>."_L1;
+    if (format == "md"_L1) {
+        CHECK(output.contains(sentence + reason + "\n\nShared detail."_L1));
+    } else {
+        CHECK(output.contains(sentence + reason + "</p>"_L1));
+    }
 }

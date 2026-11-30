@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE QDOCINDEX>
+<INDEX url="" title="Deprecation reason boundaries and rich text" version="6.12" project="DeprecationReasons">
+    <namespace name="" status="active" access="public" module="deprecationreasons">
+        <class name="OldClass" href="oldclass.html" status="deprecated" access="public" location="reasons.h" documented="true" includefile="reasons.h" module="DeprecationReasons" brief="A deprecated class"/>
+        <class name="ReasonCases" href="reasoncases.html" status="active" access="public" location="reasons.h" documented="true" includefile="reasons.h" module="DeprecationReasons" brief="A class with deprecated members">
+            <function name="bare" fullname="ReasonCases::bare" href="reasoncases-obsolete.html#bare" status="deprecated" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void bare()"/>
+            <function name="blockBoundary" fullname="ReasonCases::blockBoundary" href="reasoncases-obsolete.html#blockBoundary" status="deprecated" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void blockBoundary()"/>
+            <function name="markupFirst" fullname="ReasonCases::markupFirst" href="reasoncases-obsolete.html#markupFirst" status="deprecated" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void markupFirst()"/>
+            <function name="metadataBoundary" fullname="ReasonCases::metadataBoundary" href="reasoncases-obsolete.html#metadataBoundary" status="deprecated" access="public" location="reasons.h" documented="true" since="6.0" meta="plain" type="void" signature="void metadataBoundary()"/>
+            <function name="nextLineVersion" fullname="ReasonCases::nextLineVersion" href="reasoncases-obsolete.html#nextLineVersion" status="deprecated" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void nextLineVersion()"/>
+            <function name="obsolete" fullname="ReasonCases::obsolete" href="reasoncases-obsolete.html#obsolete" status="deprecated" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void obsolete()"/>
+            <function name="old" fullname="ReasonCases::old" href="reasoncases-obsolete.html#old" status="deprecated" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void old()"/>
+            <function name="punctuation" fullname="ReasonCases::punctuation" href="reasoncases-obsolete.html#punctuation" status="deprecated" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void punctuation()"/>
+            <function name="replacement" fullname="ReasonCases::replacement" href="reasoncases.html#replacement" status="active" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void replacement()"/>
+            <function name="scheduled" fullname="ReasonCases::scheduled" href="reasoncases.html#scheduled" status="active" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void scheduled()"/>
+            <function name="sharedOne" fullname="ReasonCases::sharedOne" href="reasoncases-obsolete.html#sharedOne" status="deprecated" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void sharedOne()"/>
+            <function name="sharedTwo" fullname="ReasonCases::sharedTwo" href="reasoncases-obsolete.html#sharedTwo" status="deprecated" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void sharedTwo()"/>
+            <function name="versionOnly" fullname="ReasonCases::versionOnly" href="reasoncases-obsolete.html#versionOnly" status="deprecated" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void versionOnly()"/>
+        </class>
+        <page name="old-overview.html" href="old-overview-obsolete.html" status="deprecated" location="reasons.qdoc" documented="true" subtype="page" title="Old Overview" fulltitle="Old Overview"/>
+        <qmlclass name="CurrentType" qml-module-name="ReasonTypes" fullname="ReasonTypes.CurrentType" href="qml-reasontypes-currenttype.html" status="active" access="public" location="reasons.qdoc" documented="true" brief="Replacement QML type">
+            <qmlproperty name="first" fullname="ReasonTypes.CurrentType.first" href="qml-reasontypes-currenttype-obsolete.html#first-prop" status="deprecated" access="public" location="reasons.qdoc" documented="true" type="int" attached="false" writable="true"/>
+            <qmlproperty name="replacement" fullname="ReasonTypes.CurrentType.replacement" href="qml-reasontypes-currenttype.html#replacement-prop" status="active" access="public" location="reasons.qdoc" documented="true" type="int" attached="false" writable="true"/>
+            <qmlproperty name="second" fullname="ReasonTypes.CurrentType.second" href="qml-reasontypes-currenttype-obsolete.html#second-prop" status="deprecated" access="public" location="reasons.qdoc" documented="true" type="int" attached="false" writable="true"/>
+        </qmlclass>
+        <qmlclass name="OldType" qml-module-name="ReasonTypes" fullname="ReasonTypes.OldType" href="qml-reasontypes-oldtype.html" status="deprecated" access="public" location="reasons.qdoc" documented="true" brief="A deprecated QML type"/>
+        <group name="OldGroup" href="oldgroup-obsolete.html" status="deprecated" location="reasons.qdoc" documented="true" seen="true" title="Old Group"/>
+        <module name="DeprecationReasons" href="deprecationreasons-module.html" status="active" location="reasons.qdoc" documented="true" seen="true" title="Deprecation Reasons" brief="Exercises the optional deprecation reason"/>
+        <module name="OldModule" href="oldmodule-module-obsolete.html" status="deprecated" location="reasons.qdoc" documented="true" seen="true" title="Old Module" brief="A deprecated module"/>
+        <qmlmodule name="ReasonTypes" qml-module-name="ReasonTypes" href="reasontypes-qmlmodule.html" status="active" location="reasons.qdoc" documented="true" seen="true" title="Reason Types" brief="QML types with deprecation reasons"/>
+    </namespace>
+</INDEX>

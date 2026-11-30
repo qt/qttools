@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebXML>
+    <document>
+        <class name="ReasonCases" href="reasoncases.html" status="active" access="public" location="reasons.h" documented="true" includefile="reasons.h" module="DeprecationReasons" brief="A class with deprecated members">
+            <description>
+                <brief>A class with deprecated members.</brief>
+            </description>
+            <function name="bare" fullname="ReasonCases::bare" href="reasoncases-obsolete.html#bare" status="deprecated" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void bare()">
+                <description>
+                    <para>The bare command does not capture this body paragraph.</para>
+                </description>
+            </function>
+            <function name="blockBoundary" fullname="ReasonCases::blockBoundary" href="reasoncases-obsolete.html#blockBoundary" status="deprecated" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void blockBoundary()">
+                <description>
+                    <deprecated>A reason ending at an admonition.</deprecated>
+                    <para>
+                        <bold>Note:</bold> This note belongs to the body.</para>
+                </description>
+            </function>
+            <function name="markupFirst" fullname="ReasonCases::markupFirst" href="reasoncases-obsolete.html#markupFirst" status="deprecated" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void markupFirst()">
+                <description>
+                    <deprecated>
+                        <link raw="replacement()" href="reasoncases.html#replacement" type="function">replacement()</link> is the replacement.</deprecated>
+                </description>
+            </function>
+            <function name="metadataBoundary" fullname="ReasonCases::metadataBoundary" href="reasoncases-obsolete.html#metadataBoundary" status="deprecated" access="public" location="reasons.h" documented="true" since="6.0" meta="plain" type="void" signature="void metadataBoundary()">
+                <description>
+                    <deprecated>A reason ending at a metadata command.</deprecated>
+                    <para>This body paragraph follows the metadata command.</para>
+                </description>
+            </function>
+            <function name="nextLineVersion" fullname="ReasonCases::nextLineVersion" href="reasoncases-obsolete.html#nextLineVersion" status="deprecated" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void nextLineVersion()">
+                <description>
+                    <para>[6.2] starts the body, not an optional version or reason.</para>
+                </description>
+            </function>
+            <function name="obsolete" fullname="ReasonCases::obsolete" href="reasoncases-obsolete.html#obsolete" status="deprecated" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void obsolete()">
+                <description>
+                    <deprecated>Use <link raw="replacement()" href="reasoncases.html#replacement" type="function">replacement()</link> instead.</deprecated>
+                    <para>The obsolete operation description.</para>
+                </description>
+            </function>
+            <function name="old" fullname="ReasonCases::old" href="reasoncases-obsolete.html#old" status="deprecated" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void old()">
+                <description>
+                    <deprecated>Use <link raw="replacement()" href="reasoncases.html#replacement" type="function">replacement()</link> instead. This reason wraps and contains <bold>emphasis</bold> and <teletype type="highlighted">code</teletype>. <bold>Use <link raw="replacement()" href="reasoncases.html#replacement" type="function">replacement()</link> with <teletype type="highlighted">safeMode</teletype>
+                        </bold>.</deprecated>
+                    <para>A body paragraph before the command.</para>
+                    <para>A body paragraph after the reason.</para>
+                </description>
+            </function>
+            <function name="punctuation" fullname="ReasonCases::punctuation" href="reasoncases-obsolete.html#punctuation" status="deprecated" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void punctuation()">
+                <description>
+                    <deprecated>. The period immediately after the version is preserved.</deprecated>
+                </description>
+            </function>
+            <function name="replacement" fullname="ReasonCases::replacement" href="reasoncases.html#replacement" status="active" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void replacement()">
+                <description>
+                    <para>The replacement operation.</para>
+                </description>
+            </function>
+            <function name="scheduled" fullname="ReasonCases::scheduled" href="reasoncases.html#scheduled" status="active" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void scheduled()">
+                <description>
+                    <deprecated>Use <link raw="replacement()" href="reasoncases.html#replacement" type="function">replacement()</link> before upgrading.</deprecated>
+                    <para>The scheduled operation description.</para>
+                </description>
+            </function>
+            <function name="sharedOne" fullname="ReasonCases::sharedOne" href="reasoncases-obsolete.html#sharedOne" status="deprecated" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void sharedOne()">
+                <description>
+                    <deprecated>Both operations are replaced by <link raw="replacement()" href="reasoncases.html#replacement" type="function">replacement()</link>.</deprecated>
+                    <para>This shared body is rendered once.</para>
+                </description>
+            </function>
+            <function name="sharedTwo" fullname="ReasonCases::sharedTwo" href="reasoncases-obsolete.html#sharedTwo" status="deprecated" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void sharedTwo()">
+                <description>
+                    <deprecated>Both operations are replaced by <link raw="replacement()" href="reasoncases.html#replacement" type="function">replacement()</link>.</deprecated>
+                    <para>This shared body is rendered once.</para>
+                </description>
+            </function>
+            <function name="versionOnly" fullname="ReasonCases::versionOnly" href="reasoncases-obsolete.html#versionOnly" status="deprecated" access="public" location="reasons.h" documented="true" meta="plain" type="void" signature="void versionOnly()">
+                <description>
+                    <para>The version-only command does not capture this body paragraph.</para>
+                </description>
+            </function>
+        </class>
+    </document>
+</WebXML>

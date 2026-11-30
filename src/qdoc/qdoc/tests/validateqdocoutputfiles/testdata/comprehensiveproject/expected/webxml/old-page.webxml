@@ -4,7 +4,7 @@
         <page name="old-page.html" href="old-page.html" status="deprecated" location="deprecatedpage.qdoc" documented="true" subtype="page" title="Old Page" fulltitle="Old Page">
             <keyword name="old-keyword" title="Old Keyword"/>
             <description>
-                <para>This page is deprecated.</para>
+                <deprecated>This page is deprecated.</deprecated>
                 <para>This page documents something deprecated.</para>
             </description>
         </page>

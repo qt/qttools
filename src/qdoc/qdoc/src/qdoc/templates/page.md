@@ -9,6 +9,9 @@ SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-ex
 {{ brief }}
 
 {% endif %}
+{% if length(default(deprecationNote, [])) > 0 %}
+{% set note = deprecationNote %}{% include "partials/md/deprecation_note.md" %}{{ "\n\n" }}
+{% endif %}
 {% include "partials/md/content_blocks.md" %}
 
 {% if length(sections) > 0 %}

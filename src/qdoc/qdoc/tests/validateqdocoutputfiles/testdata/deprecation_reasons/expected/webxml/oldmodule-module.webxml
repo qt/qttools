@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebXML>
+    <document>
+        <module name="OldModule" href="oldmodule-module.html" status="deprecated" location="reasons.qdoc" documented="true" seen="true" title="Old Module" brief="A deprecated module">
+            <description>
+                <generatedlist contents="classesbymodule"/>
+                <deprecated>Use the replacement module.</deprecated>
+                <brief>A deprecated module.</brief>
+                <para>The module description stays in the body.</para>
+            </description>
+        </module>
+    </document>
+</WebXML>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<db:article xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+<db:info>
+<db:title>ReasonCases Class</db:title>
+<db:productname>DeprecationReasons</db:productname>
+<db:titleabbrev>Deprecation reason boundaries and rich text</db:titleabbrev>
+<db:abstract>
+<db:para>A class with deprecated members.</db:para>
+</db:abstract>
+</db:info>
+<db:variablelist>
+<db:varlistentry>
+<db:term>Header</db:term>
+<db:listitem>
+<db:para>reasons.h</db:para>
+</db:listitem>
+</db:varlistentry>
+</db:variablelist>
+<db:section xml:id="details">
+<db:title>Detailed Description</db:title>
+</db:section>
+<db:section xml:id="member-function-documentation">
+<db:title>Member Function Documentation</db:title>
+<db:section xml:id="replacement">
+<db:title>void ReasonCases::replacement()</db:title>
+<db:para>The replacement operation.</db:para>
+</db:section>
+<db:section xml:id="scheduled">
+<db:title>[until 9.0] void ReasonCases::scheduled()</db:title>
+<db:para>This function is scheduled for deprecation in version 9.0. Use <db:link xlink:href="reasoncases.xml#replacement">replacement</db:link>() before upgrading.</db:para>
+<db:para>The scheduled operation description.</db:para>
+</db:section>
+</db:section>
+<db:section xml:id="obsolete">
+<db:title>Obsolete Members for ReasonCases</db:title>
+<db:para><db:emphasis role="bold">The following members of class <db:link xlink:href="reasoncases.xml">ReasonCases</db:link> are deprecated.</db:emphasis> We strongly advise against using them in new code.</db:para>
+<db:section xml:id="obsolete-member-function-documentation">
+<db:title>Obsolete Member Function Documentation</db:title>
+<db:section xml:id="bare">
+<db:title>[deprecated] void ReasonCases::bare()</db:title>
+<db:para>This function is deprecated. We strongly advise against using it in new code.</db:para>
+<db:para>The bare command does not capture this body paragraph.</db:para>
+</db:section>
+<db:section xml:id="blockBoundary">
+<db:title>[deprecated in 6.2] void ReasonCases::blockBoundary()</db:title>
+<db:para>This function is deprecated since 6.2. We strongly advise against using it in new code. A reason ending at an admonition.</db:para>
+<db:note>
+<db:para>This note belongs to the body.</db:para>
+</db:note>
+</db:section>
+<db:section xml:id="markupFirst">
+<db:title>[deprecated in 6.2] void ReasonCases::markupFirst()</db:title>
+<db:para>This function is deprecated since 6.2. We strongly advise against using it in new code. <db:link xlink:href="reasoncases.xml#replacement">replacement</db:link>() is the replacement.</db:para>
+</db:section>
+<db:section xml:id="metadataBoundary">
+<db:title>[since 6.0, deprecated in 6.2] void ReasonCases::metadataBoundary()</db:title>
+<db:para>This function is deprecated since 6.2. We strongly advise against using it in new code. A reason ending at a metadata command.</db:para>
+<db:para>This body paragraph follows the metadata command.</db:para>
+<db:para>This function was introduced in 6.0.</db:para>
+</db:section>
+<db:section xml:id="nextLineVersion">
+<db:title>[deprecated] void ReasonCases::nextLineVersion()</db:title>
+<db:para>This function is deprecated. We strongly advise against using it in new code.</db:para>
+<db:para>[6.2] starts the body, not an optional version or reason.</db:para>
+</db:section>
+<db:section xml:id="obsolete">
+<db:title>[deprecated] void ReasonCases::obsolete()</db:title>
+<db:para>This function is deprecated. We strongly advise against using it in new code. Use <db:link xlink:href="reasoncases.xml#replacement">replacement</db:link>() instead.</db:para>
+<db:para>The obsolete operation description.</db:para>
+</db:section>
+<db:section xml:id="old">
+<db:title>[deprecated in 6.2] void ReasonCases::old()</db:title>
+<db:para>This function is deprecated since 6.2. We strongly advise against using it in new code. Use <db:link xlink:href="reasoncases.xml#replacement">replacement</db:link>() instead. This reason wraps and contains <db:emphasis role="bold">emphasis</db:emphasis> and <db:code>code</db:code>. <db:emphasis role="bold">Use <db:link xlink:href="reasoncases.xml#replacement">replacement</db:link>() with <db:code>safeMode</db:code></db:emphasis>.</db:para>
+<db:para>A body paragraph before the command.</db:para>
+<db:para>A body paragraph after the reason.</db:para>
+</db:section>
+<db:section xml:id="punctuation">
+<db:title>[deprecated in 6.2] void ReasonCases::punctuation()</db:title>
+<db:para>This function is deprecated since 6.2. We strongly advise against using it in new code. . The period immediately after the version is preserved.</db:para>
+</db:section>
+<db:section xml:id="sharedOne">
+<db:title>[deprecated in 6.2] void ReasonCases::sharedOne()</db:title>
+<db:bridgehead renderas="sect2" xml:id="sharedTwo">[deprecated in 6.2] void ReasonCases::sharedTwo()</db:bridgehead>
+<db:para>These functions are deprecated since 6.2. We strongly advise against using them in new code. Both operations are replaced by <db:link xlink:href="reasoncases.xml#replacement">replacement</db:link>().</db:para>
+<db:para>This shared body is rendered once.</db:para>
+</db:section>
+<db:section xml:id="versionOnly">
+<db:title>[deprecated in 6.2] void ReasonCases::versionOnly()</db:title>
+<db:para>This function is deprecated since 6.2. We strongly advise against using it in new code.</db:para>
+<db:para>The version-only command does not capture this body paragraph.</db:para>
+</db:section>
+</db:section>
+</db:section>
+</db:article>

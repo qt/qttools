@@ -83,6 +83,17 @@ struct DeprecationData
     QString deprecatedSinceQualified;
 };
 
+QList<IR::ContentBlock> extractDeprecationNote(const Node *node)
+{
+    const Text reason = node->doc().deprecationText();
+    if (reason.isEmpty())
+        return {};
+    Text paragraph;
+    paragraph << Atom::ParaLeft << reason << Atom::ParaRight;
+    IR::ContentBuilder builder(IR::BriefHandling::Skip, 0, diagnosticHandlerFor(node));
+    return builder.build(paragraph.firstAtom());
+}
+
 /*!
     \internal
 
@@ -327,6 +338,7 @@ IR::PageMetadata extractPageMetadata(const PageNode *pn, const HrefResolver *hre
     if (const auto deprecation = extractDeprecationData(pn)) {
         pm.typeNoun = deprecation->typeNoun;
         pm.deprecatedSinceQualified = deprecation->deprecatedSinceQualified;
+        pm.deprecationNote = extractDeprecationNote(pn);
     }
     pm.brief = pn->doc().briefText().toString();
 
@@ -975,6 +987,7 @@ QList<IR::SectionIR> extractDetailSections(const Aggregate *aggregate, const Hre
                     const auto number = group.isPlural ? NodeText::GrammaticalNumber::Plural
                                                        : NodeText::GrammaticalNumber::Singular;
                     group.typeNoun = NodeText::nodeTypeDescription(described, number);
+                    group.deprecationNote = extractDeprecationNote(scn);
                 }
 
                 const Text &bodyText = scn->doc().body();
@@ -995,11 +1008,12 @@ QList<IR::SectionIR> extractDetailSections(const Aggregate *aggregate, const Hre
 
                 for (const auto *child : scn->collective()) {
                     IR::MemberIR irMember = extractMemberIR(child, hrefResolver, aggregate, MemberExtractionLevel::Detail);
-                    // The child shares the group's comment; its body and
-                    // see-also list belong to the group, which renders
-                    // them once, so the member carries only the group's
-                    // index.
+                    // The child shares the group's comment; its body,
+                    // deprecation note, and see-also list belong to the group,
+                    // which renders them once, so the member carries only
+                    // the group's index.
                     irMember.body.clear();
+                    irMember.deprecationNote.clear();
                     irMember.alsoList.clear();
                     irMember.sharedGroup = static_cast<int>(irSection.sharedGroups.size());
                     // The shared text was authored in the shared comment,
@@ -1180,6 +1194,8 @@ IR::MemberIR extractMemberIR(const Node *node, const HrefResolver *hrefResolver,
     }
 
     if (includeDetail) {
+        if (!member.typeNoun.isEmpty())
+            member.deprecationNote = extractDeprecationNote(node);
         member.anchorId = hrefResolver->anchorForNode(node);
         member.synopsis = member.signature;
         member.since = node->since();

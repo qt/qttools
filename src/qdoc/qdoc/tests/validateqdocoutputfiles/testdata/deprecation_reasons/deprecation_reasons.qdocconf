@@ -1,0 +1,16 @@
+project = DeprecationReasons
+version = 6.12
+description = Deprecation reason boundaries and rich text
+locationinfo = false
+warninglimit = 0
+warninglimit.enabled = true
+headers = src/reasons.h
+sources = src/reasons.qdoc
+
+outputformats = HTML DocBook WebXML
+HTML.nosubdirs = true
+HTML.outputsubdir = html
+DocBook.nosubdirs = true
+DocBook.outputsubdir = docbook
+WebXML.nosubdirs = true
+WebXML.outputsubdir = webxml

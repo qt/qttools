@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<db:article xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2" xml:lang="en">
+<db:info>
+<db:title>OldClass Class</db:title>
+<db:productname>DeprecationReasons</db:productname>
+<db:titleabbrev>Deprecation reason boundaries and rich text</db:titleabbrev>
+<db:abstract>
+<db:para>A deprecated class.</db:para>
+<db:para><db:emphasis role="bold">This class is deprecated since 6.2. We strongly advise against using it in new code.</db:emphasis> Use <db:link xlink:href="reasoncases.xml">ReasonCases</db:link> instead.</db:para>
+</db:abstract>
+</db:info>
+<db:variablelist>
+<db:varlistentry>
+<db:term>Header</db:term>
+<db:listitem>
+<db:para>reasons.h</db:para>
+</db:listitem>
+</db:varlistentry>
+<db:varlistentry>
+<db:term>Status</db:term>
+<db:listitem>
+<db:para>Deprecated since 6.2</db:para>
+</db:listitem>
+</db:varlistentry>
+</db:variablelist>
+<db:para><db:emphasis role="bold">This class is deprecated since 6.2. We strongly advise against using it in new code.</db:emphasis> Use <db:link xlink:href="reasoncases.xml">ReasonCases</db:link> instead.</db:para>
+<db:section xml:id="details">
+<db:title>Detailed Description</db:title>
+<db:para>The class description stays in the body.</db:para>
+</db:section>
+</db:article>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebXML>
+    <document>
+        <group name="OldGroup" href="oldgroup.html" status="deprecated" location="reasons.qdoc" documented="true" seen="true" title="Old Group">
+            <description>
+                <deprecated>See <link raw="ReasonCases" href="reasoncases.html" type="class">ReasonCases</link> instead.</deprecated>
+                <para>The group description stays in the body.</para>
+                <table width="100%"/>
+            </description>
+        </group>
+    </document>
+</WebXML>

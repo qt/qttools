@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebXML>
+    <document>
+        <page name="old-overview.html" href="old-overview.html" status="deprecated" location="reasons.qdoc" documented="true" subtype="page" title="Old Overview" fulltitle="Old Overview">
+            <description>
+                <deprecated>See <link raw="ReasonCases" href="reasoncases.html" type="class">ReasonCases</link> instead.</deprecated>
+                <para>The overview description stays in the body.</para>
+            </description>
+        </page>
+    </document>
+</WebXML>

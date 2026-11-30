@@ -199,6 +199,7 @@ struct PageMetadata
     QString deprecatedSince;
     QString typeNoun;
     QString deprecatedSinceQualified;
+    QList<ContentBlock> deprecationNote;
     QString brief;
 
     QList<ContentBlock> body;

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebXML>
+    <document>
+        <module name="DeprecationReasons" href="deprecationreasons-module.html" status="active" location="reasons.qdoc" documented="true" seen="true" title="Deprecation Reasons" brief="Exercises the optional deprecation reason">
+            <description>
+                <generatedlist contents="classesbymodule">
+                    <section>
+                        <heading level="1">Classes</heading>
+                        <table width="100%">
+                            <row>
+                                <item>
+                                    <para>
+                                        <link raw="OldClass" href="oldclass.html" type="class"/>
+                                    </para>
+                                </item>
+                                <item>
+                                    <para>A deprecated class.</para>
+                                </item>
+                            </row>
+                            <row>
+                                <item>
+                                    <para>
+                                        <link raw="ReasonCases" href="reasoncases.html" type="class"/>
+                                    </para>
+                                </item>
+                                <item>
+                                    <para>A class with deprecated members.</para>
+                                </item>
+                            </row>
+                        </table>
+                    </section>
+                </generatedlist>
+                <brief>Exercises the optional deprecation reason.</brief>
+            </description>
+        </module>
+    </document>
+</WebXML>

@@ -1094,19 +1094,25 @@ void DocParser::parse(const QString &source, DocPrivate *docPrivate,
                     break;
                 case NOT_A_CMD:
                     if (metaCommandSet.contains(cmdStr)) {
+                        if (m_pendingParagraphLeftType == Atom::DeprecatedLeft)
+                            leavePara();
                         QString arg;
                         QString bracketedArg;
+                        const bool isDeprecation = cmdStr == "deprecated"_L1
+                                || cmdStr == "obsolete"_L1;
                         m_private->m_metacommandsUsed.insert(cmdStr);
-                        if (isLeftBracketAhead())
+                        if (isDeprecation ? isLeftBracketAhead(0) : isLeftBracketAhead())
                             bracketedArg = getBracketedArgument();
-                        // Force a linebreak after \obsolete or \deprecated
-                        // to treat potential arguments as a new text paragraph.
-                        if (m_position < m_inputLength
-                            && (cmdStr == QLatin1String("obsolete")
-                                || cmdStr == QLatin1String("deprecated")))
-                            m_input[m_position] = '\n';
-                        else
+                        if (isDeprecation) {
+                            leavePara();
+                            skipSpacesOnLine();
+                            // An optional reason must start on the command line.
+                            // Once started, it follows the normal paragraph rules.
+                            if (m_position < m_inputLength && m_input.at(m_position) != u'\n')
+                                enterPara(Atom::DeprecatedLeft, Atom::DeprecatedRight);
+                        } else {
                             arg = getMetaCommandArgument(cmdStr);
+                        }
                         m_private->m_metaCommandMap[cmdStr].append(ArgPair(arg, bracketedArg));
                         if (possibleTopics.contains(cmdStr)) {
                             if (!cmdStr.endsWith(QLatin1String("propertygroup")))
