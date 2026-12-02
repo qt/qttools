@@ -856,6 +856,11 @@
     with \c {\meta {toc} {nonessential}} to suppress the warning; see
     \l {meta-command}{\\meta}.
 
+    QDoc does not issue this warning for pages that list the members a module
+    contributes to a type or a namespace documented in another module. Such
+    pages are reachable from, or link to, the full documentation of the type
+    or namespace.
+
     See also \l {Creating Help Project Files}.
 
     \section1 Type is its own base type: <type>

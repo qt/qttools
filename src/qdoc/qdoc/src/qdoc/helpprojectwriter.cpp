@@ -15,6 +15,7 @@
 #include "htmlgenerator.h"
 #include "inclusionfilter.h"
 #include "location.h"
+#include "namespacenode.h"
 #include "node.h"
 #include "nodecontext.h"
 #include "nodedescription.h"
@@ -497,6 +498,14 @@ void HelpProjectWriter::generate()
     };
 
     for (const auto *page : m_gen->generatedPages()) {
+        // A proxy page lists members that this module contributes to a type
+        // documented in another module, and is linked to from that type's page.
+        if (page->isProxyNode())
+            continue;
+        // A namespace documented in another module gets a page listing only the
+        // members this module contributes; that page links to the full namespace.
+        if (page->isNamespace() && static_cast<const NamespaceNode *>(page)->docNode())
+            continue;
         if (!pagesInHelp.contains(m_gen->fullDocumentLocation(page)) && !isNonEssential(page))
             page->doc().location().warning(
                     u"Topic missing from generated Qt Help structure."_s,
