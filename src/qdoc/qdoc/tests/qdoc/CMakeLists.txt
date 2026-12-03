@@ -37,6 +37,8 @@ qt_internal_add_test(tst_QDoc
         ../../src/qdoc/codechunk.cpp
         ../../src/qdoc/tokenizer.cpp
         location/catch_location.cpp
+        location/catch_locationplan.cpp
+        ../../src/qdoc/locationplanlookup.cpp
         text/catch_text.cpp
         text/catch_textutils.cpp
         text/qdocdatabase_stub.cpp

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE QDOCINDEX>
+<INDEX url="" title="Publication-aware template links" version="" project="PublicationLinks">
+    <namespace name="" status="active" access="public" module="publicationlinks">
+        <function name="unpublishedFunction" status="ignored" access="public" location="functions.h" documented="true" meta="plain" type="void" signature="void unpublishedFunction()"/>
+        <class name="Host" href="host.html" status="active" access="public" location="functions.h" documented="true" includefile="functions.h" module="PublicationLinks" brief="Hosts a link to a known entity that has no publication page"/>
+        <page name="links.html" href="links.html" status="active" location="pages.qdoc" documented="true" subtype="page" title="Publication Links" fulltitle="Publication Links">
+            <target name="literal-fragment" title="Literal-Fragment"/>
+        </page>
+        <page name="target.html" href="target.html" status="active" location="pages.qdoc" documented="true" subtype="page" title="Published Target" fulltitle="Published Target"/>
+        <module name="PublicationLinks" href="publicationlinks-module.html" status="active" location="pages.qdoc" documented="true" seen="true" title="Publication Links Module"/>
+    </namespace>
+</INDEX>

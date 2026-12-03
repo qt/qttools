@@ -107,9 +107,7 @@ HrefResult HrefResolver::hrefForNode(const Node *node, const Node *relative) con
     // That prefix encodes one specific layout's depth assumption and
     // is wrong for any other layout, so discard it and recompute from
     // the current output paths below.
-    QString fn = hasExplicitUrl
-            ? node->url().section('/'_L1, -1)
-            : fileName(node);
+    QString fn = hasExplicitUrl ? node->url().section('/'_L1, -1) : QString();
     // Strip any anchor from an explicit URL: anchorForNode below is the
     // single source of truth for the final anchor. Without this, members
     // of cross-tree pages get the baked anchor preserved and a fresh
@@ -120,9 +118,6 @@ HrefResult HrefResolver::hrefForNode(const Node *node, const Node *relative) con
         if (hashIndex >= 0)
             fn.truncate(hashIndex);
     }
-    if (fn.isEmpty())
-        return HrefSuppressReason::NoFileBase;
-
     // A cross-module collection placeholder carries content authored in
     // another module; its location identity (tree()) points at the
     // consumer module, but its content-origin identity lives on the
@@ -132,6 +127,10 @@ HrefResult HrefResolver::hrefForNode(const Node *node, const Node *relative) con
     const bool isCrossModulePlaceholder = node->isCollectionNode()
             && !static_cast<const CollectionNode *>(node)
                        ->resolvedPhysicalModuleName().isEmpty();
+    const bool isLocal = !hasExplicitUrl && !node->isIndexNode() && !isCrossModulePlaceholder
+            && (!relative || node->tree() == relative->tree());
+    if (!hasExplicitUrl && !isLocal)
+        fn = fileName(node);
 
     // Index-loaded nodes carry partial metadata (e.g., a placeholder
     // Doc), so InclusionFilter can reject upstream-published entities
@@ -144,6 +143,7 @@ HrefResult HrefResolver::hrefForNode(const Node *node, const Node *relative) con
             return HrefSuppressReason::ExcludedByPolicy;
     }
 
+    const Node *publicationNode = node;
     if (!hasExplicitUrl && node->parent() && node->parent()->isQmlType()
         && node->parent()->isAbstract()) {
         // The legacy generators record the QML type they are generating in
@@ -159,6 +159,7 @@ HrefResult HrefResolver::hrefForNode(const Node *node, const Node *relative) con
             qmlContext = m_config.qmlTypeContextFn();
         if (qmlContext) {
             if (qmlContext->inherits(node->parent())) {
+                publicationNode = qmlContext;
                 fn = fileName(qmlContext);
                 // The plan gives a deprecated member an "-obsolete" suffix
                 // so it resolves to the type's obsolete sub-page. The remap
@@ -181,10 +182,32 @@ HrefResult HrefResolver::hrefForNode(const Node *node, const Node *relative) con
         }
     }
 
+    std::optional<PublicationLocation> planned;
+    if (isLocal) {
+        planned = m_config.plan->entity(publicationNode);
+        if (!planned && m_config.publications) {
+            planned = m_config.publications->entity(
+                    publicationNode, m_config.format, m_config.context->outputDir.path());
+        }
+        if (!planned)
+            return HrefSuppressReason::Unpublished;
+        fn = planned->path;
+        if (publicationNode != node) {
+            planned->fragment = anchorForNode(node);
+            if (!node->isAggregate() && node->isDeprecated()) {
+                const qsizetype dot = fn.lastIndexOf(u'.');
+                if (dot >= 0)
+                    fn.insert(dot, "-obsolete"_L1);
+            }
+        }
+    }
+    if (fn.isEmpty())
+        return HrefSuppressReason::NoFileBase;
+
     QString link = fn;
 
     if (!node->isPageNode() || node->isPropertyGroup()) {
-        QString ref = anchorForNode(node);
+        QString ref = planned ? planned->fragment : anchorForNode(node);
         if (relative && fn == fileName(relative) && ref == anchorForNode(relative))
             return HrefSuppressReason::SameFileAnchor;
 

@@ -7,7 +7,9 @@
 #include "collectionnode.h"
 #include "config.h"
 #include "functionnode.h"
+#include "inclusionfilter.h"
 #include "node.h"
+#include "outputconfiguration.h"
 #include "propertynode.h"
 #include "textutils.h"
 #include "tree.h"
@@ -92,9 +94,7 @@ using namespace Qt::StringLiterals;
     consumer sees the same answer and the answer cannot drift while pages
     render.
 
-    Entities that are not in the plan, such as placeholders created while
-    rendering, are resolved on demand with the same rules. An entity without
-    a location is one that is not published in this format.
+    Entities that are not in the plan have no publication location.
 
     The plan is not thread-safe: file bases are memoized from const queries.
     Create one plan per thread or synchronize externally.
@@ -256,19 +256,6 @@ QString LocationRules::outputSuffix(const Node *node) const
 }
 
 /*!
-    Returns the location as one link target: the path followed by the
-    fragment, or the explicit URL verbatim.
-*/
-QString PublicationLocation::href() const
-{
-    if (explicitUrl || fragment.isEmpty())
-        return path;
-    return path + u'#' + fragment;
-}
-
-LocationPlan::LocationPlan(LocationRules rules) : m_rules(std::move(rules)) { }
-
-/*!
     Plans the locations of every entity in \a tree under \a rules.
 
     The walk covers the root namespace and its descendants, the tree's
@@ -298,6 +285,73 @@ LocationPlan LocationPlan::build(LocationRules rules, const Tree *tree)
     for (const Node *proxy : tree->proxies())
         walk(proxy);
     return plan;
+}
+
+/*!
+    Plans the entities whose pages are produced under \a policy. Exchange
+    export uses build() instead: its compatibility inventory also includes
+    entities that do not produce a local page.
+*/
+LocationPlan LocationPlan::buildPublished(LocationRules rules, const Tree *tree,
+                                          const InclusionPolicy &policy)
+{
+    auto plan = build(std::move(rules), tree);
+    for (auto it = plan.m_entities.begin(); it != plan.m_entities.end();) {
+        const Node *target = locationTarget(it.key());
+        const Node *page = target;
+        if (!page->isPageNode() && !page->isCollectionNode())
+            page = page->parent();
+
+        bool published = page && page->parent() && page->isPageNode();
+        for (const Node *n = target; published && n; n = n->parent()) {
+            published = n->url().isNull() && !n->isIndexNode() && !n->isExternalPage()
+                    && InclusionFilter::isIncluded(policy, n->createContext());
+        }
+        if (published && page->isCollectionNode()) {
+            const auto *collection = static_cast<const CollectionNode *>(page);
+            published = collection->wasSeen() || collection->isGenericCollection();
+        } else if (published && (page->isClassNode() || page->isHeader() || page->isNamespace())) {
+            published = page->docMustBeGenerated();
+        }
+        if (!published) {
+            it = plan.m_entities.erase(it);
+        } else {
+            // fileName preserves an authored non-HTML page suffix, unlike
+            // the historical exchange-index location algorithm.
+            it.value() = { plan.fileName(target), resolveFragment(target), false };
+            ++it;
+        }
+    }
+    return plan;
+}
+
+/*!
+    Builds plans for requested publications in \a output. The compatibility
+    driver exposes only its selected legacy HTML publication as a fallback;
+    historical template format aliases keep their own naming plans.
+*/
+LocationPlanSet LocationPlanSet::build(const Config &config, const Tree *tree,
+                                      const OutputConfiguration &output)
+{
+    LocationPlanSet result;
+    if (output.hasErrors())
+        return result;
+    const auto addPublication = [&](const QString &format, const QString &extension,
+                                    const QString &directory) {
+        result.add(format, directory,
+                   LocationPlan::buildPublished(LocationRules::fromConfig(config, extension),
+                                                tree, config.createInclusionPolicy()));
+    };
+    if (output.mode == OutputConfiguration::Mode::Compatibility) {
+        if (config.getOutputFormats().contains(u"HTML"_s))
+            addPublication(u"HTML"_s, u"html"_s, config.getOutputDir(u"HTML"_s));
+    } else {
+        for (const auto &format : output.formats) {
+            if (format.requested)
+                addPublication(format.format, format.fileExtension, output.destination(format));
+        }
+    }
+    return result;
 }
 
 /*!
@@ -395,27 +449,6 @@ QString LocationPlan::resolveFragment(const Node *node)
     if (node == nullptr)
         return QString();
     return fragmentOf(locationTarget(node));
-}
-
-/*!
-    Returns the planned location of \a node, resolving an entity the walk did
-    not visit on demand. Returns no value when the entity is not published.
-*/
-std::optional<PublicationLocation> LocationPlan::entity(const Node *node) const
-{
-    if (const auto it = m_entities.constFind(node); it != m_entities.constEnd())
-        return it.value();
-    return compute(node);
-}
-
-/*!
-    Returns the location of \a node as one link target, or an empty string
-    when the entity is not published. This is the form the index export writes.
-*/
-QString LocationPlan::documentLocation(const Node *node) const
-{
-    const auto location = entity(node);
-    return location ? location->href() : QString();
 }
 
 /*!

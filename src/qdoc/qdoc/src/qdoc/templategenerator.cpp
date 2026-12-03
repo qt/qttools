@@ -133,15 +133,27 @@ TemplateGenerator::~TemplateGenerator()
     OutputProducerRegistry::instance().unregisterProducer(this);
 }
 
+void TemplateGenerator::planLocations(const LocationPlanSet &publications)
+{
+    m_publications = &publications;
+    const Config &config = Config::instance();
+    if (const auto *plan = publications.plan(m_format)) {
+        m_locationPlan = *plan;
+        m_fileExtension = plan->rules().fileExtension;
+    } else {
+        m_fileExtension = config.get(m_format + ".extension"_L1).asString(u"html"_s);
+        m_locationPlan.emplace(LocationPlan::buildPublished(
+                LocationRules::fromConfig(config, m_fileExtension), m_qdb.primaryTree(),
+                config.createInclusionPolicy()));
+    }
+}
+
 void TemplateGenerator::prepare()
 {
+    Q_ASSERT(m_locationPlan && m_publications);
     createDefaultWriter();
 
     const Config &config = Config::instance();
-
-    QString extensionConfig = config.get(m_format + ".extension"_L1).asString();
-    if (!extensionConfig.isEmpty())
-        m_fileExtension = extensionConfig;
 
     // Mirror the finalized extension into OutputContext. fromConfig()
     // can't set it because the extension is a property of the generator,
@@ -218,18 +230,11 @@ void TemplateGenerator::prepare()
 
     copyAssets();
 
-    // Plan every page name and anchor of this format before rendering, so
-    // links, headings and exchange metadata share one answer.
-    LocationRules rules;
-    rules.fileExtension = m_fileExtension;
-    rules.project = m_context->project;
-    rules.outputPrefixes = m_context->outputPrefixes;
-    rules.outputSuffixes = m_context->outputSuffixes;
-    m_locationPlan.emplace(LocationPlan::build(std::move(rules), m_qdb.primaryTree()));
-
     HrefResolverConfig hrefConfig;
     hrefConfig.context = &*m_context;
     hrefConfig.plan = &*m_locationPlan;
+    hrefConfig.publications = m_publications;
+    hrefConfig.format = m_format;
     hrefConfig.inclusionPolicy = config.createInclusionPolicy();
     hrefConfig.qmlTypeContextFn = []() -> const QmlTypeNode * {
         return Generator::qmlTypeContext();

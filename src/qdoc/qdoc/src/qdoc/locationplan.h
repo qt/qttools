@@ -8,6 +8,7 @@
 #include <QtCore/qstring.h>
 
 #include <functional>
+#include <map>
 #include <optional>
 
 QT_BEGIN_NAMESPACE
@@ -15,6 +16,8 @@ QT_BEGIN_NAMESPACE
 class Config;
 class Node;
 class Tree;
+struct InclusionPolicy;
+struct OutputConfiguration;
 
 struct LocationRules
 {
@@ -42,8 +45,13 @@ class LocationPlan
 {
 public:
     using FileBase = std::function<QString(const Node *)>;
+    using EntityLocations = QHash<const Node *, PublicationLocation>;
+
+    LocationPlan(LocationRules rules, EntityLocations entities);
 
     [[nodiscard]] static LocationPlan build(LocationRules rules, const Tree *tree);
+    [[nodiscard]] static LocationPlan buildPublished(LocationRules rules, const Tree *tree,
+                                                     const InclusionPolicy &policy);
     [[nodiscard]] static QString resolveDocumentLocation(const Node *node, const FileBase &fileBase,
                                                         const QString &fileExtension);
     [[nodiscard]] static QString resolveFragment(const Node *node);
@@ -62,8 +70,28 @@ private:
     [[nodiscard]] std::optional<PublicationLocation> compute(const Node *node) const;
 
     LocationRules m_rules;
-    QHash<const Node *, PublicationLocation> m_entities;
+    EntityLocations m_entities;
     mutable QHash<const Node *, QString> m_fileBases;
+};
+
+class LocationPlanSet
+{
+public:
+    [[nodiscard]] static LocationPlanSet build(const Config &config, const Tree *tree,
+                                              const OutputConfiguration &output);
+    void add(QString format, QString outputDir, LocationPlan plan);
+    [[nodiscard]] const LocationPlan *plan(const QString &format) const;
+    [[nodiscard]] std::optional<PublicationLocation> entity(const Node *node,
+                                                           const QString &format,
+                                                           const QString &relativeDir) const;
+
+private:
+    struct Publication
+    {
+        QString outputDir;
+        LocationPlan plan;
+    };
+    std::map<QString, Publication> m_publications;
 };
 
 QT_END_NAMESPACE

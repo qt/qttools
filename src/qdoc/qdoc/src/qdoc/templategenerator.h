@@ -63,6 +63,7 @@ public:
     void produce() override;
     void finalize() override;
     [[nodiscard]] QString format() const override;
+    void planLocations(const LocationPlanSet &publications);
 
     // === DocumentationHandler interface ===
     void beginDocument(const QString &fileName) override;
@@ -105,6 +106,7 @@ private:
     QStringList m_documentNames;
     std::optional<OutputContext> m_context;
     std::optional<LocationPlan> m_locationPlan;
+    const LocationPlanSet *m_publications = nullptr;
     QString m_templateDir;
     QString m_fileExtension = QStringLiteral("html");
     std::unique_ptr<HrefResolver> m_hrefResolver;
