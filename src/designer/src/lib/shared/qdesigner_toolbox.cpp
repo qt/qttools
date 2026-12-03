@@ -63,7 +63,7 @@ bool QToolBoxHelper::eventFilter(QObject *watched, QEvent *event)
             // cause its deletion within its event handler, triggering a warning. Re-post
             // the event to the toolbox.
             QContextMenuEvent *current = static_cast<QContextMenuEvent *>(event);
-            QContextMenuEvent *copy = new QContextMenuEvent(current->reason(), current->pos(), current-> globalPos(), current->modifiers());
+            auto *copy = new QContextMenuEvent(current->pos(), current->globalPos(), current->modifiers(), current->device());
             QApplication::postEvent(m_toolbox, copy);
             current->accept();
             return true;
