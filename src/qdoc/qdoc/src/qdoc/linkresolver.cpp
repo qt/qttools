@@ -177,7 +177,7 @@ void LinkResolver::resolveLink(IR::InlineContent &link, const Context &context)
     const Node *targetNode = m_qdb->findNodeForTarget(
             target, context.semantic, genus, moduleName, &ref, linkOrigin, searchFlags);
 
-    if (!targetNode) {
+    const auto unresolved = [&] {
         const auto reportAt = [&](const QString &message) {
             if (link.link->sourceLocation) {
                 Location loc(link.link->sourceLocation->filePath);
@@ -197,6 +197,9 @@ void LinkResolver::resolveLink(IR::InlineContent &link, const Context &context)
 
         link.link->state = IR::LinkState::Broken;
         link.href.clear();
+    };
+    if (!targetNode) {
+        unresolved();
         return;
     }
 
@@ -224,7 +227,11 @@ void LinkResolver::resolveLink(IR::InlineContent &link, const Context &context)
             && (targetNode->isIndexNode() || targetNode->tree() != context.page->tree());
     if (url.isNull() || (isCrossTreeIndexLoaded && !url.isEmpty())) {
         auto result = m_hrefResolver.hrefForNode(targetNode, context.page);
-        if (std::get_if<HrefSuppressReason>(&result)) {
+        if (const auto *reason = std::get_if<HrefSuppressReason>(&result)) {
+            if (*reason == HrefSuppressReason::Unpublished) {
+                unresolved();
+                return;
+            }
             link.href.clear();
             link.link->state = IR::LinkState::Suppressed;
             return;

@@ -16,6 +16,7 @@
 QT_BEGIN_NAMESPACE
 
 class LocationPlan;
+class LocationPlanSet;
 class Node;
 class QmlTypeNode;
 struct OutputContext;
@@ -26,6 +27,7 @@ enum class HrefSuppressReason {
     ExcludedByPolicy,
     InternalAbstractQml,
     SameFileAnchor,
+    Unpublished,
 };
 
 using HrefResult = std::variant<QString, HrefSuppressReason>;
@@ -34,6 +36,8 @@ struct HrefResolverConfig
 {
     const OutputContext *context{nullptr};
     const LocationPlan *plan{nullptr};
+    const LocationPlanSet *publications{nullptr};
+    QString format;
     InclusionPolicy inclusionPolicy;
     std::function<const QmlTypeNode *()> qmlTypeContextFn;
 };

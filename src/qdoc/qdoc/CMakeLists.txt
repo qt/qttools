@@ -54,6 +54,7 @@ set(qdoclib_sources
     src/qdoc/documentwriter.h
     src/qdoc/ir/sorting.cpp
     src/qdoc/ir/sorting.h
+    src/qdoc/locationplanlookup.cpp
     src/qdoc/outputproducer.h
     src/qdoc/outputproducerregistry.cpp
     src/qdoc/qdoclogging.cpp

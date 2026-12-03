@@ -1,0 +1,37 @@
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only
+
+/*!
+    \page links.html
+    \title Publication Links
+    \l {target.html}{Same format}.
+    \l {unpublishedFunction()}{Unpublished target}.
+    \l {https://example.test/Api.html#MixedCase}{External URL}.
+    \l {upstream.html}{Imported URL}.
+    \l {#Literal-Fragment}{Literal fragment}.
+
+    \target Literal-Fragment
+*/
+
+/*!
+    \module PublicationLinks
+    \title Publication Links Module
+*/
+
+/*!
+    \class Host
+    \inmodule PublicationLinks
+    \brief Hosts a link to a known entity that has no publication page.
+
+    \l {unpublishedFunction()}{Unpublished target}.
+*/
+
+/*!
+    \fn void unpublishedFunction()
+    A known target in the global namespace, without a publication page.
+*/
+
+/*!
+    \page target.html
+    \title Published Target
+*/

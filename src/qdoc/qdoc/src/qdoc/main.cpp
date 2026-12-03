@@ -14,6 +14,7 @@
 #include "outputproducer.h"
 #include "location.h"
 #include "locationplan.h"
+#include "outputconfiguration.h"
 #include "outputproducerregistry.h"
 #include "puredocparser.h"
 #include "qdocdatabase.h"
@@ -692,6 +693,15 @@ static void processQdocconfFile(const QString &fileName)
     */
     const LocationPlan locationPlan =
             LocationPlan::build(LocationRules::fromConfig(config, u"html"_s), qdb->primaryTree());
+    // This driver still selects compatibility formats. The publication set
+    // exposes legacy HTML only when it is selected, independently of the
+    // HTML-shaped index above. New-mode callers pass their resolved layout.
+    const auto publications = LocationPlanSet::build(config, qdb->primaryTree(),
+                                                     OutputConfiguration{});
+#ifdef QDOC_TEMPLATE_GENERATOR_ENABLED
+    for (const auto &producer : templateGenerators)
+        producer->planLocations(publications);
+#endif
 
     /*
       The primary tree is built and all the stuff that needed
