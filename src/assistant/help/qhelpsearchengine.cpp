@@ -49,19 +49,21 @@ public:
 
 /*!
     \enum QHelpSearchQuery::FieldName
+    \deprecated
+
     This enum type specifies the field names that are handled by the search engine.
 
     \value DEFAULT  the default field provided by the search widget, several terms should be
                     split and stored in the word list except search terms enclosed in quotes.
-    \value FUZZY    \deprecated Terms should be split in separate
+    \value FUZZY    Terms should be split in separate
                     words and passed to the search engine.
-    \value WITHOUT  \deprecated  Terms should be split in separate
+    \value WITHOUT  Terms should be split in separate
                     words and passed to the search engine.
-    \value PHRASE   \deprecated  Terms should not be split in separate words.
-    \value ALL      \deprecated  Terms should be split in separate
-                    words and passed to the search engine
-    \value ATLEAST  \deprecated  Terms should be split in separate
-                    words and passed to the search engine
+    \value PHRASE   Terms should not be split in separate words.
+    \value ALL      Terms should be split in separate
+                    words and passed to the search engine.
+    \value ATLEAST  Terms should be split in separate
+                    words and passed to the search engine.
 */
 
 /*!
