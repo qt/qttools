@@ -101,7 +101,6 @@ if(TARGET WrapLibClang::WrapLibClang)
             ../../src/qdoc/hiddenfriendtypekey.cpp
         LIBRARIES
             WrapLibClang::WrapLibClang
-            clangTooling
         DEFINES
             QT_NO_KEYWORDS
             LIBCLANG_VERSION_MAJOR=${QT_LIB_CLANG_VERSION_MAJOR}
