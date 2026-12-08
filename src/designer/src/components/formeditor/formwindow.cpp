@@ -2110,6 +2110,9 @@ bool FormWindow::setContents(QIODevice *dev, QString *errorMessageIn /* = 0 */)
     m_selection->clearSelectionPool();
     m_insertedWidgets.clear();
     m_widgets.clear();
+    if (auto *item = m_core->metaDataBase()->item(this))
+        item->setTabOrder({});
+
     // The main container is cleared as otherwise
     // the names of the newly loaded objects will be unified.
     clearMainContainer();
