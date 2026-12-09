@@ -1849,9 +1849,9 @@ QWidget *DesignerEditorFactory::createEditor(QtVariantPropertyManager *manager, 
         const bool themeEnabled = manager->attributeValue(property, themeAttributeC).toBool();
         ed->setIconThemeModeEnabled(themeEnabled);
         m_stringPropertyToEditors[property].append(ed);
-        connect(ed, &QObject::destroyed, ed,
+        connect(ed, &QObject::destroyed, this,
                 [this, property] (QObject *o) { this->slotEditorDestroyed(property, o); });
-        connect(ed, &TextEditor::textChanged, ed, [this, property](const QString &text) {
+        connect(ed, &TextEditor::textChanged, this, [this, property](const QString &text) {
             this->slotStringTextChanged(property, text);
         });
         editor = ed;
@@ -1861,9 +1861,9 @@ QWidget *DesignerEditorFactory::createEditor(QtVariantPropertyManager *manager, 
         PaletteEditorButton *ed = new PaletteEditorButton(m_core, qvariant_cast<QPalette>(manager->value(property)), parent);
         ed->setSuperPalette(qvariant_cast<QPalette>(manager->attributeValue(property, superPaletteAttributeC)));
         m_palettePropertyToEditors[property].append(ed);
-        connect(ed, &QObject::destroyed, ed,
+        connect(ed, &QObject::destroyed, this,
                 [this, property](QObject *o) { this->slotEditorDestroyed(property, o); });
-        connect(ed, &PaletteEditorButton::paletteChanged, ed,
+        connect(ed, &PaletteEditorButton::paletteChanged, this,
                 [this, property](const QPalette &value) {
                     this->slotPaletteChanged(property, value);
                 });
@@ -1874,9 +1874,9 @@ QWidget *DesignerEditorFactory::createEditor(QtVariantPropertyManager *manager, 
         if (manager->attributeValue(property, themeEnumAttributeC).toBool()) {
             auto *ed = IconThemeEnumEditor::createComboBox(parent);
             ed->setCurrentIndex(manager->value(property).toInt());
-            connect(ed, &QObject::destroyed, ed,
+            connect(ed, &QObject::destroyed, this,
                     [this, property](QObject *o) { this->slotEditorDestroyed(property, o); });
-            connect(ed, &QComboBox::currentIndexChanged, ed, [this, property](int value) {
+            connect(ed, &QComboBox::currentIndexChanged, this, [this, property](int value) {
                 this->slotIntChanged(property, value);
             });
             m_intPropertyToComboEditors[property].append(ed);
@@ -1890,9 +1890,9 @@ QWidget *DesignerEditorFactory::createEditor(QtVariantPropertyManager *manager, 
         ed->setValidator(new QULongLongValidator(0, UINT_MAX, ed));
         ed->setText(QString::number(manager->value(property).toUInt()));
         m_uintPropertyToEditors[property].append(ed);
-        connect(ed, &QObject::destroyed, ed,
+        connect(ed, &QObject::destroyed, this,
                 [this, property](QObject *o) { this->slotEditorDestroyed(property, o); });
-        connect(ed, &QLineEdit::textChanged, ed, [this, property](const QString &value) {
+        connect(ed, &QLineEdit::textChanged, this, [this, property](const QString &value) {
                 this->slotUintChanged(property, value);
         });
         editor = ed;
@@ -1903,9 +1903,9 @@ QWidget *DesignerEditorFactory::createEditor(QtVariantPropertyManager *manager, 
         ed->setValidator(new QLongLongValidator(ed));
         ed->setText(QString::number(manager->value(property).toLongLong()));
         m_longLongPropertyToEditors[property].append(ed);
-        connect(ed, &QObject::destroyed, ed,
+        connect(ed, &QObject::destroyed, this,
                 [this, property](QObject *o) { this->slotEditorDestroyed(property, o); });
-        connect(ed, &QLineEdit::textChanged, ed, [this, property](const QString &value) {
+        connect(ed, &QLineEdit::textChanged, this, [this, property](const QString &value) {
                 this->slotLongLongChanged(property, value);
         });
         editor = ed;
@@ -1916,9 +1916,9 @@ QWidget *DesignerEditorFactory::createEditor(QtVariantPropertyManager *manager, 
         ed->setValidator(new QULongLongValidator(ed));
         ed->setText(QString::number(manager->value(property).toULongLong()));
         m_uLongLongPropertyToEditors[property].append(ed);
-        connect(ed, &QObject::destroyed, ed,
+        connect(ed, &QObject::destroyed, this,
                 [this, property](QObject *o) { this->slotEditorDestroyed(property, o); });
-        connect(ed, &QLineEdit::textChanged, ed, [this, property](const QString &value) {
+        connect(ed, &QLineEdit::textChanged, this, [this, property](const QString &value) {
                 this->slotULongLongChanged(property, value);
         });
         editor = ed;
@@ -1928,9 +1928,9 @@ QWidget *DesignerEditorFactory::createEditor(QtVariantPropertyManager *manager, 
         TextEditor *ed = createTextEditor(parent, ValidationURL, manager->value(property).toUrl().toString());
         ed->setUpdateMode(TextPropertyEditor::UpdateOnFinished);
         m_urlPropertyToEditors[property].append(ed);
-        connect(ed, &QObject::destroyed, ed,
+        connect(ed, &QObject::destroyed, this,
                 [this, property](QObject *o) { this->slotEditorDestroyed(property, o); });
-        connect(ed, &TextEditor::textChanged, ed, [this, property](const QString &value) {
+        connect(ed, &TextEditor::textChanged, this, [this, property](const QString &value) {
                 this->slotUrlChanged(property, value);
         });
         editor = ed;
@@ -1939,9 +1939,9 @@ QWidget *DesignerEditorFactory::createEditor(QtVariantPropertyManager *manager, 
     case QMetaType::QByteArray: {
         TextEditor *ed = createTextEditor(parent, ValidationMultiLine, QString::fromUtf8(manager->value(property).toByteArray()));
         m_byteArrayPropertyToEditors[property].append(ed);
-        connect(ed, &QObject::destroyed, ed,
+        connect(ed, &QObject::destroyed, this,
                 [this, property](QObject *o) { this->slotEditorDestroyed(property, o); });
-        connect(ed, &TextEditor::textChanged, ed, [this, property](const QString &value) {
+        connect(ed, &TextEditor::textChanged, this, [this, property](const QString &value) {
                 this->slotByteArrayChanged(property, value);
         });
         editor = ed;
@@ -1955,9 +1955,9 @@ QWidget *DesignerEditorFactory::createEditor(QtVariantPropertyManager *manager, 
             ed->setDefaultPixmap(qvariant_cast<QPixmap>(manager->attributeValue(property, defaultResourceAttributeC)));
             ed->setSpacing(m_spacing);
             m_pixmapPropertyToEditors[property].append(ed);
-            connect(ed, &QObject::destroyed, ed,
+            connect(ed, &QObject::destroyed, this,
                     [this, property](QObject *o) { this->slotEditorDestroyed(property, o); });
-            connect(ed, &PixmapEditor::pathChanged, ed, [this, property](const QString &value) {
+            connect(ed, &PixmapEditor::pathChanged, this, [this, property](const QString &value) {
                 this->slotPixmapChanged(property, value);
             });
             editor = ed;
@@ -1977,15 +1977,15 @@ QWidget *DesignerEditorFactory::createEditor(QtVariantPropertyManager *manager, 
             ed->setDefaultPixmapIcon(defaultPixmap);
             ed->setSpacing(m_spacing);
             m_iconPropertyToEditors[property].append(ed);
-            connect(ed, &QObject::destroyed, ed,
+            connect(ed, &QObject::destroyed, this,
                     [this, property](QObject *o) { this->slotEditorDestroyed(property, o); });
-            connect(ed, &PixmapEditor::pathChanged, ed, [this, property](const QString &value) {
+            connect(ed, &PixmapEditor::pathChanged, this, [this, property](const QString &value) {
                 this->slotIconChanged(property, value);
             });
-            connect(ed, &PixmapEditor::themeChanged, ed, [this, property](const QString &value) {
+            connect(ed, &PixmapEditor::themeChanged, this, [this, property](const QString &value) {
                 this->slotIconThemeChanged(property, value);
             });
-            connect(ed, &PixmapEditor::themeEnumChanged, ed, [this, property](int value) {
+            connect(ed, &PixmapEditor::themeEnumChanged, this, [this, property](int value) {
                 this->slotIconThemeEnumChanged(property, value);
             });
             editor = ed;
@@ -1996,9 +1996,9 @@ QWidget *DesignerEditorFactory::createEditor(QtVariantPropertyManager *manager, 
             if (richTextDefaultFont.metaType().id() == QMetaType::QFont)
                 ed->setRichTextDefaultFont(qvariant_cast<QFont>(richTextDefaultFont));
             m_stringPropertyToEditors[property].append(ed);
-            connect(ed, &QObject::destroyed, ed,
+            connect(ed, &QObject::destroyed, this,
                     [this, property] (QObject *o) { this->slotEditorDestroyed(property, o); });
-            connect(ed, &TextEditor::textChanged, ed, [this, property](const QString &text) {
+            connect(ed, &TextEditor::textChanged, this, [this, property](const QString &text) {
                 this->slotStringTextChanged(property, text);
             });
             editor = ed;
@@ -2008,9 +2008,9 @@ QWidget *DesignerEditorFactory::createEditor(QtVariantPropertyManager *manager, 
                 ? variantValue.toStringList() : qvariant_cast<PropertySheetStringListValue>(variantValue).value();
             StringListEditorButton *ed = new StringListEditorButton(value, parent);
             m_stringListPropertyToEditors[property].append(ed);
-            connect(ed, &QObject::destroyed, ed,
+            connect(ed, &QObject::destroyed, this,
                     [this, property](QObject *o) { this->slotEditorDestroyed(property, o); });
-            connect(ed, &StringListEditorButton::stringListChanged, ed, [this, property](const QStringList &value) {
+            connect(ed, &StringListEditorButton::stringListChanged, this, [this, property](const QStringList &value) {
                 this->slotStringListChanged(property, value);
             });
             editor = ed;
@@ -2018,9 +2018,9 @@ QWidget *DesignerEditorFactory::createEditor(QtVariantPropertyManager *manager, 
             QKeySequenceEdit *ed = new QKeySequenceEdit(parent);
             ed->setKeySequence(qvariant_cast<PropertySheetKeySequenceValue>(manager->value(property)).value());
             m_keySequencePropertyToEditors[property].append(ed);
-            connect(ed, &QObject::destroyed, ed,
+            connect(ed, &QObject::destroyed, this,
                     [this, property](QObject *o) { this->slotEditorDestroyed(property, o); });
-            connect(ed, &QKeySequenceEdit::keySequenceChanged, ed,
+            connect(ed, &QKeySequenceEdit::keySequenceChanged, this,
                     [this, property](const QKeySequence &value) {
                         this->slotKeySequenceChanged(property, value);
                     });
