@@ -12,6 +12,7 @@
 #include <qpainter.h>
 #include <qevent.h>
 #include <qfiledialog.h>
+#include <qmath.h>
 #include <qmessagebox.h>
 #include <qsettings.h>
 #include <qmenu.h>
@@ -337,9 +338,9 @@ void QPixelTool::mouseMoveEvent(QMouseEvent *e)
     if (m_mouseDown)
         m_dragCurrent = e->pos();
 
-    const auto pos = e->position().toPoint();
-    const int x = pos.x() / m_zoom;
-    const int y = pos.y() / m_zoom;
+    const QPointF pos = e->position() * m_buffer.devicePixelRatio() / m_zoom;
+    const int x = qFloor(pos.x());
+    const int y = qFloor(pos.y());
 
     QImage im = m_buffer.toImage().convertToFormat(QImage::Format_ARGB32);
     if (x < im.width() && y < im.height() && x >= 0 && y >= 0) {
