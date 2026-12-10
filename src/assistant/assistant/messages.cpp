@@ -11,6 +11,11 @@ QT_BEGIN_NAMESPACE
 
 using namespace Qt::StringLiterals;
 
+QString msgAppName()
+{
+    return QCoreApplication::translate("MainWindow", "Qt Assistant");
+}
+
 QString msgCopyLinkLocation()
 {
     return QCoreApplication::translate("HelpViewer", "Copy &Link Location");

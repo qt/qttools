@@ -3,6 +3,7 @@
 #include "bookmarkmanagerwidget.h"
 #include "bookmarkitem.h"
 #include "bookmarkmodel.h"
+#include "messages.h"
 #include "tracer.h"
 #include "xbelsupport.h"
 
@@ -194,7 +195,7 @@ void BookmarkManagerWidget::exportBookmarks()
         XbelWriter writer(bookmarkModel);
         writer.writeToFile(&file);
     } else {
-        QMessageBox::information(this, tr("Qt Assistant"),
+        QMessageBox::information(this, msgAppName(),
             tr("Unable to save bookmarks."), QMessageBox::Ok);
     }
 }
