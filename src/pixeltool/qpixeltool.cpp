@@ -131,6 +131,7 @@ static QImage imageLCDFilter(const QImage &image, int lcdMode)
                   image.height() * (vertical ? 3 : 1),
                   image.format());
 
+    scaled.setDevicePixelRatio(image.devicePixelRatio());
     const int w = image.width();
     const int h = image.height();
     if (!vertical) {
@@ -208,15 +209,19 @@ void QPixelTool::paintEvent(QPaintEvent *)
 
     // Draw the grid on top.
     if (m_gridActive) {
-        p.setPen(m_gridActive == 1 ? Qt::black : Qt::white);
-        int incr = m_gridSize * m_zoom;
+        p.setPen(QPen(m_gridActive == 1 ? Qt::black : Qt::white, 0)); // cosmetic, 1 device pixel
+        // The grid follows the pixels of m_buffer, which is drawn scaled by m_zoom.
+        const qreal dpr = m_buffer.devicePixelRatio();
+        const int incr = m_gridSize * m_zoom;
+        const int scaledWidth = qCeil(w * dpr);
+        const int scaledHeight = qCeil(h * dpr);
         if (m_lcdMode == 0 || m_lcdMode > 2) {
-            for (int x=0; x<w; x+=incr)
-                p.drawLine(x, 0, x, h);
+            for (int x = 0; x < scaledWidth; x += incr)
+                p.drawLine(QPointF(x / dpr, 0), QPointF(x / dpr, h));
         }
         if (m_lcdMode <= 2) {
-            for (int y=0; y<h; y+=incr)
-                p.drawLine(0, y, w, y);
+            for (int y = 0; y < scaledHeight; y += incr)
+                p.drawLine(QPointF(0, y / dpr), QPointF(w, y / dpr));
         }
     }
 
@@ -502,9 +507,11 @@ static inline QString pixelToolTitle(QPoint pos, const QScreen *screen, const QC
 void QPixelTool::grabScreen()
 {
     if (m_preview_mode) {
-        int w = qMin(width() / m_zoom + 1, m_preview_image.width());
-        int h = qMin(height() / m_zoom + 1, m_preview_image.height());
+        const qreal dpr = devicePixelRatioF();
+        const int w = qMin(qCeil(width() * dpr / m_zoom) + 1, m_preview_image.width());
+        const int h = qMin(qCeil(height() * dpr / m_zoom) + 1, m_preview_image.height());
         m_buffer = QPixmap::fromImage(m_preview_image).copy(0, 0, w, h);
+        m_buffer.setDevicePixelRatio(dpr);
         update();
         return;
     }
