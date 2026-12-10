@@ -346,6 +346,8 @@ int main(int argc, char *argv[])
 {
     TRACE_OBJ
     std::unique_ptr<QCoreApplication> a(createApplication(argc, argv));
+    QCoreApplication::setApplicationVersion(QLatin1StringView(qVersion()));
+    QCoreApplication::setApplicationName(u"Qt Assistant"_s);
 #if QT_CONFIG(library)
     a->addLibraryPath(a->applicationDirPath() + "/plugins"_L1);
 #endif
