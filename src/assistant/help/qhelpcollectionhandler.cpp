@@ -207,8 +207,7 @@ bool QHelpCollectionHandler::openCollectionFile()
         if (!m_query->exec(queryString) || !m_query->next()
                 || m_query->value(0).toInt() != tables.size()) {
             closeDB();
-            emit error(tr("The collection file \"%1\" is not a valid help collection file.")
-                       .arg(m_collectionFile));
+            emit error(tr("\"%1\" is not a valid help collection file.").arg(m_collectionFile));
             return false;
         }
         return true;
