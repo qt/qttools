@@ -8,6 +8,7 @@
 
 QT_BEGIN_NAMESPACE
 
+QString msgAppName();
 QString msgCopyLinkLocation();
 QString msgOpenLink();
 QString msgOpenLinkInNewPage();

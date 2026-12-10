@@ -11,6 +11,7 @@
 #include "globalactions.h"
 #include "helpenginewrapper.h"
 #include "indexwindow.h"
+#include "messages.h"
 #include "openpagesmanager.h"
 #include "preferencesdialog.h"
 #include "qtdocinstaller.h"
@@ -144,9 +145,6 @@ MainWindow::MainWindow(CmdLineParser *cmdLine, QWidget *parent)
     connect(searchEngine, &QHelpSearchEngine::indexingFinished,
             this, &MainWindow::indexingFinished);
 
-    QString defWindowTitle = tr("Qt Assistant");
-    setWindowTitle(defWindowTitle);
-
     setupActions();
     statusBar()->show();
     m_centralWidget->connectTabBar();
@@ -155,7 +153,7 @@ MainWindow::MainWindow(CmdLineParser *cmdLine, QWidget *parent)
     setupAddressToolbar();
 
     const QString windowTitle = helpEngineWrapper.windowTitle();
-    setWindowTitle(windowTitle.isEmpty() ? defWindowTitle : windowTitle);
+    setWindowTitle(windowTitle.isEmpty() ? msgAppName() : windowTitle);
     QByteArray iconArray = helpEngineWrapper.applicationIcon();
     if (iconArray.size() > 0) {
         QBuffer buffer(&iconArray);
@@ -857,7 +855,7 @@ void MainWindow::showAboutDialog()
             "<p>Version %2</p>"
             "<p>Browser: %3</p></center>"
             "<p>Copyright (C) The Qt Company Ltd. and other contributors.</p>")
-            .arg(tr("Qt Assistant"), QLatin1String(QT_VERSION_STR), browser),
+            .arg(msgAppName(), QLatin1StringView(QT_VERSION_STR), browser),
             resources);
         aboutDia.setPixmap(QString(":/qt-project.org/assistant/images/assistant-128.png"_L1));
     }
@@ -1135,9 +1133,9 @@ void MainWindow::registerDocumentation(const QString &component,
     if (helpEngine.registeredDocumentations().contains(ns))
         helpEngine.unregisterDocumentation(ns);
     if (!helpEngine.registerDocumentation(absFileName)) {
-        QMessageBox::warning(this, tr("Qt Assistant"),
-            tr("Could not register file '%1': %2").
-            arg(absFileName, helpEngine.error()));
+        QMessageBox::warning(
+                this, msgAppName(),
+                tr("Could not register file '%1': %2").arg(absFileName, helpEngine.error()));
     } else {
         QStringList docInfo;
         docInfo << QFileInfo(absFileName).lastModified().toString(Qt::ISODate)
