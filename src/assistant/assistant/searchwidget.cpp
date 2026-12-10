@@ -161,11 +161,8 @@ void SearchWidget::contextMenuEvent(QContextMenuEvent *contextMenuEvent)
 
     QUrl link = QUrl(browser->anchorAt(point));
 
-    QKeySequence keySeq;
 #if QT_CONFIG(clipboard)
-    keySeq = QKeySequence::Copy;
-    QAction *copyAction = menu.addAction(tr("&Copy") + u'\t' +
-        keySeq.toString(QKeySequence::NativeText));
+    QAction *copyAction = menu.addAction(tr("&Copy"));
     copyAction->setEnabled(QTextCursor(browser->textCursor()).hasSelection());
 
     QAction *copyAnchorAction = menu.addAction(msgCopyLinkLocation());
@@ -177,9 +174,7 @@ void SearchWidget::contextMenuEvent(QContextMenuEvent *contextMenuEvent)
 
     menu.addSeparator();
 
-    keySeq = QKeySequence::SelectAll;
-    QAction *selectAllAction =
-            menu.addAction(tr("Select All") + u'\t' + keySeq.toString(QKeySequence::NativeText));
+    QAction *selectAllAction = menu.addAction(tr("Select All"));
 
     QAction *usedAction = menu.exec(mapToGlobal(contextMenuEvent->pos()));
 #if QT_CONFIG(clipboard)
