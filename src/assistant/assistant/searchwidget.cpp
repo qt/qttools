@@ -3,6 +3,7 @@
 #include "tracer.h"
 
 #include "mainwindow.h"
+#include "messages.h"
 #include "searchwidget.h"
 
 #include <QtCore/QMap>
@@ -167,13 +168,11 @@ void SearchWidget::contextMenuEvent(QContextMenuEvent *contextMenuEvent)
         keySeq.toString(QKeySequence::NativeText));
     copyAction->setEnabled(QTextCursor(browser->textCursor()).hasSelection());
 
-    QAction *copyAnchorAction = menu.addAction(tr("Copy &Link Location"));
+    QAction *copyAnchorAction = menu.addAction(msgCopyLinkLocation());
     copyAnchorAction->setEnabled(!link.isEmpty() && link.isValid());
 #endif
 
-    keySeq = QKeySequence(Qt::CTRL);
-    QAction *newTabAction = menu.addAction(tr("Open Link in New Tab") + u'\t'
-                                           + keySeq.toString(QKeySequence::NativeText) + "LMB"_L1);
+    QAction *newTabAction = menu.addAction(msgOpenLinkInNewTabLMB());
     newTabAction->setEnabled(!link.isEmpty() && link.isValid());
 
     menu.addSeparator();
