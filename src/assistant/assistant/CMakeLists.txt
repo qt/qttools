@@ -30,6 +30,7 @@ qt_internal_add_app(assistant
         indexwindow.cpp indexwindow.h
         main.cpp
         mainwindow.cpp mainwindow.h
+        messages.cpp messages.h
         openpagesmanager.cpp openpagesmanager.h
         openpagesmodel.cpp openpagesmodel.h
         openpagesswitcher.cpp openpagesswitcher.h

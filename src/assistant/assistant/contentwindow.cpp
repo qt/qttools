@@ -6,6 +6,7 @@
 #include "centralwidget.h"
 #include "helpenginewrapper.h"
 #include "helpviewer.h"
+#include "messages.h"
 #include "openpagesmanager.h"
 #include "tracer.h"
 
@@ -136,8 +137,8 @@ void ContentWindow::showContextMenu(const QPoint &pos)
         contentModel->contentItemAt(m_contentWidget->currentIndex());
 
     QMenu menu;
-    QAction *curTab = menu.addAction(tr("Open Link"));
-    QAction *newTab = menu.addAction(tr("Open Link in New Tab"));
+    QAction *curTab = menu.addAction(msgOpenLink());
+    QAction *newTab = menu.addAction(msgOpenLinkInNewTab());
     if (!HelpViewer::canOpenPage(itm->url().path()))
         newTab->setEnabled(false);
 

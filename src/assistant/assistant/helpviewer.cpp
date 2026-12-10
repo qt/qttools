@@ -5,6 +5,7 @@
 #include "helpviewerimpl.h"
 
 #include "helpenginewrapper.h"
+#include "messages.h"
 #include "openpagesmanager.h"
 #include "tracer.h"
 
@@ -307,11 +308,11 @@ void HelpViewerPrivate::showContextMenu(const QPoint &pos, const QUrl &link,
     const bool hasLink = !link.isEmpty() && link.isValid();
     const bool hasImage = !imageUrl.isEmpty() && imageUrl.isValid();
     if (hasLink) {
-        menu.addAction(HelpViewer::tr("Open Link"), q, [this, link] { q->setSource(link); });
-        menu.addAction(HelpViewer::tr("Open Link in New Tab\tCtrl+LMB"), q,
+        menu.addAction(msgOpenLink(), q, [this, link] { q->setSource(link); });
+        menu.addAction(msgOpenLinkInNewTabLMB(), q,
                        [this, link] { openInNewPage(link); });
         if (kHasClipboard) {
-            menu.addAction(HelpViewer::tr("Copy &Link Location"), q,
+            menu.addAction(msgCopyLinkLocation(), q,
                            [link] { setClipboardText(link.toString()); });
         }
     }

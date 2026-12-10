@@ -6,6 +6,7 @@
 
 #include "globalactions.h"
 #include "helpenginewrapper.h"
+#include "messages.h"
 #include "openpagesmanager.h"
 #include "tracer.h"
 
@@ -320,12 +321,12 @@ void HelpViewerImpl::contextMenuEvent(QContextMenuEvent *event)
         link = QUrl(anchorAt(event->pos()));
         if (link.isRelative())
             link = source().resolved(link);
-        menu.addAction(tr("Open Link"), d, &HelpViewerImplPrivate::openLink);
-        menu.addAction(tr("Open Link in New Tab\tCtrl+LMB"), d, &HelpViewerImplPrivate::openLinkInNewPage);
+        menu.addAction(msgOpenLink(), d, &HelpViewerImplPrivate::openLink);
+        menu.addAction(msgOpenLinkInNewTabLMB(), d, &HelpViewerImplPrivate::openLinkInNewPage);
 
 #if QT_CONFIG(clipboard)
         if (!link.isEmpty() && link.isValid())
-            copyAnchorAction = menu.addAction(tr("Copy &Link Location"));
+            copyAnchorAction = menu.addAction(msgCopyLinkLocation());
 #endif
     } else if (!selectedText().isEmpty()) {
 #if QT_CONFIG(clipboard)

@@ -6,6 +6,7 @@
 #include "centralwidget.h"
 #include "helpenginewrapper.h"
 #include "helpviewer.h"
+#include "messages.h"
 #include "openpagesmanager.h"
 #include "topicchooser.h"
 #include "tracer.h"
@@ -110,8 +111,8 @@ bool IndexWindow::eventFilter(QObject *obj, QEvent *e)
         QModelIndex idx = m_indexWidget->indexAt(ctxtEvent->pos());
         if (idx.isValid()) {
             QMenu menu;
-            QAction *curTab = menu.addAction(tr("Open Link"));
-            QAction *newTab = menu.addAction(tr("Open Link in New Tab"));
+            QAction *curTab = menu.addAction(msgOpenLink());
+            QAction *newTab = menu.addAction(msgOpenLinkInNewTab());
             menu.move(m_indexWidget->mapToGlobal(ctxtEvent->pos()));
 
             QAction *action = menu.exec();
