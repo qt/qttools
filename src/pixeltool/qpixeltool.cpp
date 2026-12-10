@@ -528,8 +528,12 @@ void QPixelTool::grabScreen()
     const QBrush darkBrush = palette().color(QPalette::Dark);
     if (screen != nullptr) {
         const QPoint screenPos = pos - screen->geometry().topLeft();
-        m_buffer = screen->grabWindow(0, screenPos.x(), screenPos.y(), size.width(), size.height());
-    } else {
+        QPixmap pix = screen->grabWindow(0, screenPos.x(), screenPos.y(),
+                                         size.width(), size.height());
+        if (!pix.isNull())
+            m_buffer = std::move(pix);
+    }
+    if (m_buffer.isNull()) {
         m_buffer = QPixmap(size);
         m_buffer.fill(darkBrush.color());
     }
