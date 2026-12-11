@@ -1,10 +1,10 @@
 dependencies:
   ../qtactiveqt:
-    ref: 87d494c4a4b47ef1f9335fd6e14052d55660c0aa
+    ref: 9b2c41d2edeae8591ef1efd05f54fd9e1f2f3bd8
     required: false
   ../qtbase:
-    ref: 91a3d8b3247b8dae760809612c4a95ff2815ebe2
+    ref: e31991f3a8757762180d008813b5e20996776cbf
     required: true
   ../qtdeclarative:
-    ref: 2cc692f068d4fe32a1d396950930e1a0f5666504
+    ref: 13b3b3338d6757b6939d37b1fd9f631543b86220
     required: false
