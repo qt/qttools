@@ -10,9 +10,14 @@
 #include <QtCore/QDir>
 #include <QtCore/QFile>
 #include <QtCore/QElapsedTimer>
+#include <QtCore/QJsonArray>
+#include <QtCore/QJsonDocument>
+#include <QtCore/QJsonObject>
+#include <QtCore/QMap>
 #include <QtCore/private/qconfig_p.h>
 #include <QtCore/QSet>
 #include <QtCore/QSysInfo>
+#include <QtCore/QTemporaryDir>
 
 #include <QtTest/QtTest>
 #include <QtTools/private/qttools-config_p.h>
@@ -34,12 +39,16 @@ private slots:
     void cleanupTestCase();
     void good_data();
     void good();
+    void python_data();
+    void python();
 #if CHECK_SIMTEXTH
     void simtexth();
     void simtexth_data();
 #endif
 
 private:
+    using PythonFiles = QMap<QString, QByteArray>;
+
     QString m_cmdLupdate;
     QString m_cmdLupdatePro;
     QString m_basePath;
@@ -373,6 +382,93 @@ void tst_lupdate::good()
         doCompare(workDir + u'/' + ts,
                   dir + u'/' + ts + ".result"_L1, false);
     }
+}
+
+void tst_lupdate::python_data()
+{
+    QTest::addColumn<PythonFiles>("files");
+    QTest::addColumn<QStringList>("projectSources");
+    QTest::addColumn<QList<QByteArray>>("expectedSources");
+    QTest::addColumn<QByteArray>("unexpectedText");
+    QTest::addColumn<QByteArray>("expectedOutput");
+
+    // Exercise plain, untranslated, and raw string literals over 64 KiB.
+    const QByteArray plain = (QByteArray(79, 'x') + '\n').repeated(1000);
+    const QByteArray untranslatedLine = QByteArray(79, 'y') + '\n';
+    const QByteArray raw = (QByteArray("a\\n").repeated(25) + '\n').repeated(1000);
+    const PythonFiles longFiles{
+        { u"long_string.py"_s,
+          "from PySide6.QtCore import QCoreApplication\n"
+          "QCoreApplication.translate(\"CONTEXT\", \"\"\"" + plain + "\"\"\")\n"
+          "LONG_STRING = \"\"\"" + untranslatedLine.repeated(1000) + "\"\"\"\n"
+          "QCoreApplication.translate(\"CONTEXT\", \"AFTER LONG STRING\")\n" },
+        { u"long_raw.py"_s,
+          "from PySide6.QtCore import QCoreApplication\n"
+          "QCoreApplication.translate(\"CONTEXT\", r\"\"\"" + raw + "\"\"\")\n"
+          "QCoreApplication.translate(\"CONTEXT\", \"AFTER LONG RAW STRING\")\n" },
+    };
+    QTest::newRow("long-strings") << longFiles << longFiles.keys()
+            << QList<QByteArray>{plain, raw, "AFTER LONG STRING", "AFTER LONG RAW STRING"}
+            << untranslatedLine << QByteArray{};
+}
+
+void tst_lupdate::python()
+{
+    QFETCH(PythonFiles, files);
+    QFETCH(QStringList, projectSources);
+    QFETCH(QList<QByteArray>, expectedSources);
+    QFETCH(QByteArray, unexpectedText);
+    QFETCH(QByteArray, expectedOutput);
+
+    QTemporaryDir tempDir;
+    QVERIFY(tempDir.isValid());
+
+    QStringList arguments{u"-silent"_s};
+    if (projectSources.isEmpty()) {
+        arguments << files.keys() << u"-ts"_s << u"project.ts"_s;
+    } else {
+        const QJsonObject project{
+            { u"projectFile"_s, u"project.json"_s },
+            { u"sources"_s, QJsonArray::fromStringList(projectSources) },
+            { u"translations"_s, QJsonArray{u"project.ts"_s} },
+        };
+        files.insert(u"project.json"_s, QJsonDocument(QJsonArray{project}).toJson());
+        arguments << u"-project"_s << u"project.json"_s;
+    }
+
+    for (const auto &[name, contents] : std::as_const(files).asKeyValueRange()) {
+        QFile file(tempDir.filePath(name));
+        QVERIFY2(file.open(QIODevice::WriteOnly | QIODevice::Text), qPrintable(file.fileName()));
+        QCOMPARE(file.write(contents), contents.size());
+    }
+
+    QProcess proc;
+    proc.setWorkingDirectory(tempDir.path());
+    proc.setProcessChannelMode(QProcess::MergedChannels);
+    proc.start(m_cmdLupdate, arguments, QIODevice::ReadWrite | QIODevice::Text);
+    QVERIFY2(proc.waitForStarted(), msgStartFailed(proc).constData());
+    if (!proc.waitForFinished(TIMEOUT)) {
+        const auto message = msgTimeout(proc);
+        proc.kill();
+        proc.waitForFinished(50);
+        QFAIL(message.constData());
+    }
+
+    const QByteArray output = proc.readAll();
+    QVERIFY2(proc.exitStatus() == QProcess::NormalExit, msgCrashed(proc, output).constData());
+    QVERIFY2(proc.exitCode() == 0, msgExitCode(proc, output).constData());
+
+    if (!expectedOutput.isEmpty())
+        QVERIFY2(output.contains(expectedOutput), output.constData());
+    if (expectedSources.isEmpty() && unexpectedText.isEmpty())
+        return;
+
+    QFile tsFile(tempDir.filePath(u"project.ts"_s));
+    QVERIFY(tsFile.open(QIODevice::ReadOnly | QIODevice::Text));
+    const QByteArray tsContent = tsFile.readAll();
+    for (const QByteArray &source : expectedSources)
+        QVERIFY2(tsContent.contains("<source>" + source + "</source>"), source.left(80).constData());
+    QVERIFY(unexpectedText.isEmpty() || !tsContent.contains(unexpectedText));
 }
 
 #if CHECK_SIMTEXTH
