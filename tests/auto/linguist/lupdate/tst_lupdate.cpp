@@ -416,6 +416,10 @@ void tst_lupdate::python_data()
                              "QCoreApplication.translate(\"CONTEXT\", \"bad\\xz\\uz\\Uz\")\n"
                              "QCoreApplication.translate(\"CONTEXT\", \"bad\\x\")\n" }}
             << QStringList{} << QList<QByteArray>{"badzzz", "bad"} << QByteArray{} << QByteArray{};
+
+    QTest::newRow("missing-source")
+            << PythonFiles{} << QStringList{u"nonexistent.py"_s} << QList<QByteArray>{}
+            << QByteArray{} << QByteArray("Cannot open nonexistent.py");
 }
 
 void tst_lupdate::python()
