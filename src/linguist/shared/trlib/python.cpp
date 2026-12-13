@@ -175,7 +175,11 @@ public:
         }
     }
 
-    ~PythonParser() { std::fclose(yyInFile); }
+    ~PythonParser()
+    {
+        if (yyInFile)
+            std::fclose(yyInFile);
+    }
 
 private:
     QHash<QByteArray, Token> fillTokens()
@@ -647,7 +651,7 @@ private:
     int yyLineNo = 1;
     int yyCurLineNo{};
     // the file to read from (if reading from a file)
-    FILE *yyInFile;
+    FILE *yyInFile = nullptr;
     // the string to read from and current position in the string (otherwise)
     int yyInPos{};
     int buf{};
