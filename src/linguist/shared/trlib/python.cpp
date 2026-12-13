@@ -269,8 +269,8 @@ private:
 
         if (stringType == StringType::RawString) {
             if (yyCh != quoteChar) // Only quotes can be escaped in raw strings
-                yyString[yyStringLen++] = '\\';
-            yyString[yyStringLen++] = yyCh;
+                yyString.append('\\');
+            yyString.append(char(yyCh));
             yyCh = getChar();
             return true;
         }
@@ -300,10 +300,7 @@ private:
             std::sscanf(hex.constData(), "%x", &n);
 #endif
 
-            QByteArray hexChar = QString(QChar(n)).toUtf8();
-            if (yyStringLen < sizeof(yyString) - hexChar.size())
-                for (char c : std::as_const(hexChar))
-                    yyString[yyStringLen++] = c;
+            yyString.append(QString(QChar(n)).toUtf8());
             return true;
         }
 
@@ -322,15 +319,12 @@ private:
 #else
             std::sscanf(oct.constData(), "%o", &n);
 #endif
-            if (yyStringLen < sizeof(yyString) - 1)
-                yyString[yyStringLen++] = char(n);
+            yyString.append(char(n));
             return true;
         }
 
         const char *p = std::strchr(tab, yyCh);
-        if (yyStringLen < sizeof(yyString) - 1) {
-            yyString[yyStringLen++] = p == nullptr ? char(yyCh) : backTab[p - tab];
-        }
+        yyString.append(p == nullptr ? char(yyCh) : backTab[p - tab]);
         yyCh = getChar();
         return true;
     }
@@ -364,8 +358,7 @@ private:
                         }
                     }
                 } else if (tripleQuote) {
-                    if (yyStringLen < sizeof(yyString) - 1)
-                        yyString[yyStringLen++] = char(yyCh);
+                    yyString.append(char(yyCh));
                     yyCh = getChar();
                     continue;
                 } else {
@@ -379,17 +372,13 @@ private:
                 if (!parseStringEscape(quoteChar, stringType))
                     return Tok_Eof;
             } else {
-                char *yStart = yyString + yyStringLen;
-                char *yp = yStart;
                 while (yyCh != EOF && (tripleQuote || yyCh != '\n') && yyCh != quoteChar
                        && yyCh != '\\') {
-                    *yp++ = char(yyCh);
+                    yyString.append(char(yyCh));
                     yyCh = getChar();
                 }
-                yyStringLen += yp - yStart;
             }
         }
-        yyString[yyStringLen] = '\0';
 
         if (yyCh != quoteChar) {
             printf("%c\n", yyCh);
@@ -418,7 +407,7 @@ private:
     Token getToken(StringType stringType = StringType::NoString)
     {
         yyIdent.clear();
-        yyStringLen = 0;
+        yyString.clear();
         while (yyCh != EOF) {
             yyLineNo = yyCurLineNo;
 
@@ -655,8 +644,7 @@ private:
     Token yyTok{};
     int yyCh{};
     QByteArray yyIdent;
-    char yyString[65536];
-    size_t yyStringLen{};
+    QByteArray yyString;
     int yyParenDepth{};
     int yyLineNo = 1;
     int yyCurLineNo{};
