@@ -293,12 +293,10 @@ private:
                 if (yyCh == EOF)
                     return false;
             }
-            uint n;
-#ifdef Q_CC_MSVC
-            sscanf_s(hex.constData(), "%x", &n);
-#else
-            std::sscanf(hex.constData(), "%x", &n);
-#endif
+            bool ok = false;
+            const uint n = hex.toUInt(&ok, 16);
+            if (!ok)
+                return true;
 
             yyString.append(QString(QChar(n)).toUtf8());
             return true;

@@ -410,6 +410,12 @@ void tst_lupdate::python_data()
     QTest::newRow("long-strings") << longFiles << longFiles.keys()
             << QList<QByteArray>{plain, raw, "AFTER LONG STRING", "AFTER LONG RAW STRING"}
             << untranslatedLine << QByteArray{};
+
+    QTest::newRow("malformed-escapes")
+            << PythonFiles{{ u"escapes.py"_s,
+                             "QCoreApplication.translate(\"CONTEXT\", \"bad\\xz\\uz\\Uz\")\n"
+                             "QCoreApplication.translate(\"CONTEXT\", \"bad\\x\")\n" }}
+            << QStringList{} << QList<QByteArray>{"badzzz", "bad"} << QByteArray{} << QByteArray{};
 }
 
 void tst_lupdate::python()
