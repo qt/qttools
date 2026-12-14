@@ -1945,6 +1945,13 @@ pixmap property in the property editor.
     interface and other objects in your application.
     The generated \c{Ui::CalculatorForm} structure is a member of the class.
 
+    The name of the generated class comes from the object name of the form's
+    top-level widget. If that name is qualified with namespaces, for example
+    \c{MyApp::CalculatorForm}, \l{User Interface Compiler (uic)}{uic} wraps
+    both the \c Ui_CalculatorForm class and the \c Ui::CalculatorForm alias
+    in those namespaces, so the form is then used as
+    \c{MyApp::Ui::CalculatorForm}.
+
     This approach is used in the \l{Calculator Form} example.
 
     To ensure that we can use the user interface, we need to include the header
