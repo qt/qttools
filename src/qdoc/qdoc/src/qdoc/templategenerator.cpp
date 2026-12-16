@@ -228,6 +228,8 @@ void TemplateGenerator::prepare()
         m_stylesheetName = u"qdoc-default.css"_s;
     }
 
+    m_naturalLanguage = config.get(CONFIG_NATURALLANGUAGE).asString("en"_L1);
+
     copyAssets();
 
     HrefResolverConfig hrefConfig;
@@ -485,6 +487,7 @@ void TemplateGenerator::renderDocument(const IR::Document &ir, const QString &te
     QJsonObject json = ir.toJson();
     json["stylesheetEnabled"_L1] = m_emitStylesheet;
     json["stylesheetName"_L1] = m_stylesheetName;
+    json["naturalLanguage"_L1] = m_naturalLanguage;
 
     const InjaBridge::RenderContext context{ m_format, currentDocumentName(), loaded->path };
 
@@ -515,6 +518,7 @@ void TemplateGenerator::renderJson(const QJsonObject &json, const QString &templ
     QJsonObject enrichedJson = json;
     enrichedJson["stylesheetEnabled"_L1] = m_emitStylesheet;
     enrichedJson["stylesheetName"_L1] = m_stylesheetName;
+    enrichedJson["naturalLanguage"_L1] = m_naturalLanguage;
     if (!enrichedJson.contains("hasNavigation"_L1))
         enrichedJson["hasNavigation"_L1] = false;
 
