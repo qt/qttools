@@ -3,6 +3,9 @@ description = QML dot-path links scoped to a loaded module index
 productname = Qt
 locationinfo = false
 
+# Exercise a non-default language on regular and member-listing pages.
+naturallanguage = zh-Hans
+
 sources.fileextensions = "*.qdoc"
 sourcedirs = src
 

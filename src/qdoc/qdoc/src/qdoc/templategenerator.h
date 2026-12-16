@@ -115,6 +115,7 @@ private:
     std::unique_ptr<IR::ListExpander> m_listExpander;
     bool m_emitStylesheet = false;
     QString m_stylesheetName;
+    QString m_naturalLanguage;
 
     void copyAssets();
     void resolveImagePaths(IR::Document &ir);
