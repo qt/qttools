@@ -3,8 +3,6 @@
 
 #include "translatormessage.h"
 
-#include <qplatformdefs.h>
-
 #include <QDataStream>
 #include <QDebug>
 
