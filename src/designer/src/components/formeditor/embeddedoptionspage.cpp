@@ -101,6 +101,7 @@ EmbeddedOptionsControlPrivate::EmbeddedOptionsControlPrivate(QDesignerFormEditor
     m_deleteButton(new QToolButton),
     m_descriptionLabel(new QLabel)
 {
+    m_descriptionLabel->setTextFormat(Qt::RichText);
     m_descriptionLabel->setMinimumHeight(80);
     // Determine used profiles to lock them
     const QDesignerFormWindowManagerInterface *fwm = core->formWindowManager();
