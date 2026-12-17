@@ -36,6 +36,7 @@
     \li \l {Creating Custom Widget Extensions}
     \li \l {Qt Widgets Designer's UI File Format}
     \li \l {Creating and Using Components for Qt Widgets Designer}
+    \li \l {Qt Widgets Designer Security Considerations}
     \endlist
 
 */

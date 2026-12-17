@@ -27,7 +27,7 @@ qhp.QtUiTools.subprojects.examples.sortPages = true
 
 qhp.QtUiTools.subprojects.classes.title = C++ Classes
 qhp.QtUiTools.subprojects.classes.indexTitle = Qt UI Tools C++ Classes
-qhp.QtUiTools.subprojects.classes.selectors = class fake:headerfile
+qhp.QtUiTools.subprojects.classes.selectors = class headerfile
 qhp.QtUiTools.subprojects.classes.sortPages = true
 
 language                = Cpp
