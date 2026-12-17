@@ -829,32 +829,19 @@ bool QDesignerActions::writeOutForm(QDesignerFormWindowInterface *fw, const QStr
 
     QSaveFile f(saveFile);
     while (!f.open(QFile::WriteOnly)) {
-        QMessageBox box(QMessageBox::Warning,
-                        tr("Save Form?"),
-                        tr("Could not open file"),
-                        QMessageBox::NoButton, fw);
-
-        box.setWindowModality(Qt::WindowModal);
-        box.setInformativeText(tr("The file %1 could not be opened."
-                               "\nReason: %2"
-                               "\nWould you like to retry or select a different file?")
-                                .arg(f.fileName(), f.errorString()));
-        QPushButton *retryButton = box.addButton(QMessageBox::Retry);
-        retryButton->setDefault(true);
-        QPushButton *switchButton = box.addButton(tr("Select New File"), QMessageBox::AcceptRole);
-        QPushButton *cancelButton = box.addButton(QMessageBox::Cancel);
-        box.exec();
-
-        if (box.clickedButton() == cancelButton)
+        switch (RetrySaveFormMessageBox::execMessageBox(fw, f.fileName(), f.errorString())) {
+        case RetrySaveFormMessageBox::Result::Cancel:
             return false;
-        if (box.clickedButton() == switchButton) {
+        case RetrySaveFormMessageBox::Result::Retry:
+            break;
+        case RetrySaveFormMessageBox::Result::NewFile:
             const QString fileName = getSaveAsFileName(fw, QDir::currentPath(), uiExtension());
             if (fileName.isEmpty())
                 return false;
             f.setFileName(fileName);
             fw->setFileName(fileName);
+            break; // loop back around...
         }
-        // loop back around...
     }
     f.write(formWindowContents(fw));
     if (!f.commit()) {

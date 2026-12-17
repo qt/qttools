@@ -29,6 +29,32 @@ private:
     explicit CloseFormMessageBox(QWidget *parent);
 };
 
+class UnsavedFormsMessageBox : public QMessageBox
+{
+    Q_OBJECT
+public:
+    static QMessageBox::StandardButton execMessageBox(QWidget *parent, int count);
+
+private:
+    explicit UnsavedFormsMessageBox(int count, QWidget *parent);
+};
+
+class RetrySaveFormMessageBox : public QMessageBox
+{
+    Q_OBJECT
+public:
+    enum class Result : quint8 { Cancel, Retry, NewFile };
+
+    static Result execMessageBox(QWidget *parent, const QString &fileName, const QString &errorMessage);
+
+private:
+    explicit RetrySaveFormMessageBox(const QString &fileName, const QString &errorMessage, QWidget *parent);
+
+    QPushButton *m_retryButton;
+    QPushButton *m_switchButton;
+    QPushButton *m_cancelButton;
+};
+
 QT_END_NAMESPACE
 
 #endif // QDESIGNER_DIALOGS_H
