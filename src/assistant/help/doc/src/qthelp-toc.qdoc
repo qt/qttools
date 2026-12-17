@@ -13,6 +13,7 @@
     \li \l {The Qt Help Framework}{Integrating documentation into applications}
     \li \l {Qt Help Project}
     \li \l {Qt Help Examples}{Examples}
+        \generatelist examples-qthelp
     \endlist
 
 */

@@ -5,6 +5,7 @@
 
 \page qtgui-qdocconf.html
 \title qtgui.qdocconf with Comments
+\meta {toc}{nonessential}
 
 \brief A walkthrough of a typical qdocconf file.
 

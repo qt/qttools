@@ -82,6 +82,9 @@
                 \li \l {Using lrelease}
                 \li \l {Using lupdate-pro}
                 \li \l {Using lrelease-pro}
+                \li \l {Using lconvert}
+                \li \l {Using lcheck}
+                \li \l {Using ltext2id}
             \endlist
         \li \l{Translators}
             \list
@@ -101,6 +104,11 @@
                 \li \l{Text ID based translations}
                 \li \l{Meta strings reference}
                 \li \l{CMake Commands in Qt6 LinguistTools}{CMake commands}
+                    \generatelist cmake-commands-qtlinguisttools
+                \li \l{CMake Directory Properties in Qt6 LinguistTools}{CMake directory properties}
+                    \generatelist cmake-directory-properties-qtlinguisttools
+                \li \l{CMake Target Properties in Qt6 LinguistTools}{CMake target properties}
+                    \generatelist cmake-target-properties-qtlinguisttools
                 \li \l{Examples}
             \endlist
     \endlist
