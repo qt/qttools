@@ -24,7 +24,7 @@ qhp.QtHelp.subprojects.manual.indexTitle = Qt Help module topics
 qhp.QtHelp.subprojects.manual.type = manual
 qhp.QtHelp.subprojects.classes.title = C++ Classes
 qhp.QtHelp.subprojects.classes.indexTitle = Qt Help C++ Classes
-qhp.QtHelp.subprojects.classes.selectors = class fake:headerfile
+qhp.QtHelp.subprojects.classes.selectors = class headerfile
 qhp.QtHelp.subprojects.classes.sortPages = true
 
 language                = Cpp

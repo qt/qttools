@@ -19,7 +19,7 @@ qhp.QtLinguist.subprojects.manual.indexTitle = All topics
 qhp.QtLinguist.subprojects.manual.type = manual
 qhp.QtLinguist.subprojects.examples.title = Examples
 qhp.QtLinguist.subprojects.examples.indexTitle = Qt Linguist Examples
-qhp.QtLinguist.subprojects.examples.selectors = fake:example
+qhp.QtLinguist.subprojects.examples.selectors = example
 qhp.QtLinguist.subprojects.examples.sortPages = true
 
 language                = Cpp
