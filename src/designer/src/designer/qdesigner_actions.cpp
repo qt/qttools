@@ -815,7 +815,8 @@ bool QDesignerActions::writeOutForm(QDesignerFormWindowInterface *fw, const QStr
     if (check) {
         const QStringList problems = fw->checkContents();
         if (!problems.isEmpty())
-            QMessageBox::information(fw->window(), tr("Qt Widgets Designer"), problems.join("<br>"_L1));
+            QMessageBox::information(fw->window(), tr("Qt Widgets Designer"),
+                                     problems.join("<br>"_L1), Qt::RichText);
     }
 
     m_workbench->updateBackup(fw);
