@@ -5,6 +5,7 @@
 #include "qdesigner_workbench.h"
 #include "qdesigner.h"
 #include "qdesigner_actions.h"
+#include "qdesigner_dialogs.h"
 #include "qdesigner_appearanceoptions.h"
 #include "qdesigner_settings.h"
 #include "qdesigner_toolwindow.h"
@@ -694,16 +695,7 @@ bool QDesignerWorkbench::handleClose()
             return false;
         }
     } else if (count > 1) {
-        QMessageBox box(QMessageBox::Warning, tr("Save Forms?"),
-                        tr("There are %n forms with unsaved changes."
-                           " Do you want to review these changes before quitting?", "", count),
-                        QMessageBox::Cancel | QMessageBox::Discard | QMessageBox::Save);
-        box.setInformativeText(tr("If you do not review your documents, all your changes will be lost."));
-        box.button(QMessageBox::Discard)->setText(tr("Discard Changes"));
-        auto *save = static_cast<QPushButton *>(box.button(QMessageBox::Save));
-        save->setText(tr("Review Changes"));
-        box.setDefaultButton(save);
-        switch (box.exec()) {
+        switch (UnsavedFormsMessageBox::execMessageBox(m_core->topLevel(), count)) {
         case QMessageBox::Cancel:
             m_state = StateUp;
             return false;
@@ -722,6 +714,8 @@ bool QDesignerWorkbench::handleClose()
                 fw->editor()->setDirty(false);
                 fw->setWindowModified(false);
             }
+            break;
+        default:
             break;
         }
     }
