@@ -21,6 +21,7 @@ qt_internal_add_app(designer
         qdesigner.cpp qdesigner.h
         qdesigner_actions.cpp qdesigner_actions.h
         qdesigner_appearanceoptions.cpp qdesigner_appearanceoptions.h qdesigner_appearanceoptions.ui
+        qdesigner_dialogs.cpp qdesigner_dialogs.h
         qdesigner_formwindow.cpp qdesigner_formwindow.h
         qdesigner_server.cpp qdesigner_server.h
         qdesigner_settings.cpp qdesigner_settings.h

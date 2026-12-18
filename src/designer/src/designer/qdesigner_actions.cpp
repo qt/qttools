@@ -7,6 +7,7 @@
 #include "designer_enums.h"
 #include <qdesigner_utils_p.h>
 #include "qdesigner.h"
+#include "qdesigner_dialogs.h"
 #include "qdesigner_workbench.h"
 #include "qdesigner_formwindow.h"
 #include "qdesigner_settings.h"
@@ -855,14 +856,9 @@ bool QDesignerActions::writeOutForm(QDesignerFormWindowInterface *fw, const QStr
     }
     f.write(formWindowContents(fw));
     if (!f.commit()) {
-        QMessageBox box(QMessageBox::Warning, tr("Save Form"),
-                        tr("Could not write file"),
-                        QMessageBox::Cancel, fw);
-        box.setWindowModality(Qt::WindowModal);
-        box.setInformativeText(tr("It was not possible to write the file %1 to disk."
-                                "\nReason: %2")
-                                .arg(f.fileName(), f.errorString()));
-        box.exec();
+        auto *box = new CannotWriteFormMessageBox(f, fw);
+        box->setAttribute(Qt::WA_DeleteOnClose);
+        box->show();
         return false;
     }
     addRecentFile(saveFile);
