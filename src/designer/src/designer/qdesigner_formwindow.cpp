@@ -4,6 +4,7 @@
 
 #include "qdesigner_formwindow.h"
 #include "qdesigner_workbench.h"
+#include "qdesigner_dialogs.h"
 #include "formwindowbase_p.h"
 
 // sdk
@@ -191,28 +192,24 @@ void QDesignerFormWindow::closeEvent(QCloseEvent *ev)
 {
     if (m_editor->isDirty()) {
         raise();
-        QMessageBox box(QMessageBox::Information, tr("Save Form?"),
-                tr("Do you want to save the changes to this document before closing?"),
-                QMessageBox::Discard | QMessageBox::Cancel | QMessageBox::Save, m_editor);
-        box.setInformativeText(tr("If you don't save, your changes will be lost."));
-        box.setWindowModality(Qt::WindowModal);
-        static_cast<QPushButton *>(box.button(QMessageBox::Save))->setDefault(true);
-
-        switch (box.exec()) {
-            case QMessageBox::Save: {
-                bool ok = workbench()->saveForm(m_editor);
-                ev->setAccepted(ok);
-                m_editor->setDirty(!ok);
-                break;
-            }
-            case QMessageBox::Discard:
-                m_editor->setDirty(false); // Not really necessary, but stops problems if we get close again.
-                ev->accept();
-                break;
-            case QMessageBox::Cancel:
-                ev->ignore();
-                break;
+        switch (CloseFormMessageBox::execMessageBox(m_editor)) {
+        case QMessageBox::Save: {
+            const bool ok = workbench()->saveForm(m_editor);
+            ev->setAccepted(ok);
+            m_editor->setDirty(!ok);
+            break;
         }
+        case QMessageBox::Discard:
+            // Not really necessary, but stops problems if we get close again.
+            m_editor->setDirty(false);
+            ev->accept();
+            break;
+        default:
+            ev->ignore();
+            break;
+        }
+    } else {
+        ev->accept();
     }
 }
 

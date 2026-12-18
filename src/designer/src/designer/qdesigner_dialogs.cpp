@@ -4,6 +4,8 @@
 
 #include "qdesigner_dialogs.h"
 
+#include <QtWidgets/qpushbutton.h>
+
 #include <QtCore/qdir.h>
 #include <QtCore/qfiledevice.h>
 
@@ -21,6 +23,23 @@ CannotWriteFormMessageBox::CannotWriteFormMessageBox(const QFileDevice &file,
                           "\nReason: %2")
                                .arg(QDir::toNativeSeparators(file.fileName()),
                                     file.errorString()));
+}
+
+CloseFormMessageBox::CloseFormMessageBox(QWidget *parent) :
+    QMessageBox(QMessageBox::Information, tr("Save Form?"),
+                tr("Do you want to save the changes to this document before closing?"),
+                QMessageBox::Discard | QMessageBox::Cancel | QMessageBox::Save, parent)
+{
+    setInformativeText(tr("If you don't save, your changes will be lost."));
+    setWindowModality(Qt::WindowModal);
+    static_cast<QPushButton *>(button(QMessageBox::Save))->setDefault(true);
+}
+
+QMessageBox::StandardButton CloseFormMessageBox::execMessageBox(QWidget *parent)
+{
+    auto *box = new CloseFormMessageBox(parent);
+    box->setAttribute(Qt::WA_DeleteOnClose);
+    return static_cast<QMessageBox::StandardButton>(box->exec());
 }
 
 QT_END_NAMESPACE
