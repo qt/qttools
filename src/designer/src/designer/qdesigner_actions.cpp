@@ -998,14 +998,11 @@ void QDesignerActions::showHelp(const QString &url)
 
 void QDesignerActions::aboutDesigner()
 {
-    VersionDialog mb(core()->topLevel());
-    mb.setWindowTitle(tr("About Qt Widgets Designer"));
-    if (mb.exec()) {
-        QMessageBox messageBox(QMessageBox::Information, u"Easter Egg"_s,
-                               u"Easter Egg"_s, QMessageBox::Ok, core()->topLevel());
-        messageBox.setInformativeText(u"The Easter Egg has been removed."_s);
-        messageBox.exec();
-    }
+    auto *mb = new VersionDialog(core()->topLevel());
+    mb->setAttribute(Qt::WA_DeleteOnClose);
+    mb->setModal(true);
+    mb->setWindowTitle(tr("About Qt Widgets Designer"));
+    mb->show();
 }
 
 QAction *QDesignerActions::editWidgets() const
