@@ -138,12 +138,20 @@ static QByteArray formWindowContents(const QDesignerFormWindowInterface *fw,
     return contents.toUtf8();
 }
 
-QFileDialog *createSaveAsDialog(QWidget *parent, const QString &dir, const QString &extension)
+QString getSaveAsFileName(QWidget *parent, const QString &dir, const QString &extension)
 {
-    auto *result = new QFileDialog(parent, QDesignerActions::tr("Save Form As"),
-                                   dir, fileDialogFilters(extension));
-    result->setAcceptMode(QFileDialog::AcceptSave);
-    result->setDefaultSuffix(extension);
+    QPointer box(new QFileDialog(parent, QDesignerActions::tr("Save Form As"),
+                                 dir, fileDialogFilters(extension)));
+    box->setAcceptMode(QFileDialog::AcceptSave);
+    box->setDefaultSuffix(extension);
+
+    QString result;
+    const auto dialogCode = box->exec();
+    if (!box.isNull()) {
+        if (dialogCode == QDialog::Accepted)
+            result = box->selectedFiles().constFirst();
+        box->deleteLater();
+    }
     return result;
 }
 
@@ -631,12 +639,9 @@ bool QDesignerActions::saveFormAs(QDesignerFormWindowInterface *fw)
         dir += extension;
     }
 
-    std::unique_ptr<QFileDialog> saveAsDialog(createSaveAsDialog(fw, dir, extension));
-    if (saveAsDialog->exec() != QDialog::Accepted)
+    const QString saveFile = getSaveAsFileName(fw, dir, extension);
+    if (saveFile.isEmpty())
         return false;
-
-    const QString saveFile = saveAsDialog->selectedFiles().constFirst();
-    saveAsDialog.reset(); // writeOutForm potentially shows other dialogs
 
     fw->setFileName(saveFile);
     return writeOutForm(fw, saveFile);
@@ -843,12 +848,9 @@ bool QDesignerActions::writeOutForm(QDesignerFormWindowInterface *fw, const QStr
         if (box.clickedButton() == cancelButton)
             return false;
         if (box.clickedButton() == switchButton) {
-            std::unique_ptr<QFileDialog> saveAsDialog(
-                createSaveAsDialog(fw, QDir::currentPath(), uiExtension()));
-            if (saveAsDialog->exec() != QDialog::Accepted)
+            const QString fileName = getSaveAsFileName(fw, QDir::currentPath(), uiExtension());
+            if (fileName.isEmpty())
                 return false;
-
-            const QString fileName = saveAsDialog->selectedFiles().constFirst();
             f.setFileName(fileName);
             fw->setFileName(fileName);
         }
