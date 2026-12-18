@@ -18,6 +18,17 @@ public:
     explicit CannotWriteFormMessageBox(const QFileDevice &file, QWidget *parent);
 };
 
+// Called from from the form window's closeEvent(), hence needs to use exec
+class CloseFormMessageBox : public QMessageBox
+{
+    Q_OBJECT
+public:
+    static QMessageBox::StandardButton execMessageBox(QWidget *parent);
+
+private:
+    explicit CloseFormMessageBox(QWidget *parent);
+};
+
 QT_END_NAMESPACE
 
 #endif // QDESIGNER_DIALOGS_H
