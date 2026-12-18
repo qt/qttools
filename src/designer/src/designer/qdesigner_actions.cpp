@@ -1282,7 +1282,7 @@ void QDesignerActions::printPreviewImage()
     if (pixmap.isNull())
         return;
 
-    const QSizeF pixmapSize = pixmap.size();
+    const QSizeF pixmapSize = pixmap.deviceIndependentSize();
 
     m_printer->setPageOrientation(pixmapSize.width() > pixmapSize.height() ?
                                   QPageLayout::Landscape : QPageLayout::Portrait);
