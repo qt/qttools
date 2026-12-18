@@ -134,6 +134,7 @@ VersionDialog::VersionDialog(QWidget *parent)
     auto *layout = new QGridLayout(this);
     auto *label = new VersionLabel(this);
     auto *lbl = new QLabel(this);
+    lbl->setTextFormat(Qt::RichText);
     QString version = tr("<h3>%1</h3><br/><br/>Version %2");
     version = version.arg(tr("Qt Widgets Designer")).arg(QLatin1StringView(QT_VERSION_STR));
     version.append(tr("<br/>Qt Widgets Designer is a graphical user interface designer for Qt applications.<br/>"));

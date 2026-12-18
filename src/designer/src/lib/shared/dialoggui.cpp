@@ -132,8 +132,7 @@ QMessageBox::StandardButton
                           QMessageBox::StandardButtons buttons, QMessageBox::StandardButton defaultButton)
 {
     QMessageBox msgBox(icon, title, text, buttons, parent);
-    if (text.contains(u'<'))
-        msgBox.setTextFormat(Qt::RichText);
+    msgBox.setTextFormat(Qt::AutoText);
     msgBox.setDefaultButton(defaultButton);
     msgBox.setInformativeText(informativeText);
     return static_cast<QMessageBox::StandardButton>(msgBox.exec());
@@ -145,8 +144,7 @@ QMessageBox::StandardButton
                           QMessageBox::StandardButtons buttons, QMessageBox::StandardButton defaultButton)
 {
     QMessageBox msgBox(icon, title, text, buttons, parent);
-    if (text.contains(u'<'))
-        msgBox.setTextFormat(Qt::RichText);
+    msgBox.setTextFormat(Qt::AutoText);
     msgBox.setDefaultButton(defaultButton);
     msgBox.setInformativeText(informativeText);
     msgBox.setDetailedText(detailedText);
