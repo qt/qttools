@@ -253,22 +253,26 @@ void QPixelTool::paintEvent(QPaintEvent *)
     }
 
     if (m_mouseDown && m_dragStart != m_dragCurrent) {
-        int x1 = (m_dragStart.x() / m_zoom) * m_zoom;
-        int y1 = (m_dragStart.y() / m_zoom) * m_zoom;
-        int x2 = (m_dragCurrent.x() / m_zoom) * m_zoom;
-        int y2 = (m_dragCurrent.y() / m_zoom) * m_zoom;
-        QRect r = QRect(x1, y1, x2 - x1, y2 - y1).normalized();
+        // Snap to the pixels of m_buffer, which are m_zoom / dpr logical pixels wide.
+        const qreal dpr = m_buffer.devicePixelRatio();
+        const qreal pixelSize = m_zoom / dpr;
+        const auto toBufferPixel = [pixelSize](QPointF pos) {
+            return QPoint(qFloor(pos.x() / pixelSize), qFloor(pos.y() / pixelSize));
+        };
+        const QPoint a = toBufferPixel(m_dragStart);
+        const QPoint b = toBufferPixel(m_dragCurrent);
+        const QRect r(qMin(a.x(), b.x()), qMin(a.y(), b.y()),
+                      qAbs(b.x() - a.x()), qAbs(b.y() - a.y()));
+        const QRectF drawn(r.x() * pixelSize, r.y() * pixelSize,
+                           r.width() * pixelSize, r.height() * pixelSize);
         p.setBrush(Qt::NoBrush);
         p.setPen(QPen(Qt::red, 3, Qt::SolidLine));
-        p.drawRect(r);
+        p.drawRect(drawn);
         p.setPen(QPen(Qt::black, 1, Qt::SolidLine));
-        p.drawRect(r);
+        p.drawRect(drawn);
 
         QString str = QString::asprintf("Rect: x=%d, y=%d, w=%d, h=%d",
-                                        r.x() / m_zoom,
-                                        r.y() / m_zoom,
-                                        r.width() / m_zoom,
-                                        r.height() / m_zoom);
+                                        r.x(), r.y(), r.width(), r.height());
         render_string(&p, w, h, str, Qt::AlignBottom | Qt::AlignLeft);
     }
 
@@ -341,7 +345,7 @@ void QPixelTool::resizeEvent(QResizeEvent *)
 void QPixelTool::mouseMoveEvent(QMouseEvent *e)
 {
     if (m_mouseDown)
-        m_dragCurrent = e->pos();
+        m_dragCurrent = e->position();
 
     const QPointF pos = e->position() * m_buffer.devicePixelRatio() / m_zoom;
     const int x = qFloor(pos.x());
@@ -359,7 +363,7 @@ void QPixelTool::mousePressEvent(QMouseEvent *e)
     if (!m_freeze)
         return;
     m_mouseDown = true;
-    m_dragStart = e->pos();
+    m_dragStart = e->position();
 }
 
 void QPixelTool::mouseReleaseEvent(QMouseEvent *)
@@ -596,7 +600,7 @@ void QPixelTool::toggleFreeze()
 {
     m_freeze = !m_freeze;
     if (!m_freeze)
-        m_dragStart = m_dragCurrent = QPoint();
+        m_dragStart = m_dragCurrent = QPointF();
 }
 
 void QPixelTool::increaseZoom()
@@ -623,7 +627,7 @@ void QPixelTool::setZoom(int zoom)
         m_zoom = zoom;
         grabScreen();
         m_lastMousePos = pos;
-        m_dragStart = m_dragCurrent = QPoint();
+        m_dragStart = m_dragCurrent = QPointF();
         startZoomVisibleTimer();
     }
 }

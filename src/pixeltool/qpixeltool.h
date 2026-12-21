@@ -75,8 +75,8 @@ private:
     QRgb m_currentColor = 0;
 
     QPoint m_lastMousePos;
-    QPoint m_dragStart;
-    QPoint m_dragCurrent;
+    QPointF m_dragStart;
+    QPointF m_dragCurrent;
     QPixmap m_buffer;
 
     QSize m_initialSize;
