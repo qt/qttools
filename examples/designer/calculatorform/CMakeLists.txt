@@ -4,9 +4,7 @@
 cmake_minimum_required(VERSION 3.16)
 project(calculatorform LANGUAGES CXX)
 
-set(CMAKE_AUTOMOC ON)
 #! [0]
-set(CMAKE_AUTOUIC ON)
 #! [0]
 
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
@@ -16,6 +14,8 @@ endif()
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/designer/calculatorform")
 
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
+
+qt_standard_project_setup()
 
 #! [1]
 qt_add_executable(calculatorform
@@ -29,10 +29,10 @@ set_target_properties(calculatorform PROPERTIES
     MACOSX_BUNDLE TRUE
 )
 
-target_link_libraries(calculatorform PUBLIC
-    Qt::Core
-    Qt::Gui
-    Qt::Widgets
+target_link_libraries(calculatorform PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Widgets
 )
 
 install(TARGETS calculatorform

@@ -22,7 +22,7 @@ qt_add_executable(trollprint
     printpanel.cpp printpanel.h
 )
 
-qt6_add_translations(trollprint
+qt_add_translations(trollprint
     QM_FILES_OUTPUT_VARIABLE qm_files)
 install(FILES ${qm_files} DESTINATION ${INSTALL_EXAMPLEDIR})
 
@@ -31,10 +31,10 @@ set_target_properties(trollprint PROPERTIES
     MACOSX_BUNDLE TRUE
 )
 
-target_link_libraries(trollprint PUBLIC
-    Qt::Core
-    Qt::Gui
-    Qt::Widgets
+target_link_libraries(trollprint PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Widgets
 )
 
 install(TARGETS trollprint

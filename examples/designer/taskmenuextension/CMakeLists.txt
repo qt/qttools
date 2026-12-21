@@ -4,10 +4,10 @@
 cmake_minimum_required(VERSION 3.16)
 project(taskmenuextension LANGUAGES CXX)
 
-set(CMAKE_AUTOMOC ON)
-
 #! [0]
 find_package(Qt6 REQUIRED COMPONENTS Core Designer Gui Widgets)
+
+qt_standard_project_setup()
 
 qt_add_plugin(taskmenuextension)
 #! [0]
@@ -28,10 +28,10 @@ set_target_properties(taskmenuextension PROPERTIES
 
 #! [2]
 target_link_libraries(taskmenuextension PUBLIC
-    Qt::Core
-    Qt::Designer
-    Qt::Gui
-    Qt::Widgets
+    Qt6::Core
+    Qt6::Designer
+    Qt6::Gui
+    Qt6::Widgets
 )
 #! [2]
 
