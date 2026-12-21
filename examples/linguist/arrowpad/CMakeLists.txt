@@ -25,7 +25,7 @@ qt_add_executable(arrowpad
 )
 
 #! [1]
-qt6_add_translations(arrowpad
+qt_add_translations(arrowpad
     QM_FILES_OUTPUT_VARIABLE qm_files)
 install(FILES ${qm_files} DESTINATION ${INSTALL_EXAMPLEDIR})
 #! [1]
@@ -34,10 +34,10 @@ set_target_properties(arrowpad PROPERTIES
     MACOSX_BUNDLE TRUE
 )
 
-target_link_libraries(arrowpad PUBLIC
-    Qt::Core
-    Qt::Gui
-    Qt::Widgets
+target_link_libraries(arrowpad PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Widgets
 )
 
 install(TARGETS arrowpad

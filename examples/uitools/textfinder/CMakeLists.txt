@@ -4,9 +4,6 @@
 cmake_minimum_required(VERSION 3.16)
 project(textfinder LANGUAGES CXX)
 
-set(CMAKE_AUTOMOC ON)
-set(CMAKE_AUTOUIC ON)
-
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
     set(INSTALL_EXAMPLESDIR "examples")
 endif()
@@ -15,6 +12,8 @@ set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/uitools/textfinder")
 
 #! [0]
 find_package(Qt6 REQUIRED COMPONENTS Core Gui UiTools Widgets)
+
+qt_standard_project_setup()
 #! [0]
 
 qt_add_executable(textfinder
@@ -28,11 +27,11 @@ set_target_properties(textfinder PROPERTIES
 )
 
 #! [1]
-target_link_libraries(textfinder PUBLIC
-    Qt::Core
-    Qt::Gui
-    Qt::UiTools
-    Qt::Widgets
+target_link_libraries(textfinder PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::UiTools
+    Qt6::Widgets
 )
 #! [1]
 
@@ -42,7 +41,7 @@ set(textfinder_resource_files
     "forms/textfinder.ui"
 )
 
-qt6_add_resources(textfinder "textfinder"
+qt_add_resources(textfinder "textfinder"
     PREFIX
         "/"
     FILES

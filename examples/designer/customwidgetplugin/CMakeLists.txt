@@ -4,10 +4,10 @@
 cmake_minimum_required(VERSION 3.16)
 project(customwidgetplugin LANGUAGES CXX)
 
-set(CMAKE_AUTOMOC ON)
-
 #! [0]
 find_package(Qt6 REQUIRED COMPONENTS Core Gui UiPlugin Widgets)
+
+qt_standard_project_setup()
 
 qt_add_plugin(customwidgetplugin)
 #! [0]
@@ -26,10 +26,10 @@ set_target_properties(customwidgetplugin PROPERTIES
 
 #! [2]
 target_link_libraries(customwidgetplugin PUBLIC
-    Qt::Core
-    Qt::Gui
-    Qt::UiPlugin
-    Qt::Widgets
+    Qt6::Core
+    Qt6::Gui
+    Qt6::UiPlugin
+    Qt6::Widgets
 )
 #! [2]
 

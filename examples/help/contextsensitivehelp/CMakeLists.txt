@@ -31,7 +31,7 @@ target_compile_definitions(contextsensitivehelp PUBLIC
     SRCDIR="${CMAKE_CURRENT_SOURCE_DIR}/"
 )
 
-target_link_libraries(contextsensitivehelp PUBLIC
+target_link_libraries(contextsensitivehelp PRIVATE
     Qt6::Core
     Qt6::Gui
     Qt6::Help
