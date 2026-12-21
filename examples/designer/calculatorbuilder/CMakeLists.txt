@@ -4,9 +4,6 @@
 cmake_minimum_required(VERSION 3.16)
 project(calculatorbuilder LANGUAGES CXX)
 
-set(CMAKE_AUTOMOC ON)
-set(CMAKE_AUTOUIC ON)
-
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
     set(INSTALL_EXAMPLESDIR "examples")
 endif()

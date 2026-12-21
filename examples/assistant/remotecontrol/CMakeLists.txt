@@ -4,9 +4,6 @@
 cmake_minimum_required(VERSION 3.16)
 project(remotecontrol LANGUAGES CXX)
 
-set(CMAKE_AUTOMOC ON)
-set(CMAKE_AUTOUIC ON)
-
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
     set(INSTALL_EXAMPLESDIR "examples")
 endif()
@@ -14,6 +11,8 @@ endif()
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/assistant/remotecontrol")
 
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
+
+qt_standard_project_setup()
 
 qt_add_executable(remotecontrol
     main.cpp
@@ -25,10 +24,10 @@ set_target_properties(remotecontrol PROPERTIES
     MACOSX_BUNDLE TRUE
 )
 
-target_link_libraries(remotecontrol PUBLIC
-    Qt::Core
-    Qt::Gui
-    Qt::Widgets
+target_link_libraries(remotecontrol PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Widgets
 )
 
 # Resources:
@@ -36,7 +35,7 @@ set(remotecontrol_resource_files
     "enter.png"
 )
 
-qt6_add_resources(remotecontrol "remotecontrol"
+qt_add_resources(remotecontrol "remotecontrol"
     PREFIX
         "/remotecontrol"
     FILES
