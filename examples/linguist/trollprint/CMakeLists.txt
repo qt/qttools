@@ -10,9 +10,7 @@ endif()
 
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/linguist/trollprint")
 
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
-
-find_package(Qt6 REQUIRED COMPONENTS LinguistTools)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets LinguistTools)
 
 qt_standard_project_setup(I18N_TRANSLATED_LANGUAGES pt)
 
