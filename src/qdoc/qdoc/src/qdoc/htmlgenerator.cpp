@@ -1177,8 +1177,7 @@ qsizetype HtmlGenerator::generateAtom(const Atom *atom, const Node *relative, Co
     case Atom::Keyword:
         break;
     case Atom::Target: {
-        const QString ref = atom->count() == 2 ? atom->string(1)
-                                               : TextUtils::asAsciiPrintable(atom->string());
+        const QString ref = Text::anchorForTarget(atom);
         const Atom *next = atom;
         while (next->next(Atom::SectionRight))
             next = next->next();

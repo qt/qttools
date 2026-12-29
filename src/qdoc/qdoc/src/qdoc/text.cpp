@@ -3,6 +3,8 @@
 
 #include "text.h"
 
+#include "textutils.h"
+
 #include <QtCore/qregularexpression.h>
 
 #include <cstdio>
@@ -152,6 +154,22 @@ Text Text::subText(Atom::AtomType left, Atom::AtomType right, const Atom *from,
     else if (inclusive)
         end = end->next();
     return subText(begin, end);
+}
+
+/*!
+    Returns the anchor that a \c{\\target} command marks in the output, for
+    the Target atom \a target. The index file exports the same name.
+
+    This differs from Tree::refForAtom() when a section follows the target:
+    links to the target then land on that section's heading, while the
+    target keeps an anchor of its own for documentation sets that import
+    the index.
+*/
+QString Text::anchorForTarget(const Atom *target)
+{
+    Q_ASSERT(target && target->type() == Atom::Target);
+    return target->count() >= 2 ? target->string(1)
+                                : TextUtils::asAsciiPrintable(target->string());
 }
 
 Text Text::sectionHeading(const Atom *sectionLeft)

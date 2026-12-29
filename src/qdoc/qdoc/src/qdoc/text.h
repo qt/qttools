@@ -39,6 +39,7 @@ public:
 
     static Text subText(const Atom *begin, const Atom *end = nullptr);
     static Text sectionHeading(const Atom *sectionBegin);
+    static QString anchorForTarget(const Atom *target);
     static int compare(const Text &text1, const Text &text2);
 
     [[nodiscard]] Text splitAtFirst(Atom::AtomType start);
